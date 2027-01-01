@@ -27,6 +27,35 @@ export function walkable(zone: Zone, x: number, y: number, s: Story) {
   const open = zone !== 'lily' || s.crossing || s.route === 'orchard'
   return map[zone].walk.some((p, i) => (open || i === 0) && contains(x, y, p))
 }
+// Doorways on bends need a little more room than the straight line to the
+// centre provides. Keep them on their own bank and outside the exit prompt.
+const landings: Partial<Record<Zone, Partial<Record<Zone, XY>>>> = {
+  lily: { grove: [218, 724], meadow: [1246, 240] },
+  rapids: { meadow: [567, 791], spring: [340, 288] },
+  falls: { spring: [748, 270] },
+}
+
+export function entrance(zone: Zone, from: Zone, s: Story): XY {
+  const landing = landings[zone]?.[from]
+  if (landing) return [...landing]
+  const door = map[zone].exits[from]
+  let pos: XY = [...map[zone].spawn]
+  if (door) {
+    const [x, y] = door,
+      dx = pos[0] - x,
+      dy = pos[1] - y,
+      len = Math.hypot(dx, dy) || 1
+    for (let i = 125; i >= 0; i -= 10) {
+      const p: XY = [x + (dx * i) / len, y + (dy * i) / len]
+      if (walkable(zone, ...p, s)) {
+        pos = p
+        break
+      }
+    }
+  }
+  return pos
+}
+
 export function present(zone: Zone, s: Story) {
   switch (zone) {
     case 'arrival':

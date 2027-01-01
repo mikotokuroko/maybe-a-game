@@ -13,7 +13,7 @@ import {
 import { can, derive, type Stats, type Story, type Bridge } from '../shared/story'
 import { type VisitorFlower } from '../shared/records'
 import { visitors } from '../shared/api'
-import { map, walkable, type Zone, type XY } from './world'
+import { entrance, type Zone, type XY } from './world'
 import { cue, mix, readPrefs, type Prefs } from './audio'
 import { combatScore, type CombatResult } from './round'
 
@@ -181,22 +181,7 @@ export function go(zone: Zone) {
   const j = run(),
     s = story(),
     from = j.zone
-  const door = map[zone].exits[from]
-  let pos: XY = [...map[zone].spawn]
-  if (door) {
-    const [x, y] = door,
-      dx = pos[0] - x,
-      dy = pos[1] - y,
-      len = Math.hypot(dx, dy) || 1
-    for (let i = 125; i >= 0; i -= 10) {
-      const p: XY = [x + (dx * i) / len, y + (dy * i) / len]
-      if (walkable(zone, ...p, s)) {
-        pos = p
-        break
-      }
-    }
-  }
-  if (zone === 'lily' && from === 'meadow') pos = [1246, 240]
+  const pos = entrance(zone, from, s)
   release()
   const active: Journey = {
     ...j,

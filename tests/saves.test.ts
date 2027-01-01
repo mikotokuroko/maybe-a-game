@@ -13,7 +13,18 @@ import {
   submission,
 } from '../src/shared/saves'
 import { derive, eligible, bloom } from '../src/shared/story'
-import { map, walkable, dist, zones, path, present, type XY } from '../src/game/world'
+import {
+  map,
+  walkable,
+  dist,
+  zones,
+  path,
+  present,
+  entrance,
+  traversable,
+  type Zone,
+  type XY,
+} from '../src/game/world'
 const j = create('秋', 2, [2, 2, 2, 2])
 const fork = {
   ...j,
@@ -168,4 +179,27 @@ it('keeps the route from the lights to the willow inside the concave bank', () =
       }
       expect(dist(from, dest)).toBeLessThan(16)
     }
+})
+
+it('leaves room to walk in every direction at all 22 entrances', () => {
+  const arriving = derive(['note', 'follow'], j.stats)
+  const full = derive(['note', 'follow', 'log1', 'log', 'give', 'moth', 'home', 'skip'], [4, 1, 2, 1])
+  let checked = 0
+  for (const zone of zones) {
+    for (const from of Object.keys(map[zone].exits) as Zone[]) {
+      // The far bank can only be revisited after unlocking the crossing.
+      const s = zone === 'lily' && from === 'grove' ? arriving : full
+      const at = entrance(zone, from, s)
+      expect(dist(at, map[zone].exits[from]!), from + ' to ' + zone).toBeGreaterThan(122)
+      for (let i = 0; i < 16; i++) {
+        const a = (i * Math.PI) / 8
+        const to: XY = [at[0] + Math.cos(a) * 36, at[1] + Math.sin(a) * 36]
+        expect(traversable(zone, at, to, s), from + ' to ' + zone + ' direction ' + i).toBe(true)
+      }
+      checked++
+    }
+  }
+  expect(checked).toBe(22)
+  const at = entrance('rapids', 'meadow', full)
+  expect(traversable('rapids', at, [at[0], at[1] - 120], full)).toBe(true)
 })

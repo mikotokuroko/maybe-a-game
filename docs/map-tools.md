@@ -60,6 +60,8 @@ automatically. Render the plate as an image in the game and use the authored
 world geometry for gameplay. Lily Crossing's completed bridge remains in the
 walk union for static validation. The game only opens that walk region after the bridge puzzle on the river route. Returning explorers from the orchard can use stepping stones.
 
+The [world controller](../src/game/world.ts) calculates the player's landing from the incoming exit and spawn. Its `landings` table contains the exceptions for bends in the river, the falls and the far side of Lily Crossing. Keep the landing outside the return prompt and on the correct bank. The movement tests cover all 22 directed entrances.
+
 After editing geometry or art, rerun the exporter. The Forge preview checks
 the declared geometry and routes, while visual alignment with painted terrain
 still requires inspection of the debug previews. The game controller and

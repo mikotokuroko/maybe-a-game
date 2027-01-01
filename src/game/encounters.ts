@@ -677,7 +677,9 @@ function challenge(b: Bridge) {
   const s = story()
   const pattern: { [K in Bridge]: [string, string[], number[], string] } = {
     log: [
-      'Brace the log. Push with the grain, then steady it, then push once more.',
+      s.stats[0] === 4
+        ? 'Your first push can carry the log past the knot. Two pushes will do it.'
+        : 'Brace the log. Push with the grain, then steady it, then push once more.',
       ['Push', 'Steady'],
       s.stats[0] === 4 ? [0, 0] : [0, 1, 0],
       'log',
@@ -717,7 +719,9 @@ function challenge(b: Bridge) {
               ? 'The right pad draws near.'
               : 'The left pad draws near.'
             : s.stats[0] === 4
-              ? 'A strong push carries you two notches. Push again.'
+              ? count
+                ? 'Just one more push.'
+                : 'Push · Push'
               : 'Push · Steady · Push'
   show([
     {
