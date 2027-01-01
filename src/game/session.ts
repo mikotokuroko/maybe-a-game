@@ -37,6 +37,7 @@ type UI = {
   dialog?: Page
   near?: string
   ready: boolean
+  missingArt?: boolean
   toast?: string
   unsaved: boolean
   flash: number
@@ -84,7 +85,7 @@ export function release() {
   input.action = input.dash = input.run = false
   input.stop()
 }
-export const blocked = () => !!state().dialog || state().panels.length > 0
+export const blocked = () => !state().ready || !!state().dialog || state().panels.length > 0
 export function panel(page?: Panel) {
   release()
   put({ panels: page ? [...state().panels, page] : state().panels.slice(0, -1) })

@@ -10,6 +10,10 @@ The visual direction is a lightly angled, orthographic woodland. Jade and honey 
 * Each of the six hero sheets has twelve 68 × 68 cels, three columns and four rows. The boot anchor is (34, 62). Down, up and right each have a rest and two contacts. The last row is reach, celebrate and sit. The renderer cycles through rest and contact poses and draws a short blink on a south-facing idle. The companion uses separate rest, bound and shy poses.
 * Ten scenery plates, one arena and one restored-spring plate are indexed at 768 × 512 with 104 colours. Phaser displays them in a 1536 × 1024 world. Foreground cover softens over the player. Water glints, ripples, trails, blooms, pollen, drifting petals and shafts of light are runtime effects.
 
+## Loading the forest
+
+[Vite](../vite.config.ts) reads the manifest and builds one cacheable chunk with all 48 transparent props and creatures, the six character sheets and six portraits. The original PNG bytes are preserved. The [art loader](../src/game/assets.ts) requests that chunk, the current clearing and Phaser together. It then prefetches other scenery two pictures at a time. A missing landscape offers a retry in the same journey. The player clock starts once control becomes available. Changing a source image and rebuilding automatically updates the sprite chunk.
+
 ## Rebuild or replace art
 
 Install the [Agent Sprite Forge](https://github.com/0x0funky/agent-sprite-forge) skills and their Python dependencies. The scripts use the interpreter at `$HOME/.codex/venvs/agent-sprite-forge/bin/python` and run from the project root. The default skill tree is the installed 1.2.2 package. Set `FORGE_SKILLS` to the skills folder if its location differs.

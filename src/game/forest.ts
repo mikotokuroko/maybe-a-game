@@ -1,4 +1,5 @@
 import Phaser from 'phaser'
+import { background, decodedBackground, type Artwork, type Landscape } from './assets'
 import layers from '../../art/maps/foliage.json' with { type: 'json' }
 import { Rapids } from './Rapids'
 import {
@@ -9,13 +10,14 @@ import {
   input,
   put,
   persist,
+  release,
   blocked,
   startClock,
   fetchFlowers,
   type Mode,
 } from './session'
 import { battleEnd, guardian, interact, guide, targets, type Target } from './encounters'
-import { zones, map, path, walkable, dist, contains, type Zone, type XY } from './world'
+import { map, path, walkable, dist, contains, type Zone, type XY } from './world'
 import { cue } from './audio'
 import { heroFrameSize, zoomFor, footDepth, covers, eyelids } from './camera'
 import { type Story } from '../shared/story'
@@ -23,10 +25,6 @@ import type { Journey } from '../shared/saves'
 
 type Pic = Phaser.GameObjects.Image
 const PALETTE = { light: 0xfff4d6, blue: 0x79fff9, gold: 0xffd781, pink: 0xffbde6 }
-const props =
-  'spirit bound shy boat otter wave frog mice moth wings fairy snail drawing pebbles crown ribbon bottle berries finch letter apple kite bell plank moonflower waterlily bellflower starbloom bud pad turtle stone light butterfly leaves raft tree cherry sign log fernrock clump mushrooms irisrock branch willow wisteria teal'.split(
-    ' ',
-  )
 type Prop = [string, number, number, number]
 const scenery = layers as unknown as Record<Zone, { accents: Prop[]; foreground: Prop[] }>
 const flowerSlots: XY[] = [
@@ -79,16 +77,46 @@ export class Forest extends Phaser.Scene {
     this.walk = []
     this.interactAt = undefined
   }
-  constructor() {
+  private pending = new Set<Landscape>()
+  constructor(private art: Artwork) {
     super('Forest')
   }
-  preload() {
-    for (const name of [...zones, ...props, 'arena', 'passage'])
-      this.load.image(name, '/art/' + name + '.png')
-    for (let n = 0; n < 6; n++)
-      this.load.spritesheet('hero' + n, '/art/hero' + n + '.png', { frameWidth: 68, frameHeight: 68 })
+  private available(key: Landscape) {
+    if (this.textures.exists(key)) return true
+    if (this.pending.has(key) || state().missingArt) return false
+    // A prefetched location can change in this frame without a loading flash.
+    const cached = decodedBackground(key)
+    if (cached) {
+      this.textures.addImage(key, cached)
+      return true
+    }
+    this.pending.add(key)
+    void background(key)
+      .then((image) => {
+        if (this.sys.isActive()) this.textures.addImage(key, image)
+      })
+      .catch(() => put({ missingArt: true }))
+      .finally(() => this.pending.delete(key))
+    return false
+  }
+  private readyFor(mode: Mode, j: Journey, s: Story) {
+    if (mode === 'fight') return this.available('arena')
+    if (mode !== 'ride') return this.available(j.zone)
+    if (!this.available('spring')) return false
+    if (s.ending === '05') return this.available('passage')
+    if (s.ending !== '01' && s.ending !== '04') return true
+    return (
+      this.available('rapids') &&
+      this.available(s.route === 'follow' ? 'lily' : 'meadow') &&
+      this.available('arrival')
+    )
   }
   create() {
+    for (const [name, image] of Object.entries(this.art)) {
+      if (name.startsWith('hero'))
+        this.textures.addSpriteSheet(name, image, { frameWidth: 68, frameHeight: 68 })
+      else if (!name.startsWith('pose')) this.textures.addImage(name, image)
+    }
     const aura = this.textures.createCanvas('riverlight', 96, 96)
     if (aura) {
       const g = aura.context,
@@ -100,7 +128,6 @@ export class Forest extends Phaser.Scene {
       g.fillRect(0, 0, 96, 96)
       aura.refresh()
     }
-    put({ ready: true })
     fetchFlowers()
     input.stop = this.stopWalk
     this.input.on('pointerdown', (pointer: Phaser.Input.Pointer) => {
@@ -822,12 +849,20 @@ export class Forest extends Phaser.Scene {
       }
       return
     }
+    const s = story(j)
+    if (!this.readyFor(mode, j, s)) {
+      if (ui.ready) {
+        release()
+        put({ ready: false, near: undefined })
+      }
+      return
+    }
+    if (!ui.ready) put({ ready: true, missingArt: false })
     const keys = input.keys,
       axis = (p: string, q: string) => Number(keys.has(p) || keys.has(q))
     const dx = input.axis[0] + axis('ArrowRight', 'KeyD') - axis('ArrowLeft', 'KeyA')
     const dy = input.axis[1] + axis('ArrowDown', 'KeyS') - axis('ArrowUp', 'KeyW')
     if (!ui.panels.length) this.elapsed += dt
-    const s = story(j)
     if (mode === 'fight') this.combat(j, dt, dx, dy)
     else if (mode === 'ride') this.closing(j, s, dt)
     else this.explore(j, s, dt, dx, dy)
@@ -836,7 +871,7 @@ export class Forest extends Phaser.Scene {
 }
 const matchesReady = (j: Journey, s: Story) =>
   s.letter === 'read' || s.seen.has('wish') || j.zone === 'meadow'
-export function mountGame(parent: HTMLElement) {
+export function mountGame(parent: HTMLElement, sprites: Artwork) {
   const game = new Phaser.Game({
     type: Phaser.AUTO,
     parent,
@@ -845,7 +880,7 @@ export function mountGame(parent: HTMLElement) {
     roundPixels: true,
     scale: { mode: Phaser.Scale.RESIZE, width: parent.clientWidth, height: parent.clientHeight },
     input: { keyboard: false, touch: { capture: false } },
-    scene: Forest,
+    scene: new Forest(sprites),
     render: { antialias: false, powerPreference: 'low-power' },
     audio: { noAudio: true },
   })

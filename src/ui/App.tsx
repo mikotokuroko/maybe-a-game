@@ -75,6 +75,7 @@ import {
   type Panel,
 } from '../game/session'
 import { cue, unlock } from '../game/audio'
+import { artURL, background, loadSprites, warmLandscapes } from '../game/assets'
 import { combatScore } from '../game/round'
 import { map, goal } from '../game/world'
 import { battleEnd, interact, spot, targets } from '../game/encounters'
@@ -82,7 +83,7 @@ import { StoryMap } from './StoryMap'
 
 export function Art({ name, cls = '' }: { name: string; cls?: string }) {
   const src = name === 'hero' ? 'pose' + run().avatar : name
-  return <img draggable={false} className={'art ' + cls} src={'/art/' + src + '.png'} alt="" />
+  return <img draggable={false} className={'art ' + cls} src={artURL(src)} alt="" />
 }
 export const clock = (ms: number) =>
   Math.floor(ms / 60000) +
@@ -102,7 +103,8 @@ function keyControls(e: KeyboardEvent) {
     e.isComposing
   )
     return
-  const { dialog, panels, mode } = state()
+  const { dialog, panels, mode, ready } = state()
+  if (!ready && (mode === 'play' || mode === 'fight')) return
   const menu = panels.at(-1)
   const control = (e.target as HTMLElement)?.closest('button')
   if (e.code === 'Escape') {
@@ -779,13 +781,6 @@ function HUD() {
   const near = ui.near ? spot(ui.near, s, j.zone) : null
   const fight = ui.mode === 'fight'
   if (ui.dialog) return <Conversation page={ui.dialog} />
-  if (!ui.ready)
-    return (
-      <div className="loading">
-        <Art name="boat" />
-        Folding the river…
-      </div>
-    )
   return (
     <div className={'hud ' + (fight ? 'fight' : '')}>
       {!fight ? (
@@ -1159,9 +1154,15 @@ export function App() {
   useEffect(() => {
     let game: { destroy: (b: boolean) => void } | undefined,
       live = true
-    import('../game/forest')
-      .then((mod) => {
-        if (live) game = mod.mountGame(stage.current!)
+    const saved = state().book.active
+    const first = saved && !story(saved).ending ? saved.zone : 'arrival'
+    // Start the destination image at the same time as Phaser and the sprites.
+    void background(first).catch(() => {})
+    void Promise.all([import('../game/forest'), loadSprites()])
+      .then(([mod, sprites]) => {
+        if (!live) return
+        game = mod.mountGame(stage.current!, sprites)
+        warmLandscapes()
       })
       .catch(() => fail(true))
     const up = (e: KeyboardEvent) => input.keys.delete(e.code)
@@ -1189,6 +1190,20 @@ export function App() {
         <Creator />
       ) : ui.mode === 'result' ? (
         <Results />
+      ) : !ui.ready ? (
+        <div className="loading" role="status" aria-live="polite">
+          <Art name="boat" />
+          {ui.missingArt ? (
+            <>
+              <span>The river paused. Check your connection.</span>
+              <button className="primary" onClick={() => put({ missingArt: false })}>
+                <RefreshCcw /> Try again
+              </button>
+            </>
+          ) : (
+            <span>Folding the river…</span>
+          )}
+        </div>
       ) : ui.mode === 'ride' ? (
         <div className="closing">
           <p key={ui.rideText}>{ui.rideText}</p>

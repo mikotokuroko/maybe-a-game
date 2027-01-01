@@ -132,6 +132,8 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   const { createServer } = await import('vite')
   const server = await createServer({
     configFile: false,
+    // This isolated Worker has no client dependencies or browser entry point.
+    optimizeDeps: { noDiscovery: true },
     server: { middlewareMode: true, hmr: false, ws: false },
     appType: 'custom',
   })
