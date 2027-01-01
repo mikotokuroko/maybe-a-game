@@ -44,3 +44,33 @@ test('the bank retries in place and opens while later artwork is unavailable', a
   await click('Continue')
   await expect(page.locator('.talktext')).toContainText('Marigold')
 })
+
+test('the illustrated title is visible before the menu code arrives', async ({ page, browserName }) => {
+  let unblock!: () => void
+  const slow = new Promise<void>((done) => {
+    unblock = done
+  })
+  await page.route(/\/(assets\/index-[\w-]+\.js|src\/main\.tsx)$/, async (route) => {
+    await slow
+    await route.continue()
+  })
+  await page.goto('/', { waitUntil: 'commit' })
+  try {
+    await expect(page.getByRole('status')).toHaveText('Finding the river…')
+    const title = page.getByAltText('The Boat That Came Back')
+    await title.evaluate((image: HTMLImageElement) => image.decode())
+    expect((await title.boundingBox())!.height).toBeGreaterThan(55)
+    await expect(page.getByRole('button', { name: 'New Journey' })).toHaveCount(0)
+    await expect(page.locator('.forestCover')).toBeVisible()
+    // On WebKit, screenshot waits for document.fonts.ready, which waits
+    // for the script this test is deliberately holding. Inspect layout above.
+    if (process.env.SHOTS && browserName !== 'webkit')
+      await page.screenshot({ path: process.env.SHOTS + '/early-title.png' })
+  } finally {
+    unblock()
+  }
+  await expect(page.getByRole('button', { name: 'New Journey' })).toBeVisible()
+  await expect(page.getByRole('status')).toHaveCount(0)
+  await expect(page.getByAltText('The Boat That Came Back')).toHaveCount(1)
+  if (process.env.SHOTS) await page.screenshot({ path: process.env.SHOTS + '/title-menu.png' })
+})

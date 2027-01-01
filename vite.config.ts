@@ -12,6 +12,25 @@ function riverSprites(): Plugin {
   const id = 'virtual:river-sprites'
   return {
     name: 'river-sprites',
+    transformIndexHtml(_html, ctx) {
+      // The first playable frame needs both dynamic chunks. Let the browser
+      // request them while the smaller title menu is becoming interactive.
+      return Object.values(ctx.bundle ?? {}).flatMap((file) =>
+        file.type === 'chunk' && file.isDynamicEntry
+          ? [
+              {
+                tag: 'link',
+                attrs: {
+                  rel: 'modulepreload',
+                  href: '/' + file.fileName,
+                  crossorigin: 'anonymous',
+                  fetchpriority: 'low',
+                },
+              },
+            ]
+          : [],
+      )
+    },
     resolveId(name) {
       if (name === id) return '\0' + id
     },
