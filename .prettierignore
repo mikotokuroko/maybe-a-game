@@ -1,0 +1,9 @@
+worker-configuration.d.ts
+node_modules/
+.wrangler/
+.studio/
+dist/
+art/
+public/
+test-results/
+package-lock.json

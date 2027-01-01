@@ -1,0 +1,699 @@
+{
+  "route": "host_image",
+  "pipeline": "Agent Sprite Forge 1.2.2",
+  "art": {
+    "fern/pipeline-meta.json": {
+      "source": "fern.png",
+      "report": "fern/pipeline-meta.json",
+      "status": "pass",
+      "alerts": []
+    },
+    "fern/finish.json": {
+      "source": "fern.png",
+      "report": "fern/finish.json",
+      "status": "needs-visual-review",
+      "alerts": []
+    },
+    "dahlia/pipeline-meta.json": {
+      "source": "dahlia.png",
+      "report": "dahlia/pipeline-meta.json",
+      "status": "pass",
+      "alerts": []
+    },
+    "dahlia/finish.json": {
+      "source": "dahlia.png",
+      "report": "dahlia/finish.json",
+      "status": "needs-visual-review",
+      "alerts": []
+    },
+    "iris/pipeline-meta.json": {
+      "source": "iris.png",
+      "report": "iris/pipeline-meta.json",
+      "status": "pass",
+      "alerts": []
+    },
+    "iris/finish.json": {
+      "source": "iris.png",
+      "report": "iris/finish.json",
+      "status": "needs-visual-review",
+      "alerts": []
+    },
+    "rowan/pipeline-meta.json": {
+      "source": "rowan.png",
+      "report": "rowan/pipeline-meta.json",
+      "status": "pass",
+      "alerts": []
+    },
+    "rowan/finish.json": {
+      "source": "rowan.png",
+      "report": "rowan/finish.json",
+      "status": "needs-visual-review",
+      "alerts": []
+    },
+    "clover/pipeline-meta.json": {
+      "source": "clover.png",
+      "report": "clover/pipeline-meta.json",
+      "status": "pass",
+      "alerts": []
+    },
+    "clover/finish.json": {
+      "source": "clover.png",
+      "report": "clover/finish.json",
+      "status": "needs-visual-review",
+      "alerts": []
+    },
+    "aster/pipeline-meta.json": {
+      "source": "aster.png",
+      "report": "aster/pipeline-meta.json",
+      "status": "pass",
+      "alerts": []
+    },
+    "aster/finish.json": {
+      "source": "aster.png",
+      "report": "aster/finish.json",
+      "status": "needs-visual-review",
+      "alerts": []
+    },
+    "riverfolk/prop-pack.json": {
+      "source": "riverfolk.png",
+      "report": "riverfolk/prop-pack.json",
+      "status": "pass",
+      "alerts": []
+    },
+    "things/prop-pack.json": {
+      "source": "things.png",
+      "report": "things/prop-pack.json",
+      "status": "pass",
+      "alerts": []
+    },
+    "blooms/prop-pack.json": {
+      "source": "blooms.png",
+      "report": "blooms/prop-pack.json",
+      "status": "pass",
+      "alerts": []
+    },
+    "canopy/prop-pack.json": {
+      "source": "canopy.png",
+      "report": "canopy/prop-pack.json",
+      "status": "pass",
+      "alerts": []
+    },
+    "arrival/plate.json": {
+      "source": "arrival.png",
+      "report": "arrival/plate.json",
+      "status": "needs-visual-review",
+      "alerts": []
+    },
+    "grove/plate.json": {
+      "source": "grove.png",
+      "report": "grove/plate.json",
+      "status": "needs-visual-review",
+      "alerts": []
+    },
+    "lily/plate.json": {
+      "source": "lily.png",
+      "report": "lily/plate.json",
+      "status": "needs-visual-review",
+      "alerts": []
+    },
+    "orchard/plate.json": {
+      "source": "orchard.png",
+      "report": "orchard/plate.json",
+      "status": "needs-visual-review",
+      "alerts": []
+    },
+    "meadow/plate.json": {
+      "source": "meadow.png",
+      "report": "meadow/plate.json",
+      "status": "needs-visual-review",
+      "alerts": []
+    },
+    "rapids/plate.json": {
+      "source": "rapids.png",
+      "report": "rapids/plate.json",
+      "status": "needs-visual-review",
+      "alerts": []
+    },
+    "spring/plate.json": {
+      "source": "spring.png",
+      "report": "spring/plate.json",
+      "status": "needs-visual-review",
+      "alerts": []
+    },
+    "hollow/plate.json": {
+      "source": "hollow.png",
+      "report": "hollow/plate.json",
+      "status": "needs-visual-review",
+      "alerts": []
+    },
+    "village/plate.json": {
+      "source": "village.png",
+      "report": "village/plate.json",
+      "status": "needs-visual-review",
+      "alerts": []
+    },
+    "falls/plate.json": {
+      "source": "falls.png",
+      "report": "falls/plate.json",
+      "status": "needs-visual-review",
+      "alerts": []
+    },
+    "arena/plate.json": {
+      "source": "arena.png",
+      "report": "arena/plate.json",
+      "status": "needs-visual-review",
+      "alerts": []
+    },
+    "passage/plate.json": {
+      "source": "passage.png",
+      "report": "passage/plate.json",
+      "status": "needs-visual-review",
+      "alerts": []
+    }
+  },
+  "map": {
+    "arrival": {
+      "document": "pass",
+      "navigation": "pass",
+      "preview": "pass",
+      "browser": "pass",
+      "warnings": [],
+      "exits": 1,
+      "interactions": 11
+    },
+    "grove": {
+      "document": "pass",
+      "navigation": "pass",
+      "preview": "pass",
+      "browser": "pass",
+      "warnings": [],
+      "exits": 4,
+      "interactions": 8
+    },
+    "lily": {
+      "document": "pass",
+      "navigation": "pass",
+      "preview": "pass",
+      "browser": "pass",
+      "warnings": [],
+      "exits": 2,
+      "interactions": 6
+    },
+    "orchard": {
+      "document": "pass",
+      "navigation": "pass",
+      "preview": "pass",
+      "browser": "pass",
+      "warnings": [],
+      "exits": 3,
+      "interactions": 5
+    },
+    "meadow": {
+      "document": "pass",
+      "navigation": "pass",
+      "preview": "pass",
+      "browser": "pass",
+      "warnings": [],
+      "exits": 3,
+      "interactions": 11
+    },
+    "rapids": {
+      "document": "pass",
+      "navigation": "pass",
+      "preview": "pass",
+      "browser": "pass",
+      "warnings": [],
+      "exits": 3,
+      "interactions": 6
+    },
+    "spring": {
+      "document": "pass",
+      "navigation": "pass",
+      "preview": "pass",
+      "browser": "pass",
+      "warnings": [],
+      "exits": 2,
+      "interactions": 4
+    },
+    "hollow": {
+      "document": "pass",
+      "navigation": "pass",
+      "preview": "pass",
+      "browser": "pass",
+      "warnings": [],
+      "exits": 1,
+      "interactions": 2
+    },
+    "village": {
+      "document": "pass",
+      "navigation": "pass",
+      "preview": "pass",
+      "browser": "pass",
+      "warnings": [],
+      "exits": 1,
+      "interactions": 1
+    },
+    "falls": {
+      "document": "pass",
+      "navigation": "pass",
+      "preview": "pass",
+      "browser": "pass",
+      "warnings": [],
+      "exits": 2,
+      "interactions": 0
+    }
+  },
+  "earlier": [
+    {
+      "source": "riverfolk.png",
+      "report": "riverfolk/grid/prop-pack.json",
+      "status": "warn",
+      "alerts": [
+        {
+          "id": "edge_touch",
+          "status": "warn",
+          "value": [
+            "wave",
+            "frog",
+            "moth",
+            "wings",
+            "fairy"
+          ],
+          "threshold": 0
+        },
+        {
+          "id": "strategy_aspect",
+          "status": "warn",
+          "value": [
+            "boat 293x180"
+          ],
+          "threshold": 1.6
+        }
+      ]
+    },
+    {
+      "source": "things.png",
+      "report": "things/grid/prop-pack.json",
+      "status": "warn",
+      "alerts": [
+        {
+          "id": "edge_touch",
+          "status": "warn",
+          "value": [
+            "berries",
+            "kite",
+            "bell",
+            "plank"
+          ],
+          "threshold": 0
+        },
+        {
+          "id": "dropped_area",
+          "status": "warn",
+          "value": {
+            "crown": 0.0181,
+            "berries": 0.0003,
+            "bell": 0.0052
+          },
+          "threshold": 0.01
+        },
+        {
+          "id": "strategy_aspect",
+          "status": "warn",
+          "value": [
+            "plank 336x174"
+          ],
+          "threshold": 1.6
+        }
+      ]
+    },
+    {
+      "source": "blooms.png",
+      "report": "blooms/grid/prop-pack.json",
+      "status": "warn",
+      "alerts": [
+        {
+          "id": "edge_touch",
+          "status": "warn",
+          "value": [
+            "moonflower",
+            "bellflower",
+            "starbloom",
+            "bud",
+            "turtle",
+            "stone",
+            "butterfly",
+            "leaves"
+          ],
+          "threshold": 0
+        },
+        {
+          "id": "dropped_area",
+          "status": "warn",
+          "value": {
+            "bud": 0.0005,
+            "turtle": 0.0011,
+            "stone": 0.0006,
+            "light": 0.1108,
+            "butterfly": 0.0032
+          },
+          "threshold": 0.01
+        },
+        {
+          "id": "strategy_aspect",
+          "status": "warn",
+          "value": [
+            "raft 325x200"
+          ],
+          "threshold": 1.6
+        }
+      ]
+    },
+    {
+      "source": "canopy.png",
+      "report": "canopy/grid/prop-pack.json",
+      "status": "warn",
+      "alerts": [
+        {
+          "id": "strategy_aspect",
+          "status": "warn",
+          "value": [
+            "log 334x202"
+          ],
+          "threshold": 1.6
+        }
+      ]
+    },
+    {
+      "source": "canopy.png",
+      "report": "canopy/automatic/prop-pack.json",
+      "status": "warn",
+      "alerts": [
+        {
+          "id": "auto_box_unowned",
+          "status": "warn",
+          "value": 1,
+          "threshold": 0
+        }
+      ]
+    },
+    {
+      "source": "arrival/map-bundle.json",
+      "report": "first/bundle-qa.json",
+      "status": "warn",
+      "alerts": [
+        {
+          "id": "document",
+          "status": "warn",
+          "value": {
+            "errors": 0,
+            "warnings": 1
+          },
+          "threshold": {
+            "errors": 0
+          }
+        }
+      ],
+      "problems": [
+        {
+          "severity": "warning",
+          "path": "$",
+          "message": "unknown top-level field(s) ignored: waterRegions",
+          "code": "rule"
+        }
+      ]
+    },
+    {
+      "source": "grove/map-bundle.json",
+      "report": "first/bundle-qa.json",
+      "status": "warn",
+      "alerts": [
+        {
+          "id": "document",
+          "status": "warn",
+          "value": {
+            "errors": 0,
+            "warnings": 1
+          },
+          "threshold": {
+            "errors": 0
+          }
+        }
+      ],
+      "problems": [
+        {
+          "severity": "warning",
+          "path": "$",
+          "message": "unknown top-level field(s) ignored: waterRegions",
+          "code": "rule"
+        }
+      ]
+    },
+    {
+      "source": "lily/map-bundle.json",
+      "report": "first/bundle-qa.json",
+      "status": "warn",
+      "alerts": [
+        {
+          "id": "document",
+          "status": "warn",
+          "value": {
+            "errors": 0,
+            "warnings": 1
+          },
+          "threshold": {
+            "errors": 0
+          }
+        }
+      ],
+      "problems": [
+        {
+          "severity": "warning",
+          "path": "$",
+          "message": "unknown top-level field(s) ignored: waterRegions",
+          "code": "rule"
+        }
+      ]
+    },
+    {
+      "source": "orchard/map-bundle.json",
+      "report": "first/bundle-qa.json",
+      "status": "warn",
+      "alerts": [
+        {
+          "id": "document",
+          "status": "warn",
+          "value": {
+            "errors": 0,
+            "warnings": 1
+          },
+          "threshold": {
+            "errors": 0
+          }
+        }
+      ],
+      "problems": [
+        {
+          "severity": "warning",
+          "path": "$",
+          "message": "unknown top-level field(s) ignored: waterRegions",
+          "code": "rule"
+        }
+      ]
+    },
+    {
+      "source": "meadow/map-bundle.json",
+      "report": "first/bundle-qa.json",
+      "status": "warn",
+      "alerts": [
+        {
+          "id": "document",
+          "status": "warn",
+          "value": {
+            "errors": 0,
+            "warnings": 1
+          },
+          "threshold": {
+            "errors": 0
+          }
+        }
+      ],
+      "problems": [
+        {
+          "severity": "warning",
+          "path": "$",
+          "message": "unknown top-level field(s) ignored: waterRegions",
+          "code": "rule"
+        }
+      ]
+    },
+    {
+      "source": "rapids/map-bundle.json",
+      "report": "first/bundle-qa.json",
+      "status": "warn",
+      "alerts": [
+        {
+          "id": "document",
+          "status": "warn",
+          "value": {
+            "errors": 0,
+            "warnings": 1
+          },
+          "threshold": {
+            "errors": 0
+          }
+        }
+      ],
+      "problems": [
+        {
+          "severity": "warning",
+          "path": "$",
+          "message": "unknown top-level field(s) ignored: waterRegions",
+          "code": "rule"
+        }
+      ]
+    },
+    {
+      "source": "spring/map-bundle.json",
+      "report": "first/bundle-qa.json",
+      "status": "warn",
+      "alerts": [
+        {
+          "id": "document",
+          "status": "warn",
+          "value": {
+            "errors": 0,
+            "warnings": 1
+          },
+          "threshold": {
+            "errors": 0
+          }
+        }
+      ],
+      "problems": [
+        {
+          "severity": "warning",
+          "path": "$",
+          "message": "unknown top-level field(s) ignored: waterRegions",
+          "code": "rule"
+        }
+      ]
+    },
+    {
+      "source": "hollow/map-bundle.json",
+      "report": "first/bundle-qa.json",
+      "status": "warn",
+      "alerts": [
+        {
+          "id": "document",
+          "status": "warn",
+          "value": {
+            "errors": 0,
+            "warnings": 1
+          },
+          "threshold": {
+            "errors": 0
+          }
+        }
+      ],
+      "problems": [
+        {
+          "severity": "warning",
+          "path": "$",
+          "message": "unknown top-level field(s) ignored: waterRegions",
+          "code": "rule"
+        }
+      ]
+    },
+    {
+      "source": "village/map-bundle.json",
+      "report": "first/bundle-qa.json",
+      "status": "warn",
+      "alerts": [
+        {
+          "id": "document",
+          "status": "warn",
+          "value": {
+            "errors": 0,
+            "warnings": 1
+          },
+          "threshold": {
+            "errors": 0
+          }
+        }
+      ],
+      "problems": [
+        {
+          "severity": "warning",
+          "path": "$",
+          "message": "unknown top-level field(s) ignored: waterRegions",
+          "code": "rule"
+        }
+      ]
+    },
+    {
+      "source": "falls/map-bundle.json",
+      "report": "first/bundle-qa.json",
+      "status": "warn",
+      "alerts": [
+        {
+          "id": "document",
+          "status": "warn",
+          "value": {
+            "errors": 0,
+            "warnings": 1
+          },
+          "threshold": {
+            "errors": 0
+          }
+        }
+      ],
+      "problems": [
+        {
+          "severity": "warning",
+          "path": "$",
+          "message": "unknown top-level field(s) ignored: waterRegions",
+          "code": "rule"
+        }
+      ]
+    },
+    {
+      "source": "cast.png",
+      "report": "cast/reference/pipeline-meta.json",
+      "status": "warn",
+      "alerts": [
+        {
+          "id": "source_edge_touch_frames",
+          "status": "warn",
+          "value": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "threshold": []
+        }
+      ]
+    }
+  ]
+}

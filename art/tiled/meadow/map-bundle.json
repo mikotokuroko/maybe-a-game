@@ -1,0 +1,219 @@
+{
+  "schema": "generate2dmap.map_bundle.v2",
+  "id": "meadow",
+  "name": "Glasswing Meadow",
+  "world": {
+    "width": 1536,
+    "height": 1024,
+    "unit": "px"
+  },
+  "layers": [
+    {
+      "name": "plate",
+      "kind": "image",
+      "image": "../../originals/meadow.png",
+      "sha256": "a1fe63a4059a056b5cf48af6fe13365371a9dc70857a61862e3e88662803f053"
+    }
+  ],
+  "collision": {
+    "actorRadius": 8,
+    "ySquash": 0.5,
+    "walkRegions": [
+      {
+        "polygon": [
+          [
+            574,
+            984
+          ],
+          [
+            686,
+            985
+          ],
+          [
+            829,
+            891
+          ],
+          [
+            1140,
+            848
+          ],
+          [
+            1181,
+            672
+          ],
+          [
+            1123,
+            469
+          ],
+          [
+            1256,
+            278
+          ],
+          [
+            1133,
+            154
+          ],
+          [
+            905,
+            99
+          ],
+          [
+            743,
+            16
+          ],
+          [
+            675,
+            22
+          ],
+          [
+            617,
+            102
+          ],
+          [
+            340,
+            203
+          ],
+          [
+            152,
+            378
+          ],
+          [
+            178,
+            618
+          ],
+          [
+            299,
+            785
+          ],
+          [
+            494,
+            884
+          ]
+        ]
+      }
+    ],
+    "solids": []
+  },
+  "spawns": [
+    {
+      "id": "spawn",
+      "x": 644,
+      "y": 813
+    }
+  ],
+  "portals": [
+    {
+      "id": "to-lily",
+      "to": "lily:spawn",
+      "circle": [
+        765,
+        885,
+        4
+      ],
+      "entranceByFrom": {
+        "lily": "spawn",
+        "orchard": "spawn",
+        "rapids": "spawn"
+      },
+      "reciprocal": true
+    },
+    {
+      "id": "to-orchard",
+      "to": "orchard:spawn",
+      "circle": [
+        585,
+        911,
+        4
+      ],
+      "entranceByFrom": {
+        "lily": "spawn",
+        "orchard": "spawn",
+        "rapids": "spawn"
+      },
+      "reciprocal": true
+    },
+    {
+      "id": "to-rapids",
+      "to": "rapids:spawn",
+      "circle": [
+        719,
+        84,
+        4
+      ],
+      "entranceByFrom": {
+        "lily": "spawn",
+        "orchard": "spawn",
+        "rapids": "spawn"
+      },
+      "reciprocal": true
+    }
+  ],
+  "interactions": [
+    {
+      "id": "moth",
+      "x": 666,
+      "y": 719,
+      "reach": 115
+    },
+    {
+      "id": "rose",
+      "x": 392,
+      "y": 641,
+      "reach": 115
+    },
+    {
+      "id": "gold",
+      "x": 615,
+      "y": 320,
+      "reach": 115
+    },
+    {
+      "id": "blue",
+      "x": 947,
+      "y": 438,
+      "reach": 115
+    },
+    {
+      "id": "finch",
+      "x": 1033,
+      "y": 731,
+      "reach": 115
+    },
+    {
+      "id": "ribbon",
+      "x": 304,
+      "y": 368,
+      "reach": 115
+    },
+    {
+      "id": "echo",
+      "x": 807,
+      "y": 237,
+      "reach": 115
+    },
+    {
+      "id": "rest",
+      "x": 469,
+      "y": 511,
+      "reach": 115
+    },
+    {
+      "id": "light4",
+      "x": 288,
+      "y": 566,
+      "reach": 115
+    },
+    {
+      "id": "light5",
+      "x": 1077,
+      "y": 290,
+      "reach": 115
+    },
+    {
+      "id": "save",
+      "x": 804,
+      "y": 790,
+      "reach": 115
+    }
+  ]
+}

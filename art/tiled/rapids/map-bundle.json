@@ -1,0 +1,209 @@
+{
+  "schema": "generate2dmap.map_bundle.v2",
+  "id": "rapids",
+  "name": "Silver Rapids",
+  "world": {
+    "width": 1536,
+    "height": 1024,
+    "unit": "px"
+  },
+  "layers": [
+    {
+      "name": "plate",
+      "kind": "image",
+      "image": "../../originals/rapids.png",
+      "sha256": "d10ebf1c000035dceefef9c918ec154297dea9374308fd969c1e53905886ed71"
+    }
+  ],
+  "collision": {
+    "actorRadius": 8,
+    "ySquash": 0.5,
+    "walkRegions": [
+      {
+        "polygon": [
+          [
+            604,
+            990
+          ],
+          [
+            734,
+            990
+          ],
+          [
+            681,
+            907
+          ],
+          [
+            611,
+            805
+          ],
+          [
+            828,
+            770
+          ],
+          [
+            936,
+            660
+          ],
+          [
+            874,
+            597
+          ],
+          [
+            963,
+            482
+          ],
+          [
+            819,
+            410
+          ],
+          [
+            639,
+            335
+          ],
+          [
+            561,
+            289
+          ],
+          [
+            402,
+            240
+          ],
+          [
+            291,
+            198
+          ],
+          [
+            314,
+            92
+          ],
+          [
+            248,
+            53
+          ],
+          [
+            196,
+            124
+          ],
+          [
+            229,
+            230
+          ],
+          [
+            164,
+            353
+          ],
+          [
+            239,
+            485
+          ],
+          [
+            213,
+            645
+          ],
+          [
+            413,
+            776
+          ],
+          [
+            459,
+            868
+          ]
+        ]
+      }
+    ],
+    "solids": []
+  },
+  "spawns": [
+    {
+      "id": "spawn",
+      "x": 584,
+      "y": 747
+    }
+  ],
+  "portals": [
+    {
+      "id": "to-meadow",
+      "to": "meadow:spawn",
+      "circle": [
+        663,
+        940,
+        4
+      ],
+      "entranceByFrom": {
+        "meadow": "spawn",
+        "spring": "spawn",
+        "falls": "spawn"
+      },
+      "reciprocal": true
+    },
+    {
+      "id": "to-spring",
+      "to": "spring:spawn",
+      "circle": [
+        266,
+        124,
+        4
+      ],
+      "entranceByFrom": {
+        "meadow": "spawn",
+        "spring": "spawn",
+        "falls": "spawn"
+      },
+      "reciprocal": true
+    },
+    {
+      "id": "to-falls",
+      "to": "falls:spawn",
+      "circle": [
+        396,
+        285,
+        4
+      ],
+      "entranceByFrom": {
+        "meadow": "spawn",
+        "spring": "spawn",
+        "falls": "spawn"
+      },
+      "reciprocal": true
+    }
+  ],
+  "interactions": [
+    {
+      "id": "shade",
+      "x": 689,
+      "y": 704,
+      "reach": 115
+    },
+    {
+      "id": "guardian",
+      "x": 789,
+      "y": 508,
+      "reach": 115
+    },
+    {
+      "id": "bottle",
+      "x": 302,
+      "y": 402,
+      "reach": 115
+    },
+    {
+      "id": "light6",
+      "x": 331,
+      "y": 582,
+      "reach": 115
+    },
+    {
+      "id": "light7",
+      "x": 553,
+      "y": 431,
+      "reach": 115
+    },
+    {
+      "id": "save",
+      "x": 603,
+      "y": 573,
+      "reach": 115
+    }
+  ]
+}

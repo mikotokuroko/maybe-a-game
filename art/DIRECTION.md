@@ -1,0 +1,7 @@
+# River light
+
+The camera looks down a little behind the traveller. Each connected clearing is a 1536 × 1024 field measured from its top left. The Phaser camera centres on the traveller with a small vertical offset and clamps to the world bounds. The traveller is 106 units tall in a 136 × 136 frame with a point at the boots, using the landing in Arrival Bank as scale reference. Tree canopy, bank cover, companion, particles, water, actors, reflections and interaction cues remain separate from the ground.
+
+From Arrival Bank, climb to Whispering Grove. Walk east to Lily Crossing or west into the Forgotten Orchard. A side trip under the mushrooms loops back to the grove. Fairies keep a hidden inlet beyond the orchard. Both banks reach Glasswing Meadow, then Silver Rapids and the First Spring. Travel between clearings by walking up to their passages. The river runs the other way. Each location has its own navigation polygons, interaction anchors, shore and entry points. Time advances with the water from a honeyed afternoon to blue dusk.
+
+Cast order is Fern, Dahlia, Iris, Rowan, Clover and Aster. Refer to cast.png for locked identity. Front, rear and profile alternate two contact poses with a passing pose. Mirror the right-facing walk to travel left. Register the boots, allow the hem to move. Keep the sitting pose on the seat line. Use painted gestures for reaching, delight and rest. No video provider is required.

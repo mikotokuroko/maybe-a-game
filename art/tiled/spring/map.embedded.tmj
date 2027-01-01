@@ -1,0 +1,714 @@
+{
+  "compressionlevel": -1,
+  "height": 64,
+  "infinite": false,
+  "layers": [
+    {
+      "id": 1,
+      "image": "../../originals/spring.png",
+      "imageheight": 1024,
+      "imagewidth": 1536,
+      "name": "plate",
+      "offsetx": 0,
+      "offsety": 0,
+      "opacity": 1,
+      "repeatx": false,
+      "repeaty": false,
+      "type": "imagelayer",
+      "visible": true,
+      "x": 0,
+      "y": 0
+    },
+    {
+      "draworder": "index",
+      "id": 2,
+      "name": "collision",
+      "objects": [
+        {
+          "id": 1,
+          "name": "region-0",
+          "type": "walkRegion",
+          "rotation": 0,
+          "visible": true,
+          "x": 149,
+          "y": 495,
+          "width": 0,
+          "height": 0,
+          "polygon": [
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "x": 208,
+              "y": 48
+            },
+            {
+              "x": 455,
+              "y": 125
+            },
+            {
+              "x": 769,
+              "y": 96
+            },
+            {
+              "x": 999,
+              "y": 69
+            },
+            {
+              "x": 1232,
+              "y": 197
+            },
+            {
+              "x": 1048,
+              "y": 268
+            },
+            {
+              "x": 811,
+              "y": 401
+            },
+            {
+              "x": 642,
+              "y": 411
+            },
+            {
+              "x": 599,
+              "y": 509
+            },
+            {
+              "x": 477,
+              "y": 509
+            },
+            {
+              "x": 405,
+              "y": 418
+            },
+            {
+              "x": 262,
+              "y": 310
+            },
+            {
+              "x": 93,
+              "y": 267
+            },
+            {
+              "x": 164,
+              "y": 181
+            },
+            {
+              "x": -20,
+              "y": 81
+            }
+          ]
+        }
+      ],
+      "opacity": 1,
+      "type": "objectgroup",
+      "visible": false,
+      "x": 0,
+      "y": 0,
+      "properties": [
+        {
+          "name": "actorRadius",
+          "type": "float",
+          "value": 8
+        },
+        {
+          "name": "ySquash",
+          "type": "float",
+          "value": 0.5
+        },
+        {
+          "name": "navCell",
+          "type": "int",
+          "value": 4
+        },
+        {
+          "name": "semantics",
+          "type": "string",
+          "value": "plan Appendix C; tile collision lives in the tilesets"
+        }
+      ]
+    },
+    {
+      "draworder": "index",
+      "id": 3,
+      "name": "interactions",
+      "objects": [
+        {
+          "height": 0,
+          "id": 2,
+          "name": "spawn",
+          "point": true,
+          "properties": [],
+          "rotation": 0,
+          "type": "spawn",
+          "visible": true,
+          "width": 0,
+          "x": 744,
+          "y": 812
+        },
+        {
+          "id": 3,
+          "name": "to-rapids",
+          "type": "portal",
+          "rotation": 0,
+          "visible": true,
+          "x": 678,
+          "y": 953,
+          "width": 8,
+          "height": 8,
+          "ellipse": true,
+          "properties": [
+            {
+              "name": "to",
+              "type": "string",
+              "value": "rapids:spawn"
+            },
+            {
+              "name": "activation",
+              "type": "string",
+              "value": "crossing"
+            },
+            {
+              "name": "latch",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "requiresMovement",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "entranceByFrom",
+              "type": "string",
+              "value": "{\"rapids\":\"spawn\",\"falls\":\"spawn\"}"
+            }
+          ]
+        },
+        {
+          "id": 4,
+          "name": "to-falls",
+          "type": "portal",
+          "rotation": 0,
+          "visible": true,
+          "x": 816,
+          "y": 848,
+          "width": 8,
+          "height": 8,
+          "ellipse": true,
+          "properties": [
+            {
+              "name": "to",
+              "type": "string",
+              "value": "falls:spawn"
+            },
+            {
+              "name": "activation",
+              "type": "string",
+              "value": "crossing"
+            },
+            {
+              "name": "latch",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "requiresMovement",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "entranceByFrom",
+              "type": "string",
+              "value": "{\"rapids\":\"spawn\",\"falls\":\"spawn\"}"
+            }
+          ]
+        },
+        {
+          "height": 0,
+          "id": 5,
+          "name": "reflection",
+          "point": true,
+          "properties": [
+            {
+              "name": "reach",
+              "type": "float",
+              "value": 115
+            }
+          ],
+          "rotation": 0,
+          "type": "interaction",
+          "visible": true,
+          "width": 0,
+          "x": 706,
+          "y": 628
+        },
+        {
+          "height": 0,
+          "id": 6,
+          "name": "light8",
+          "point": true,
+          "properties": [
+            {
+              "name": "reach",
+              "type": "float",
+              "value": 115
+            }
+          ],
+          "rotation": 0,
+          "type": "interaction",
+          "visible": true,
+          "width": 0,
+          "x": 422,
+          "y": 701
+        },
+        {
+          "height": 0,
+          "id": 7,
+          "name": "light9",
+          "point": true,
+          "properties": [
+            {
+              "name": "reach",
+              "type": "float",
+              "value": 115
+            }
+          ],
+          "rotation": 0,
+          "type": "interaction",
+          "visible": true,
+          "width": 0,
+          "x": 1058,
+          "y": 713
+        },
+        {
+          "height": 0,
+          "id": 8,
+          "name": "save",
+          "point": true,
+          "properties": [
+            {
+              "name": "reach",
+              "type": "float",
+              "value": 115
+            }
+          ],
+          "rotation": 0,
+          "type": "interaction",
+          "visible": true,
+          "width": 0,
+          "x": 815,
+          "y": 657
+        }
+      ],
+      "opacity": 1,
+      "type": "objectgroup",
+      "visible": true,
+      "x": 0,
+      "y": 0
+    },
+    {
+      "id": 4,
+      "name": "water",
+      "type": "objectgroup",
+      "draworder": "index",
+      "visible": false,
+      "opacity": 1,
+      "x": 0,
+      "y": 0,
+      "objects": [
+        {
+          "id": 9,
+          "name": "water-0",
+          "type": "waterRegion",
+          "x": 220,
+          "y": 393,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "polygon": [
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "x": 256,
+              "y": -130
+            },
+            {
+              "x": 599,
+              "y": -138
+            },
+            {
+              "x": 904,
+              "y": -89
+            },
+            {
+              "x": 1121,
+              "y": 55
+            },
+            {
+              "x": 1132,
+              "y": 162
+            },
+            {
+              "x": 1302,
+              "y": 217
+            },
+            {
+              "x": 1298,
+              "y": 342
+            },
+            {
+              "x": 1153,
+              "y": 234
+            },
+            {
+              "x": 979,
+              "y": 137
+            },
+            {
+              "x": 719,
+              "y": 175
+            },
+            {
+              "x": 488,
+              "y": 199
+            },
+            {
+              "x": 187,
+              "y": 120
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "name": "accents",
+      "type": "objectgroup",
+      "draworder": "index",
+      "visible": false,
+      "opacity": 1,
+      "x": 0,
+      "y": 0,
+      "objects": [
+        {
+          "id": 10,
+          "name": "irisrock",
+          "type": "foliage",
+          "x": 974,
+          "y": 871,
+          "visible": true,
+          "point": true,
+          "properties": [
+            {
+              "name": "image",
+              "type": "file",
+              "value": "../../../public/art/irisrock.png"
+            },
+            {
+              "name": "size",
+              "type": "int",
+              "value": 129
+            },
+            {
+              "name": "depth",
+              "type": "int",
+              "value": 871
+            },
+            {
+              "name": "flipX",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "scrollFactor",
+              "type": "float",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": 11,
+          "name": "clump",
+          "type": "foliage",
+          "x": 365,
+          "y": 800,
+          "visible": true,
+          "point": true,
+          "properties": [
+            {
+              "name": "image",
+              "type": "file",
+              "value": "../../../public/art/clump.png"
+            },
+            {
+              "name": "size",
+              "type": "int",
+              "value": 176
+            },
+            {
+              "name": "depth",
+              "type": "int",
+              "value": 800
+            },
+            {
+              "name": "flipX",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "scrollFactor",
+              "type": "float",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": 12,
+          "name": "wisteria",
+          "type": "foliage",
+          "x": 512,
+          "y": 301,
+          "visible": true,
+          "point": true,
+          "properties": [
+            {
+              "name": "image",
+              "type": "file",
+              "value": "../../../public/art/wisteria.png"
+            },
+            {
+              "name": "size",
+              "type": "int",
+              "value": 375
+            },
+            {
+              "name": "depth",
+              "type": "int",
+              "value": 301
+            },
+            {
+              "name": "flipX",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "scrollFactor",
+              "type": "float",
+              "value": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "name": "foreground",
+      "type": "objectgroup",
+      "draworder": "index",
+      "visible": false,
+      "opacity": 1,
+      "x": 0,
+      "y": 0,
+      "objects": [
+        {
+          "id": 13,
+          "name": "wisteria",
+          "type": "foliage",
+          "x": 90,
+          "y": 209,
+          "visible": true,
+          "point": true,
+          "properties": [
+            {
+              "name": "image",
+              "type": "file",
+              "value": "../../../public/art/wisteria.png"
+            },
+            {
+              "name": "size",
+              "type": "int",
+              "value": 340
+            },
+            {
+              "name": "depth",
+              "type": "int",
+              "value": 1510
+            },
+            {
+              "name": "flipX",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "scrollFactor",
+              "type": "float",
+              "value": 0.963
+            }
+          ]
+        },
+        {
+          "id": 14,
+          "name": "wisteria",
+          "type": "foliage",
+          "x": 360,
+          "y": 145,
+          "visible": true,
+          "point": true,
+          "properties": [
+            {
+              "name": "image",
+              "type": "file",
+              "value": "../../../public/art/wisteria.png"
+            },
+            {
+              "name": "size",
+              "type": "int",
+              "value": 340
+            },
+            {
+              "name": "depth",
+              "type": "int",
+              "value": 1511
+            },
+            {
+              "name": "flipX",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "scrollFactor",
+              "type": "float",
+              "value": 0.963
+            }
+          ]
+        },
+        {
+          "id": 15,
+          "name": "wisteria",
+          "type": "foliage",
+          "x": 1190,
+          "y": 134,
+          "visible": true,
+          "point": true,
+          "properties": [
+            {
+              "name": "image",
+              "type": "file",
+              "value": "../../../public/art/wisteria.png"
+            },
+            {
+              "name": "size",
+              "type": "int",
+              "value": 340
+            },
+            {
+              "name": "depth",
+              "type": "int",
+              "value": 1512
+            },
+            {
+              "name": "flipX",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "scrollFactor",
+              "type": "float",
+              "value": 0.963
+            }
+          ]
+        },
+        {
+          "id": 16,
+          "name": "wisteria",
+          "type": "foliage",
+          "x": 1480,
+          "y": 244,
+          "visible": true,
+          "point": true,
+          "properties": [
+            {
+              "name": "image",
+              "type": "file",
+              "value": "../../../public/art/wisteria.png"
+            },
+            {
+              "name": "size",
+              "type": "int",
+              "value": 340
+            },
+            {
+              "name": "depth",
+              "type": "int",
+              "value": 1513
+            },
+            {
+              "name": "flipX",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "scrollFactor",
+              "type": "float",
+              "value": 0.963
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "nextlayerid": 7,
+  "nextobjectid": 17,
+  "orientation": "orthogonal",
+  "properties": [
+    {
+      "name": "mapId",
+      "type": "string",
+      "value": "spring"
+    },
+    {
+      "name": "bundleSchema",
+      "type": "string",
+      "value": "generate2dmap.map_bundle.v2"
+    },
+    {
+      "name": "worldWidth",
+      "type": "float",
+      "value": 1536
+    },
+    {
+      "name": "worldHeight",
+      "type": "float",
+      "value": 1024
+    },
+    {
+      "name": "generator",
+      "type": "string",
+      "value": "generate2dmap export_tiled.py 1.2.2"
+    },
+    {
+      "name": "actorRadius",
+      "type": "float",
+      "value": 8
+    },
+    {
+      "name": "ySquash",
+      "type": "float",
+      "value": 0.5
+    }
+  ],
+  "renderorder": "right-down",
+  "tiledversion": "1.11.0",
+  "tileheight": 16,
+  "tilesets": [],
+  "tilewidth": 16,
+  "type": "map",
+  "version": "1.10",
+  "width": 96
+}

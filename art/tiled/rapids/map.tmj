@@ -1,0 +1,803 @@
+{
+  "compressionlevel": -1,
+  "height": 64,
+  "infinite": false,
+  "layers": [
+    {
+      "id": 1,
+      "image": "../../originals/rapids.png",
+      "imageheight": 1024,
+      "imagewidth": 1536,
+      "name": "plate",
+      "offsetx": 0,
+      "offsety": 0,
+      "opacity": 1,
+      "repeatx": false,
+      "repeaty": false,
+      "type": "imagelayer",
+      "visible": true,
+      "x": 0,
+      "y": 0
+    },
+    {
+      "draworder": "index",
+      "id": 2,
+      "name": "collision",
+      "objects": [
+        {
+          "id": 1,
+          "name": "region-0",
+          "type": "walkRegion",
+          "rotation": 0,
+          "visible": true,
+          "x": 604,
+          "y": 990,
+          "width": 0,
+          "height": 0,
+          "polygon": [
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "x": 130,
+              "y": 0
+            },
+            {
+              "x": 77,
+              "y": -83
+            },
+            {
+              "x": 7,
+              "y": -185
+            },
+            {
+              "x": 224,
+              "y": -220
+            },
+            {
+              "x": 332,
+              "y": -330
+            },
+            {
+              "x": 270,
+              "y": -393
+            },
+            {
+              "x": 359,
+              "y": -508
+            },
+            {
+              "x": 215,
+              "y": -580
+            },
+            {
+              "x": 35,
+              "y": -655
+            },
+            {
+              "x": -43,
+              "y": -701
+            },
+            {
+              "x": -202,
+              "y": -750
+            },
+            {
+              "x": -313,
+              "y": -792
+            },
+            {
+              "x": -290,
+              "y": -898
+            },
+            {
+              "x": -356,
+              "y": -937
+            },
+            {
+              "x": -408,
+              "y": -866
+            },
+            {
+              "x": -375,
+              "y": -760
+            },
+            {
+              "x": -440,
+              "y": -637
+            },
+            {
+              "x": -365,
+              "y": -505
+            },
+            {
+              "x": -391,
+              "y": -345
+            },
+            {
+              "x": -191,
+              "y": -214
+            },
+            {
+              "x": -145,
+              "y": -122
+            }
+          ]
+        }
+      ],
+      "opacity": 1,
+      "type": "objectgroup",
+      "visible": false,
+      "x": 0,
+      "y": 0,
+      "properties": [
+        {
+          "name": "actorRadius",
+          "type": "float",
+          "value": 8
+        },
+        {
+          "name": "ySquash",
+          "type": "float",
+          "value": 0.5
+        },
+        {
+          "name": "navCell",
+          "type": "int",
+          "value": 4
+        },
+        {
+          "name": "semantics",
+          "type": "string",
+          "value": "plan Appendix C; tile collision lives in the tilesets"
+        }
+      ]
+    },
+    {
+      "draworder": "index",
+      "id": 3,
+      "name": "interactions",
+      "objects": [
+        {
+          "height": 0,
+          "id": 2,
+          "name": "spawn",
+          "point": true,
+          "properties": [],
+          "rotation": 0,
+          "type": "spawn",
+          "visible": true,
+          "width": 0,
+          "x": 584,
+          "y": 747
+        },
+        {
+          "id": 3,
+          "name": "to-meadow",
+          "type": "portal",
+          "rotation": 0,
+          "visible": true,
+          "x": 659,
+          "y": 936,
+          "width": 8,
+          "height": 8,
+          "ellipse": true,
+          "properties": [
+            {
+              "name": "to",
+              "type": "string",
+              "value": "meadow:spawn"
+            },
+            {
+              "name": "activation",
+              "type": "string",
+              "value": "crossing"
+            },
+            {
+              "name": "latch",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "requiresMovement",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "entranceByFrom",
+              "type": "string",
+              "value": "{\"meadow\":\"spawn\",\"spring\":\"spawn\",\"falls\":\"spawn\"}"
+            }
+          ]
+        },
+        {
+          "id": 4,
+          "name": "to-spring",
+          "type": "portal",
+          "rotation": 0,
+          "visible": true,
+          "x": 262,
+          "y": 120,
+          "width": 8,
+          "height": 8,
+          "ellipse": true,
+          "properties": [
+            {
+              "name": "to",
+              "type": "string",
+              "value": "spring:spawn"
+            },
+            {
+              "name": "activation",
+              "type": "string",
+              "value": "crossing"
+            },
+            {
+              "name": "latch",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "requiresMovement",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "entranceByFrom",
+              "type": "string",
+              "value": "{\"meadow\":\"spawn\",\"spring\":\"spawn\",\"falls\":\"spawn\"}"
+            }
+          ]
+        },
+        {
+          "id": 5,
+          "name": "to-falls",
+          "type": "portal",
+          "rotation": 0,
+          "visible": true,
+          "x": 392,
+          "y": 281,
+          "width": 8,
+          "height": 8,
+          "ellipse": true,
+          "properties": [
+            {
+              "name": "to",
+              "type": "string",
+              "value": "falls:spawn"
+            },
+            {
+              "name": "activation",
+              "type": "string",
+              "value": "crossing"
+            },
+            {
+              "name": "latch",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "requiresMovement",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "entranceByFrom",
+              "type": "string",
+              "value": "{\"meadow\":\"spawn\",\"spring\":\"spawn\",\"falls\":\"spawn\"}"
+            }
+          ]
+        },
+        {
+          "height": 0,
+          "id": 6,
+          "name": "shade",
+          "point": true,
+          "properties": [
+            {
+              "name": "reach",
+              "type": "float",
+              "value": 115
+            }
+          ],
+          "rotation": 0,
+          "type": "interaction",
+          "visible": true,
+          "width": 0,
+          "x": 689,
+          "y": 704
+        },
+        {
+          "height": 0,
+          "id": 7,
+          "name": "guardian",
+          "point": true,
+          "properties": [
+            {
+              "name": "reach",
+              "type": "float",
+              "value": 115
+            }
+          ],
+          "rotation": 0,
+          "type": "interaction",
+          "visible": true,
+          "width": 0,
+          "x": 789,
+          "y": 508
+        },
+        {
+          "height": 0,
+          "id": 8,
+          "name": "bottle",
+          "point": true,
+          "properties": [
+            {
+              "name": "reach",
+              "type": "float",
+              "value": 115
+            }
+          ],
+          "rotation": 0,
+          "type": "interaction",
+          "visible": true,
+          "width": 0,
+          "x": 302,
+          "y": 402
+        },
+        {
+          "height": 0,
+          "id": 9,
+          "name": "light6",
+          "point": true,
+          "properties": [
+            {
+              "name": "reach",
+              "type": "float",
+              "value": 115
+            }
+          ],
+          "rotation": 0,
+          "type": "interaction",
+          "visible": true,
+          "width": 0,
+          "x": 331,
+          "y": 582
+        },
+        {
+          "height": 0,
+          "id": 10,
+          "name": "light7",
+          "point": true,
+          "properties": [
+            {
+              "name": "reach",
+              "type": "float",
+              "value": 115
+            }
+          ],
+          "rotation": 0,
+          "type": "interaction",
+          "visible": true,
+          "width": 0,
+          "x": 553,
+          "y": 431
+        },
+        {
+          "height": 0,
+          "id": 11,
+          "name": "save",
+          "point": true,
+          "properties": [
+            {
+              "name": "reach",
+              "type": "float",
+              "value": 115
+            }
+          ],
+          "rotation": 0,
+          "type": "interaction",
+          "visible": true,
+          "width": 0,
+          "x": 603,
+          "y": 573
+        }
+      ],
+      "opacity": 1,
+      "type": "objectgroup",
+      "visible": true,
+      "x": 0,
+      "y": 0
+    },
+    {
+      "id": 4,
+      "name": "water",
+      "type": "objectgroup",
+      "draworder": "index",
+      "visible": false,
+      "opacity": 1,
+      "x": 0,
+      "y": 0,
+      "objects": [
+        {
+          "id": 12,
+          "name": "water-0",
+          "type": "waterRegion",
+          "x": 697,
+          "y": 70,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "polygon": [
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "x": 562,
+              "y": 25
+            },
+            {
+              "x": 636,
+              "y": 260
+            },
+            {
+              "x": 742,
+              "y": 408
+            },
+            {
+              "x": 732,
+              "y": 814
+            },
+            {
+              "x": 409,
+              "y": 950
+            },
+            {
+              "x": 323,
+              "y": 669
+            },
+            {
+              "x": 378,
+              "y": 489
+            },
+            {
+              "x": 245,
+              "y": 359
+            },
+            {
+              "x": 113,
+              "y": 231
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "name": "accents",
+      "type": "objectgroup",
+      "draworder": "index",
+      "visible": false,
+      "opacity": 1,
+      "x": 0,
+      "y": 0,
+      "objects": [
+        {
+          "id": 13,
+          "name": "fernrock",
+          "type": "foliage",
+          "x": 246,
+          "y": 470,
+          "visible": true,
+          "point": true,
+          "properties": [
+            {
+              "name": "image",
+              "type": "file",
+              "value": "../../../public/art/fernrock.png"
+            },
+            {
+              "name": "size",
+              "type": "int",
+              "value": 135
+            },
+            {
+              "name": "depth",
+              "type": "int",
+              "value": 470
+            },
+            {
+              "name": "flipX",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "scrollFactor",
+              "type": "float",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": 14,
+          "name": "irisrock",
+          "type": "foliage",
+          "x": 800,
+          "y": 763,
+          "visible": true,
+          "point": true,
+          "properties": [
+            {
+              "name": "image",
+              "type": "file",
+              "value": "../../../public/art/irisrock.png"
+            },
+            {
+              "name": "size",
+              "type": "int",
+              "value": 166
+            },
+            {
+              "name": "depth",
+              "type": "int",
+              "value": 763
+            },
+            {
+              "name": "flipX",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "scrollFactor",
+              "type": "float",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": 15,
+          "name": "clump",
+          "type": "foliage",
+          "x": 390,
+          "y": 828,
+          "visible": true,
+          "point": true,
+          "properties": [
+            {
+              "name": "image",
+              "type": "file",
+              "value": "../../../public/art/clump.png"
+            },
+            {
+              "name": "size",
+              "type": "int",
+              "value": 139
+            },
+            {
+              "name": "depth",
+              "type": "int",
+              "value": 828
+            },
+            {
+              "name": "flipX",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "scrollFactor",
+              "type": "float",
+              "value": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "name": "foreground",
+      "type": "objectgroup",
+      "draworder": "index",
+      "visible": false,
+      "opacity": 1,
+      "x": 0,
+      "y": 0,
+      "objects": [
+        {
+          "id": 16,
+          "name": "teal",
+          "type": "foliage",
+          "x": 90,
+          "y": 209,
+          "visible": true,
+          "point": true,
+          "properties": [
+            {
+              "name": "image",
+              "type": "file",
+              "value": "../../../public/art/teal.png"
+            },
+            {
+              "name": "size",
+              "type": "int",
+              "value": 340
+            },
+            {
+              "name": "depth",
+              "type": "int",
+              "value": 1510
+            },
+            {
+              "name": "flipX",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "scrollFactor",
+              "type": "float",
+              "value": 0.963
+            }
+          ]
+        },
+        {
+          "id": 17,
+          "name": "teal",
+          "type": "foliage",
+          "x": 360,
+          "y": 145,
+          "visible": true,
+          "point": true,
+          "properties": [
+            {
+              "name": "image",
+              "type": "file",
+              "value": "../../../public/art/teal.png"
+            },
+            {
+              "name": "size",
+              "type": "int",
+              "value": 340
+            },
+            {
+              "name": "depth",
+              "type": "int",
+              "value": 1511
+            },
+            {
+              "name": "flipX",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "scrollFactor",
+              "type": "float",
+              "value": 0.963
+            }
+          ]
+        },
+        {
+          "id": 18,
+          "name": "teal",
+          "type": "foliage",
+          "x": 1190,
+          "y": 134,
+          "visible": true,
+          "point": true,
+          "properties": [
+            {
+              "name": "image",
+              "type": "file",
+              "value": "../../../public/art/teal.png"
+            },
+            {
+              "name": "size",
+              "type": "int",
+              "value": 340
+            },
+            {
+              "name": "depth",
+              "type": "int",
+              "value": 1512
+            },
+            {
+              "name": "flipX",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "scrollFactor",
+              "type": "float",
+              "value": 0.963
+            }
+          ]
+        },
+        {
+          "id": 19,
+          "name": "teal",
+          "type": "foliage",
+          "x": 1480,
+          "y": 244,
+          "visible": true,
+          "point": true,
+          "properties": [
+            {
+              "name": "image",
+              "type": "file",
+              "value": "../../../public/art/teal.png"
+            },
+            {
+              "name": "size",
+              "type": "int",
+              "value": 340
+            },
+            {
+              "name": "depth",
+              "type": "int",
+              "value": 1513
+            },
+            {
+              "name": "flipX",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "scrollFactor",
+              "type": "float",
+              "value": 0.963
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "nextlayerid": 7,
+  "nextobjectid": 20,
+  "orientation": "orthogonal",
+  "properties": [
+    {
+      "name": "mapId",
+      "type": "string",
+      "value": "rapids"
+    },
+    {
+      "name": "bundleSchema",
+      "type": "string",
+      "value": "generate2dmap.map_bundle.v2"
+    },
+    {
+      "name": "worldWidth",
+      "type": "float",
+      "value": 1536
+    },
+    {
+      "name": "worldHeight",
+      "type": "float",
+      "value": 1024
+    },
+    {
+      "name": "generator",
+      "type": "string",
+      "value": "generate2dmap export_tiled.py 1.2.2"
+    },
+    {
+      "name": "actorRadius",
+      "type": "float",
+      "value": 8
+    },
+    {
+      "name": "ySquash",
+      "type": "float",
+      "value": 0.5
+    }
+  ],
+  "renderorder": "right-down",
+  "tiledversion": "1.11.0",
+  "tileheight": 16,
+  "tilesets": [],
+  "tilewidth": 16,
+  "type": "map",
+  "version": "1.10",
+  "width": 96
+}

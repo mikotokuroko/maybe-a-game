@@ -1,0 +1,866 @@
+{
+  "compressionlevel": -1,
+  "height": 64,
+  "infinite": false,
+  "layers": [
+    {
+      "id": 1,
+      "image": "../../originals/lily.png",
+      "imageheight": 1024,
+      "imagewidth": 1536,
+      "name": "plate",
+      "offsetx": 0,
+      "offsety": 0,
+      "opacity": 1,
+      "repeatx": false,
+      "repeaty": false,
+      "type": "imagelayer",
+      "visible": true,
+      "x": 0,
+      "y": 0
+    },
+    {
+      "draworder": "index",
+      "id": 2,
+      "name": "collision",
+      "objects": [
+        {
+          "id": 1,
+          "name": "region-0",
+          "type": "walkRegion",
+          "rotation": 0,
+          "visible": true,
+          "x": 112,
+          "y": 851,
+          "width": 0,
+          "height": 0,
+          "polygon": [
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "x": 63,
+              "y": -160
+            },
+            {
+              "x": 1,
+              "y": -263
+            },
+            {
+              "x": 61,
+              "y": -475
+            },
+            {
+              "x": 163,
+              "y": -574
+            },
+            {
+              "x": 299,
+              "y": -682
+            },
+            {
+              "x": 354,
+              "y": -587
+            },
+            {
+              "x": 386,
+              "y": -437
+            },
+            {
+              "x": 440,
+              "y": -414
+            },
+            {
+              "x": 464,
+              "y": -359
+            },
+            {
+              "x": 385,
+              "y": -335
+            },
+            {
+              "x": 340,
+              "y": -138
+            },
+            {
+              "x": 240,
+              "y": -94
+            },
+            {
+              "x": 104,
+              "y": 20
+            },
+            {
+              "x": -8,
+              "y": 114
+            },
+            {
+              "x": -47,
+              "y": 71
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "name": "region-1",
+          "type": "walkRegion",
+          "rotation": 0,
+          "visible": true,
+          "x": 541,
+          "y": 440,
+          "width": 0,
+          "height": 0,
+          "polygon": [
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "x": 477,
+              "y": 0
+            },
+            {
+              "x": 477,
+              "y": 54
+            },
+            {
+              "x": 1,
+              "y": 54
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "name": "region-2",
+          "type": "walkRegion",
+          "rotation": 0,
+          "visible": true,
+          "x": 951,
+          "y": 440,
+          "width": 0,
+          "height": 0,
+          "polygon": [
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "x": 111,
+              "y": -69
+            },
+            {
+              "x": 165,
+              "y": -231
+            },
+            {
+              "x": 334,
+              "y": -340
+            },
+            {
+              "x": 497,
+              "y": -406
+            },
+            {
+              "x": 490,
+              "y": -193
+            },
+            {
+              "x": 448,
+              "y": -11
+            },
+            {
+              "x": 381,
+              "y": 93
+            },
+            {
+              "x": 399,
+              "y": 209
+            },
+            {
+              "x": 265,
+              "y": 358
+            },
+            {
+              "x": 143,
+              "y": 296
+            },
+            {
+              "x": 66,
+              "y": 197
+            },
+            {
+              "x": 57,
+              "y": 75
+            },
+            {
+              "x": 0,
+              "y": 48
+            }
+          ]
+        }
+      ],
+      "opacity": 1,
+      "type": "objectgroup",
+      "visible": false,
+      "x": 0,
+      "y": 0,
+      "properties": [
+        {
+          "name": "actorRadius",
+          "type": "float",
+          "value": 8
+        },
+        {
+          "name": "ySquash",
+          "type": "float",
+          "value": 0.5
+        },
+        {
+          "name": "navCell",
+          "type": "int",
+          "value": 4
+        },
+        {
+          "name": "semantics",
+          "type": "string",
+          "value": "plan Appendix C; tile collision lives in the tilesets"
+        }
+      ]
+    },
+    {
+      "draworder": "index",
+      "id": 3,
+      "name": "interactions",
+      "objects": [
+        {
+          "height": 0,
+          "id": 4,
+          "name": "spawn",
+          "point": true,
+          "properties": [],
+          "rotation": 0,
+          "type": "spawn",
+          "visible": true,
+          "width": 0,
+          "x": 186,
+          "y": 737
+        },
+        {
+          "id": 5,
+          "name": "to-grove",
+          "type": "portal",
+          "rotation": 0,
+          "visible": true,
+          "x": 120,
+          "y": 852,
+          "width": 8,
+          "height": 8,
+          "ellipse": true,
+          "properties": [
+            {
+              "name": "to",
+              "type": "string",
+              "value": "grove:spawn"
+            },
+            {
+              "name": "activation",
+              "type": "string",
+              "value": "crossing"
+            },
+            {
+              "name": "latch",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "requiresMovement",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "entranceByFrom",
+              "type": "string",
+              "value": "{\"grove\":\"spawn\",\"meadow\":\"spawn\"}"
+            }
+          ]
+        },
+        {
+          "id": 6,
+          "name": "to-meadow",
+          "type": "portal",
+          "rotation": 0,
+          "visible": true,
+          "x": 1366,
+          "y": 125,
+          "width": 8,
+          "height": 8,
+          "ellipse": true,
+          "properties": [
+            {
+              "name": "to",
+              "type": "string",
+              "value": "meadow:spawn"
+            },
+            {
+              "name": "activation",
+              "type": "string",
+              "value": "crossing"
+            },
+            {
+              "name": "latch",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "requiresMovement",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "entranceByFrom",
+              "type": "string",
+              "value": "{\"grove\":\"spawn\",\"meadow\":\"spawn\"}"
+            }
+          ]
+        },
+        {
+          "height": 0,
+          "id": 7,
+          "name": "bridge",
+          "point": true,
+          "properties": [
+            {
+              "name": "reach",
+              "type": "float",
+              "value": 115
+            }
+          ],
+          "rotation": 0,
+          "type": "interaction",
+          "visible": true,
+          "width": 0,
+          "x": 545,
+          "y": 467
+        },
+        {
+          "height": 0,
+          "id": 8,
+          "name": "plank1",
+          "point": true,
+          "properties": [
+            {
+              "name": "reach",
+              "type": "float",
+              "value": 115
+            }
+          ],
+          "rotation": 0,
+          "type": "interaction",
+          "visible": true,
+          "width": 0,
+          "x": 340,
+          "y": 650
+        },
+        {
+          "height": 0,
+          "id": 9,
+          "name": "plank2",
+          "point": true,
+          "properties": [
+            {
+              "name": "reach",
+              "type": "float",
+              "value": 115
+            }
+          ],
+          "rotation": 0,
+          "type": "interaction",
+          "visible": true,
+          "width": 0,
+          "x": 205,
+          "y": 457
+        },
+        {
+          "height": 0,
+          "id": 10,
+          "name": "plank3",
+          "point": true,
+          "properties": [
+            {
+              "name": "reach",
+              "type": "float",
+              "value": 115
+            }
+          ],
+          "rotation": 0,
+          "type": "interaction",
+          "visible": true,
+          "width": 0,
+          "x": 383,
+          "y": 289
+        },
+        {
+          "height": 0,
+          "id": 11,
+          "name": "rescue",
+          "point": true,
+          "properties": [
+            {
+              "name": "reach",
+              "type": "float",
+              "value": 115
+            }
+          ],
+          "rotation": 0,
+          "type": "interaction",
+          "visible": true,
+          "width": 0,
+          "x": 1102,
+          "y": 561
+        },
+        {
+          "height": 0,
+          "id": 12,
+          "name": "save",
+          "point": true,
+          "properties": [
+            {
+              "name": "reach",
+              "type": "float",
+              "value": 115
+            }
+          ],
+          "rotation": 0,
+          "type": "interaction",
+          "visible": true,
+          "width": 0,
+          "x": 1012,
+          "y": 425
+        }
+      ],
+      "opacity": 1,
+      "type": "objectgroup",
+      "visible": true,
+      "x": 0,
+      "y": 0
+    },
+    {
+      "id": 4,
+      "name": "water",
+      "type": "objectgroup",
+      "draworder": "index",
+      "visible": false,
+      "opacity": 1,
+      "x": 0,
+      "y": 0,
+      "objects": [
+        {
+          "id": 13,
+          "name": "water-0",
+          "type": "waterRegion",
+          "x": 632,
+          "y": 4,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "polygon": [
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "x": 366,
+              "y": -3
+            },
+            {
+              "x": 296,
+              "y": 371
+            },
+            {
+              "x": 323,
+              "y": 631
+            },
+            {
+              "x": 206,
+              "y": 1018
+            },
+            {
+              "x": -101,
+              "y": 1018
+            },
+            {
+              "x": -29,
+              "y": 757
+            },
+            {
+              "x": -57,
+              "y": 525
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "name": "accents",
+      "type": "objectgroup",
+      "draworder": "index",
+      "visible": false,
+      "opacity": 1,
+      "x": 0,
+      "y": 0,
+      "objects": [
+        {
+          "id": 14,
+          "name": "tree",
+          "type": "foliage",
+          "x": 398,
+          "y": 808,
+          "visible": true,
+          "point": true,
+          "properties": [
+            {
+              "name": "image",
+              "type": "file",
+              "value": "../../../public/art/tree.png"
+            },
+            {
+              "name": "size",
+              "type": "int",
+              "value": 219
+            },
+            {
+              "name": "depth",
+              "type": "int",
+              "value": 808
+            },
+            {
+              "name": "flipX",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "scrollFactor",
+              "type": "float",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": 15,
+          "name": "clump",
+          "type": "foliage",
+          "x": 1083,
+          "y": 705,
+          "visible": true,
+          "point": true,
+          "properties": [
+            {
+              "name": "image",
+              "type": "file",
+              "value": "../../../public/art/clump.png"
+            },
+            {
+              "name": "size",
+              "type": "int",
+              "value": 140
+            },
+            {
+              "name": "depth",
+              "type": "int",
+              "value": 705
+            },
+            {
+              "name": "flipX",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "scrollFactor",
+              "type": "float",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": 16,
+          "name": "irisrock",
+          "type": "foliage",
+          "x": 501,
+          "y": 399,
+          "visible": true,
+          "point": true,
+          "properties": [
+            {
+              "name": "image",
+              "type": "file",
+              "value": "../../../public/art/irisrock.png"
+            },
+            {
+              "name": "size",
+              "type": "int",
+              "value": 118
+            },
+            {
+              "name": "depth",
+              "type": "int",
+              "value": 399
+            },
+            {
+              "name": "flipX",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "scrollFactor",
+              "type": "float",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": 17,
+          "name": "tree",
+          "type": "foliage",
+          "x": 1209,
+          "y": 206,
+          "visible": true,
+          "point": true,
+          "properties": [
+            {
+              "name": "image",
+              "type": "file",
+              "value": "../../../public/art/tree.png"
+            },
+            {
+              "name": "size",
+              "type": "int",
+              "value": 228
+            },
+            {
+              "name": "depth",
+              "type": "int",
+              "value": 206
+            },
+            {
+              "name": "flipX",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "scrollFactor",
+              "type": "float",
+              "value": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "name": "foreground",
+      "type": "objectgroup",
+      "draworder": "index",
+      "visible": false,
+      "opacity": 1,
+      "x": 0,
+      "y": 0,
+      "objects": [
+        {
+          "id": 18,
+          "name": "willow",
+          "type": "foliage",
+          "x": 90,
+          "y": 209,
+          "visible": true,
+          "point": true,
+          "properties": [
+            {
+              "name": "image",
+              "type": "file",
+              "value": "../../../public/art/willow.png"
+            },
+            {
+              "name": "size",
+              "type": "int",
+              "value": 340
+            },
+            {
+              "name": "depth",
+              "type": "int",
+              "value": 1510
+            },
+            {
+              "name": "flipX",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "scrollFactor",
+              "type": "float",
+              "value": 0.963
+            }
+          ]
+        },
+        {
+          "id": 19,
+          "name": "willow",
+          "type": "foliage",
+          "x": 360,
+          "y": 145,
+          "visible": true,
+          "point": true,
+          "properties": [
+            {
+              "name": "image",
+              "type": "file",
+              "value": "../../../public/art/willow.png"
+            },
+            {
+              "name": "size",
+              "type": "int",
+              "value": 340
+            },
+            {
+              "name": "depth",
+              "type": "int",
+              "value": 1511
+            },
+            {
+              "name": "flipX",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "scrollFactor",
+              "type": "float",
+              "value": 0.963
+            }
+          ]
+        },
+        {
+          "id": 20,
+          "name": "willow",
+          "type": "foliage",
+          "x": 1190,
+          "y": 134,
+          "visible": true,
+          "point": true,
+          "properties": [
+            {
+              "name": "image",
+              "type": "file",
+              "value": "../../../public/art/willow.png"
+            },
+            {
+              "name": "size",
+              "type": "int",
+              "value": 340
+            },
+            {
+              "name": "depth",
+              "type": "int",
+              "value": 1512
+            },
+            {
+              "name": "flipX",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "scrollFactor",
+              "type": "float",
+              "value": 0.963
+            }
+          ]
+        },
+        {
+          "id": 21,
+          "name": "willow",
+          "type": "foliage",
+          "x": 1480,
+          "y": 244,
+          "visible": true,
+          "point": true,
+          "properties": [
+            {
+              "name": "image",
+              "type": "file",
+              "value": "../../../public/art/willow.png"
+            },
+            {
+              "name": "size",
+              "type": "int",
+              "value": 340
+            },
+            {
+              "name": "depth",
+              "type": "int",
+              "value": 1513
+            },
+            {
+              "name": "flipX",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "scrollFactor",
+              "type": "float",
+              "value": 0.963
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "nextlayerid": 7,
+  "nextobjectid": 22,
+  "orientation": "orthogonal",
+  "properties": [
+    {
+      "name": "mapId",
+      "type": "string",
+      "value": "lily"
+    },
+    {
+      "name": "bundleSchema",
+      "type": "string",
+      "value": "generate2dmap.map_bundle.v2"
+    },
+    {
+      "name": "worldWidth",
+      "type": "float",
+      "value": 1536
+    },
+    {
+      "name": "worldHeight",
+      "type": "float",
+      "value": 1024
+    },
+    {
+      "name": "generator",
+      "type": "string",
+      "value": "generate2dmap export_tiled.py 1.2.2"
+    },
+    {
+      "name": "actorRadius",
+      "type": "float",
+      "value": 8
+    },
+    {
+      "name": "ySquash",
+      "type": "float",
+      "value": 0.5
+    }
+  ],
+  "renderorder": "right-down",
+  "tiledversion": "1.11.0",
+  "tileheight": 16,
+  "tilesets": [],
+  "tilewidth": 16,
+  "type": "map",
+  "version": "1.10",
+  "width": 96
+}

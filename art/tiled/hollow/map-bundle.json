@@ -1,0 +1,125 @@
+{
+  "schema": "generate2dmap.map_bundle.v2",
+  "id": "hollow",
+  "name": "Mushroom Hollow",
+  "world": {
+    "width": 1536,
+    "height": 1024,
+    "unit": "px"
+  },
+  "layers": [
+    {
+      "name": "plate",
+      "kind": "image",
+      "image": "../../originals/hollow.png",
+      "sha256": "515be3528af016323ae8a41a6e7d6d3b2bf02c9919210f41769f2fa21a15c0b7"
+    }
+  ],
+  "collision": {
+    "actorRadius": 8,
+    "ySquash": 0.5,
+    "walkRegions": [
+      {
+        "polygon": [
+          [
+            667,
+            992
+          ],
+          [
+            813,
+            986
+          ],
+          [
+            848,
+            843
+          ],
+          [
+            1103,
+            740
+          ],
+          [
+            1225,
+            545
+          ],
+          [
+            1183,
+            419
+          ],
+          [
+            1040,
+            287
+          ],
+          [
+            976,
+            189
+          ],
+          [
+            824,
+            235
+          ],
+          [
+            693,
+            346
+          ],
+          [
+            520,
+            430
+          ],
+          [
+            350,
+            459
+          ],
+          [
+            307,
+            578
+          ],
+          [
+            450,
+            697
+          ],
+          [
+            580,
+            784
+          ]
+        ]
+      }
+    ],
+    "solids": []
+  },
+  "spawns": [
+    {
+      "id": "spawn",
+      "x": 750,
+      "y": 809
+    }
+  ],
+  "portals": [
+    {
+      "id": "to-grove",
+      "to": "grove:spawn",
+      "circle": [
+        751,
+        932,
+        4
+      ],
+      "entranceByFrom": {
+        "grove": "spawn"
+      },
+      "reciprocal": true
+    }
+  ],
+  "interactions": [
+    {
+      "id": "snail",
+      "x": 519,
+      "y": 527,
+      "reach": 115
+    },
+    {
+      "id": "choir",
+      "x": 921,
+      "y": 494,
+      "reach": 115
+    }
+  ]
+}

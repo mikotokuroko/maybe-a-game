@@ -1,0 +1,426 @@
+{
+  "source": "host_image",
+  "model": "built-in ImageGen, version not supplied",
+  "estimateUsd": null,
+  "forge": "1.2.2",
+  "world": [
+    1536,
+    1024
+  ],
+  "terrain": [
+    768,
+    512
+  ],
+  "zones": [
+    "arrival",
+    "grove",
+    "lily",
+    "orchard",
+    "meadow",
+    "rapids",
+    "spring",
+    "hollow",
+    "village",
+    "falls"
+  ],
+  "cinematic": [
+    "arena",
+    "passage"
+  ],
+  "heroes": {
+    "order": [
+      "fern",
+      "dahlia",
+      "iris",
+      "rowan",
+      "clover",
+      "aster"
+    ],
+    "frame": [
+      68,
+      68
+    ],
+    "anchor": [
+      34,
+      62
+    ],
+    "rowMajor": [
+      "stand-south",
+      "south-a",
+      "south-b",
+      "stand-north",
+      "north-a",
+      "north-b",
+      "stand-east",
+      "east-a",
+      "east-b",
+      "reach",
+      "cheer",
+      "seat"
+    ]
+  },
+  "props": {
+    "riverfolk": [
+      "spirit",
+      "bound",
+      "shy",
+      "boat",
+      "otter",
+      "wave",
+      "frog",
+      "mice",
+      "moth",
+      "wings",
+      "fairy",
+      "snail"
+    ],
+    "things": [
+      "drawing",
+      "pebbles",
+      "crown",
+      "ribbon",
+      "bottle",
+      "berries",
+      "finch",
+      "letter",
+      "apple",
+      "kite",
+      "bell",
+      "plank"
+    ],
+    "blooms": [
+      "moonflower",
+      "waterlily",
+      "bellflower",
+      "starbloom",
+      "bud",
+      "pad",
+      "turtle",
+      "stone",
+      "light",
+      "butterfly",
+      "leaves",
+      "raft"
+    ],
+    "canopy": [
+      "tree",
+      "cherry",
+      "sign",
+      "log",
+      "fernrock",
+      "clump",
+      "mushrooms",
+      "irisrock",
+      "branch",
+      "willow",
+      "wisteria",
+      "teal"
+    ]
+  },
+  "masters": {
+    "arena.png": {
+      "art_source": "host_image",
+      "sha256": "e1e78e38c5e543b544be57b2a99e8eef6e165646eb463ade1e0e1233f88aa3e7",
+      "width": 1536,
+      "height": 1024,
+      "prompt": "prompts/arena.txt"
+    },
+    "arrival.png": {
+      "art_source": "host_image",
+      "sha256": "3cb2f50602f86bacaebc515a1c0decea2cdbbd921af7034514d207ec229f246c",
+      "width": 1536,
+      "height": 1024,
+      "prompt": "prompts/arrival.txt"
+    },
+    "aster.png": {
+      "art_source": "host_image",
+      "sha256": "74bce6f4729e2f5bf47c23b4b0266b5626b067329713203ad196e11abf99dcac",
+      "width": 1086,
+      "height": 1448,
+      "prompt": "prompts/aster.txt",
+      "design": "cast.png"
+    },
+    "blooms.png": {
+      "art_source": "host_image",
+      "sha256": "364d8793e953e2a38ca0363f84591f31a6869202e967e935a94d804a3cbd4031",
+      "width": 1448,
+      "height": 1086,
+      "prompt": "prompts/blooms.txt",
+      "boxes": "boxes/blooms.json"
+    },
+    "canopy.png": {
+      "art_source": "host_image",
+      "sha256": "b640546804e7df9c74468159ff1a7884f180012e86844ff1e2510519d14d117e",
+      "width": 1448,
+      "height": 1086,
+      "prompt": "prompts/canopy.txt",
+      "boxes": "boxes/canopy.json"
+    },
+    "cast.png": {
+      "art_source": "host_image",
+      "sha256": "262be8a22462d78ff50fa4cd498a32342117589bf7a1dcafa5593147f96d9d99",
+      "width": 1536,
+      "height": 1024,
+      "prompt": "prompts/cast.txt"
+    },
+    "clover.png": {
+      "art_source": "host_image",
+      "sha256": "9b5464d48e0d116fa8d3c0730485163019a10283aeba23ccb4f7c735819be845",
+      "width": 1086,
+      "height": 1448,
+      "prompt": "prompts/clover.txt",
+      "design": "cast.png"
+    },
+    "cover.png": {
+      "art_source": "host_image",
+      "sha256": "23c9630d86dc1ce899d8d3e74c3888057afd14e53727a16dc6b185403dc915d7",
+      "width": 1672,
+      "height": 941,
+      "prompt": "prompts/cover.txt"
+    },
+    "dahlia.png": {
+      "art_source": "host_image",
+      "sha256": "387df79c4507ade64dea540ee282818ee5da93ac41dbd6ec54d8984de587f821",
+      "width": 1086,
+      "height": 1448,
+      "prompt": "prompts/dahlia.txt",
+      "design": "cast.png"
+    },
+    "falls.png": {
+      "art_source": "host_image",
+      "sha256": "d9ba2e493042ca121b824677e4e35001b13d69e8e574ff2f7ba919f7dc8a4fb8",
+      "width": 1536,
+      "height": 1024,
+      "prompt": "prompts/falls.txt"
+    },
+    "fern.png": {
+      "art_source": "host_image",
+      "sha256": "45f2b7a9de342794b2cf44356936298d9ebe2da54884b3646fcd63d66e993065",
+      "width": 1086,
+      "height": 1448,
+      "prompt": "prompts/fern.txt",
+      "design": "cast.png"
+    },
+    "grove.png": {
+      "art_source": "host_image",
+      "sha256": "c6a3553f9305b15016b5571d1a647695e5d23fe3316ae323c79057146efa90ed",
+      "width": 1536,
+      "height": 1024,
+      "prompt": "prompts/grove.txt"
+    },
+    "hollow.png": {
+      "art_source": "host_image",
+      "sha256": "515be3528af016323ae8a41a6e7d6d3b2bf02c9919210f41769f2fa21a15c0b7",
+      "width": 1536,
+      "height": 1024,
+      "prompt": "prompts/hollow.txt"
+    },
+    "iris.png": {
+      "art_source": "host_image",
+      "sha256": "fe7f10721ca76f46ed284e1a1a980f287398c0d76d09f268399f5617b475ef6d",
+      "width": 1086,
+      "height": 1448,
+      "prompt": "prompts/iris.txt",
+      "design": "cast.png"
+    },
+    "lily.png": {
+      "art_source": "host_image",
+      "sha256": "c0d7f44273c33b70b822c1109d276b01927fcf4bce6a6bbff2ff73bba20d388b",
+      "width": 1536,
+      "height": 1024,
+      "prompt": "prompts/lily.txt"
+    },
+    "meadow.png": {
+      "art_source": "host_image",
+      "sha256": "a1fe63a4059a056b5cf48af6fe13365371a9dc70857a61862e3e88662803f053",
+      "width": 1536,
+      "height": 1024,
+      "prompt": "prompts/meadow.txt"
+    },
+    "orchard.png": {
+      "art_source": "host_image",
+      "sha256": "77848aff70e6464e6b4be02860a4302d4a6beabb8f95fb6d28e00b680113c5e3",
+      "width": 1536,
+      "height": 1024,
+      "prompt": "prompts/orchard.txt"
+    },
+    "passage.png": {
+      "art_source": "host_image",
+      "sha256": "cd463333e8314d56d6f44fb58c9b2dac99519a579e5802770c600695c76a6e03",
+      "width": 1536,
+      "height": 1024,
+      "prompt": "prompts/passage.txt"
+    },
+    "portrait.png": {
+      "art_source": "host_image",
+      "sha256": "7e69e1f768b4cf2a3da5ac1ceddcaab6efd44be381f5220ae5f10c7228f76e4e",
+      "width": 941,
+      "height": 1672,
+      "prompt": "prompts/portrait.txt"
+    },
+    "rapids.png": {
+      "art_source": "host_image",
+      "sha256": "d10ebf1c000035dceefef9c918ec154297dea9374308fd969c1e53905886ed71",
+      "width": 1536,
+      "height": 1024,
+      "prompt": "prompts/rapids.txt"
+    },
+    "riverfolk.png": {
+      "art_source": "host_image",
+      "sha256": "3d0a779c594edefcb7ab908d937b6417e3305b55354cef5dfecdcd2157fc9ad0",
+      "width": 1448,
+      "height": 1086,
+      "prompt": "prompts/riverfolk.txt",
+      "boxes": "boxes/riverfolk.json"
+    },
+    "rowan.png": {
+      "art_source": "host_image",
+      "sha256": "23954de010de1004461a298229790876c6b7780a31045e4d08ba6f88a56405ba",
+      "width": 1086,
+      "height": 1448,
+      "prompt": "prompts/rowan.txt",
+      "design": "cast.png"
+    },
+    "spring.png": {
+      "art_source": "host_image",
+      "sha256": "34afb4e63cb92c8a355253bddce4029057b716a5730ede7b57c5264333eadaa1",
+      "width": 1536,
+      "height": 1024,
+      "prompt": "prompts/spring.txt"
+    },
+    "things.png": {
+      "art_source": "host_image",
+      "sha256": "26eb4eabca26472dfd7287faab9a711baa3a579441495c1ab9428dfb3039ef23",
+      "width": 1448,
+      "height": 1086,
+      "prompt": "prompts/things.txt",
+      "boxes": "boxes/things.json"
+    },
+    "title.png": {
+      "art_source": "host_image",
+      "sha256": "398bc8fe3fab67691bdfa2f93790a79c954b427b1dc3f96d9d5b58b123b9ebcf",
+      "width": 1536,
+      "height": 1024,
+      "prompt": "prompts/title.txt"
+    },
+    "village.png": {
+      "art_source": "host_image",
+      "sha256": "7cb37a84066e317f97bb4938df8bf8ca396325e7addb57f0faa4f1bca007c712",
+      "width": 1536,
+      "height": 1024,
+      "prompt": "prompts/village.txt"
+    }
+  },
+  "runtime": {
+    "apple.png": "6fdb7336fab6cfd3ae8bc9543d517a08cfad4a16c1a033b54fef166545ce5b4c",
+    "arena.png": "48b86fb9ba14f281c49d94c4c188aa8701d696815d1d679081b7029d06e0e771",
+    "arrival.png": "2c67d38656d33164a064e167cc4daebab3c801da12c714c0812869dd4b486dc3",
+    "bell.png": "26a34a2ff8ff03952f3019d0f836cee3d11bdc88291d812a3ad1e9c59a2f43a0",
+    "bellflower.png": "0b7eeee96ef7a5e50fe1ced5860659ae3e14904c72b5699f719a1d2c7146ce5c",
+    "berries.png": "2e8c8cdfc164ba83c40aa7629d0ba70c9e3c6b7d89ac28e5de25bd7e702474ac",
+    "boat.png": "62eec258540510724121b07262a734255b68473f4a2ea78b240625250250c91d",
+    "bottle.png": "3964c92c0f12a7409298c136f6b2a76c6f23642c09a5c2939f3bf71954efbe8c",
+    "bound.png": "03d3c2642e641f1f8666bc0979fed76344fa243d3377bd878bf07d5a22c072b0",
+    "branch.png": "9312e18cfeb2acf1b822c5a84384d75c1e4759ee4687c91b9d72e1bb73a6a93b",
+    "bud.png": "abe0e2af5d2772b458e32feee582b9ae0434a2107d00db607e528ca26617082c",
+    "butterfly.png": "2ec5374e8ae96266fb5c65aedf5e05761ddf5620431072ab31b4c9263ee24649",
+    "cherry.png": "fce9bcf626cd4973bd3bc579ecf6ef558846c232f2428c655b671827f8786e5e",
+    "clump.png": "256e2a506a35041b7b01ae70dc06dd85fa7f5c4d55b590aa1e503d469febec1a",
+    "cover.webp": "c05fd70595ee61176bfd2500e4eafc684af4dc2e4f7d8e7a4d4794d4fb0cfa7e",
+    "crown.png": "c17e4c00577685271eff4784154aaa6c06979bd28a6d6dc94d3032659f242b44",
+    "drawing.png": "83e22e0bc5dbcec62a3f39c1e9523084b5dca40750f30c970f63b5045c82d77c",
+    "fairy.png": "7cfdc8ac85fed066ae89bfe644eb17c18591973cbefcab8084f7e59ecc11f0d6",
+    "falls.png": "08652a23d850c32aa6f77445838bf88d682c9d630a7cd4446263a5f2ef922e7c",
+    "fernrock.png": "efa261bc79b088c20ad92eae8244e456f0277977d324761218e00fbfc2d555ce",
+    "finch.png": "42ab6845015e25cf44c2d95d6fedd3af405fc12fd63e32627352a3b9437a8bca",
+    "frog.png": "dc0b2d83a6a58e5afca53f4cfb6f23c9751cd0b6402f1cb2d42991b002d042c4",
+    "grove.png": "285139c1b1d104d3a2fe0a6d806c904309ec1497ff48998013b27aee145ee739",
+    "hero0.png": "c72e46e3bdcfe5ce8669610bb3381851b4b2104b782289acbb1e6959668ff158",
+    "hero1.png": "7f433696e00b13cc50f11545f9598545c69b9c92bebdec8cd00eaefe24058823",
+    "hero2.png": "43ae104b0a49d128520708358938e0355cd7184ce965cf552ba151664c2d55e8",
+    "hero3.png": "4765ce4d41598e2c0e518d0f6c49eff5bed0fc3dbf921b5883409e5f4a12d022",
+    "hero4.png": "a8db18c392f621535fc5726eb68bf8de82af3ef793d9be244f9c3de5f1921c63",
+    "hero5.png": "f416a2f9ca5a769c6e758ffad847c4370ed9d33068021f4a02fb0ee56763f9fc",
+    "hollow.png": "43c3f0ce6db163b7cf08dc7ea4f8735ea22deb55b90a1d90a76687a983e5a946",
+    "invitation.jpg": "8cae2e3707c93ce9c37da7b4f1ab80e830541ebcfe94f39cefa7e88de17ebcd6",
+    "irisrock.png": "0bf5733c0cc17868ed56e85b646e8875cb30641e3100b2657285873dd7e866d0",
+    "kite.png": "4f35b67a469703646dc8030a1e03669ced0a2df8109541cba97ad80c557b46f1",
+    "leaves.png": "ab5e315dae68474099ef8d3a789a92f1a951d1cc2bce7200ba69bd6c313faa12",
+    "letter.png": "28f6b0ce3651cbed590156624696c16e73d50422febff1a878aab6df917a5b99",
+    "light.png": "dece5106478182e2e9f032bb182020d9dc088e8c7c254b7b35f546ec0eaf2bcf",
+    "lily.png": "d00eb76277a032eccc5cff8dffd5c5c4e06f5a5d4281cdd7dc7fef6be70ae8d6",
+    "log.png": "c31c4e448f0c08bc6b44fdbf85f80c86ecfcede39e81f5d0cf2bbcd7a911f5c7",
+    "meadow.png": "edaa5e133b09076621d6b06857c8f606641f2aab282c0cdeca4532f18492b461",
+    "mice.png": "53e5707aa4d0013c46ad83296d07bc31ca950736229e758de36118a47747fc81",
+    "moonflower.png": "13d6817d200a25c979cd2645c685a5dcfacc640e1536bfaa83e7db82dac0a891",
+    "moth.png": "975edae60191afb7c55e79e24c59a4bbbd93389fb960dd2d06dc83adbd75ed9f",
+    "mushrooms.png": "05f2cf769faa71dee5ccfe91ee83398bd44b77fd440635fc82f2dc59fcbda1c7",
+    "orchard.png": "3f263e8f392d570cdf42647854870a2f12fc74006ac62facbff26b288cced2ac",
+    "otter.png": "208dd00953eabc883fd7c74a09a0c6bd311b812b3f26b83331dd259634f27e80",
+    "pad.png": "8a6a4e378632e0a4e40dc81c16c56885056e19ffe673aa4fc0584715f5c13c88",
+    "passage.png": "0b108b92d348f173bf47657a3a67bbe3df145134a17181f20b087c9b56564c2b",
+    "pebbles.png": "e4cdedb9e21fe5ad2bebf607d4b523eb4b8d3593e1e028582494917813db4984",
+    "plank.png": "44ebf199504e2b936739412c7d5640df2eea35f6a4f7a1f6aa81538ee95299a1",
+    "portrait.webp": "1a767c5e3971982ead7d7901fe4b512054c78c3438f82adedcc9e863242a8753",
+    "pose0.png": "1cef967bd287fa8993aa1a0db7811624e0cfa17a8b213a3bb516d871c4b3d1cd",
+    "pose1.png": "f05e35981af05ffc8512576c955c0f43250971c9bc742f39663bc8e154b21605",
+    "pose2.png": "34cfb04bf008ba6409aafde6324ccd8435bcc382d71083690672121b87ff23ca",
+    "pose3.png": "ef01cb229d768f3c934fda1e9c57593e013d3fe51bac8709b32c46d2e3b48331",
+    "pose4.png": "b36a6b59e710219bb3d06bd103d15fe48897e3a8287d8f3f17bc0c3f975009b6",
+    "pose5.png": "be24c2ba99f7b0817c5a29ec124bff45c04b0c783a23bce7fae469b6d72f79c2",
+    "raft.png": "75bddababaaa930ce5ac5b14ca66e806bf9b4961df91d2e4609b2745c55ce1dd",
+    "rapids.png": "e8d1a58d798ec9344e8b7028b52af34d9c5c86002cd3dac13076d255bdf353e4",
+    "ribbon.png": "f9c2ce5079268ab77aee583f107e23bcb1c040d9e828465fc8816c81893870ef",
+    "shy.png": "af48f665029e8dc1ab6a1d8ab5596d533165ab78047fc5303d7b2248a8477882",
+    "sign.png": "6ba1a37a96833d89135bbff7bb2e6f57700a3ae8808ead55cad37c43348efd2a",
+    "snail.png": "d94d6e28e13f5660620834e3277ddfa3b708658832c276e76592128f27fddc85",
+    "spirit.png": "f938da259019777043d67bc94bb7365354234e765930075f619c44c4c01d7f15",
+    "spring.png": "f9f1146814b273f2a1a88f715eceece2baa30baab2480d05e1773311bf63dfa5",
+    "starbloom.png": "a334d25fb0d4ffd95ba6f78fa1afd28a714e39a71fec4dfefcbdf51d182e6bac",
+    "stone.png": "b640ea4ae86df7eabd00cce3e04bd2ee193a3e537b9e4e8863d5db880e8321b3",
+    "teal.png": "6e485f418dd0e6c5fda3be48ba0aa17b53d5ab9fa5b686dcfdd97e2cb426385b",
+    "title.webp": "5afc79dbee104e0ecd5bd1e274742eb8fae17c1038395909cb2fb57288f74c8e",
+    "tree.png": "ec337444e6a723794fc616b46e4f46bf9ba9f275fb93eeeaa756729a29584f83",
+    "turtle.png": "2375a3d9af34cc8878cbc299098ed70529d1f0fce0f47a628da741b098d54824",
+    "village.png": "0decebb5deed926b8190aac15edac3dfad216dcc5d5dbf3773c8ac055df60bd2",
+    "waterlily.png": "88eb4077aa1d0eb2b6e31ddfa065edc57664b638c68700eac13b6c4a5ea76305",
+    "wave.png": "da70eff5e9c39a75b1d5691d447a3e2b06c1b0c8cf305904de3269d828054614",
+    "willow.png": "174e4c6f2621f387449a165b5b12132f6033c92b2b273333b4a57a9f02a7adaf",
+    "wings.png": "98f83a547848e1cac89763090d55ac11c76e9cb156148f09b997484cb73931f3",
+    "wisteria.png": "bce53948efafd21535227cd26b9608de40aa0914baf4e32ae889eb009a80cb04"
+  },
+  "audio": {
+    "chirp.mp3": {
+      "source": "Sound",
+      "sha256": "1a6cb6fd6918c95b67c11181d2fd0afc489aff376e6f2cd1acccf1ea495a4b54"
+    },
+    "ping.mp3": {
+      "source": "Sound",
+      "sha256": "8190b6b4e34d56864191609f2349daa3c026177953fb25c6bf11a8e49ed6a96e"
+    },
+    "rustle.mp3": {
+      "source": "Sound",
+      "sha256": "5ac8a80e55b8078d5d9178e6b555eef9cc41129862ec68eef480e061ec805225"
+    },
+    "score.mp3": {
+      "source": "Sound",
+      "sha256": "02133fb4ad13353e5e851bf2c6ee01680798b2e6d740c87c6c8ee09ab246ce21"
+    },
+    "splash.mp3": {
+      "source": "Sound",
+      "sha256": "33907e73337f25f221314bbb389333ac29b2ee33f309300518b0843e54bfbabd"
+    },
+    "spring.mp3": {
+      "source": "Sound",
+      "sha256": "6775aead992c826bac3cf1a93ee74354c06393819f518bcb601359385942c9be"
+    },
+    "step.mp3": {
+      "source": "Sound",
+      "sha256": "a0dc0ebaaf1fd06d5184676d2d3cff0d4a0ec921fa8dd6c4e94fb03fac8623e8"
+    },
+    "woods.mp3": {
+      "source": "Sound",
+      "sha256": "2ee128ea39c7c0934954cf70c662a838977b6bc52d0f29cbe3a47af6ef43a456"
+    }
+  }
+}

@@ -1,0 +1,156 @@
+{
+  "schema": "generate2dmap.map_bundle.v2",
+  "id": "spring",
+  "name": "The First Spring",
+  "world": {
+    "width": 1536,
+    "height": 1024,
+    "unit": "px"
+  },
+  "layers": [
+    {
+      "name": "plate",
+      "kind": "image",
+      "image": "../../originals/spring.png",
+      "sha256": "34afb4e63cb92c8a355253bddce4029057b716a5730ede7b57c5264333eadaa1"
+    }
+  ],
+  "collision": {
+    "actorRadius": 8,
+    "ySquash": 0.5,
+    "walkRegions": [
+      {
+        "polygon": [
+          [
+            149,
+            495
+          ],
+          [
+            357,
+            543
+          ],
+          [
+            604,
+            620
+          ],
+          [
+            918,
+            591
+          ],
+          [
+            1148,
+            564
+          ],
+          [
+            1381,
+            692
+          ],
+          [
+            1197,
+            763
+          ],
+          [
+            960,
+            896
+          ],
+          [
+            791,
+            906
+          ],
+          [
+            748,
+            1004
+          ],
+          [
+            626,
+            1004
+          ],
+          [
+            554,
+            913
+          ],
+          [
+            411,
+            805
+          ],
+          [
+            242,
+            762
+          ],
+          [
+            313,
+            676
+          ],
+          [
+            129,
+            576
+          ]
+        ]
+      }
+    ],
+    "solids": []
+  },
+  "spawns": [
+    {
+      "id": "spawn",
+      "x": 744,
+      "y": 812
+    }
+  ],
+  "portals": [
+    {
+      "id": "to-rapids",
+      "to": "rapids:spawn",
+      "circle": [
+        682,
+        957,
+        4
+      ],
+      "entranceByFrom": {
+        "rapids": "spawn",
+        "falls": "spawn"
+      },
+      "reciprocal": true
+    },
+    {
+      "id": "to-falls",
+      "to": "falls:spawn",
+      "circle": [
+        820,
+        852,
+        4
+      ],
+      "entranceByFrom": {
+        "rapids": "spawn",
+        "falls": "spawn"
+      },
+      "reciprocal": true
+    }
+  ],
+  "interactions": [
+    {
+      "id": "reflection",
+      "x": 706,
+      "y": 628,
+      "reach": 115
+    },
+    {
+      "id": "light8",
+      "x": 422,
+      "y": 701,
+      "reach": 115
+    },
+    {
+      "id": "light9",
+      "x": 1058,
+      "y": 713,
+      "reach": 115
+    },
+    {
+      "id": "save",
+      "x": 815,
+      "y": 657,
+      "reach": 115
+    }
+  ]
+}

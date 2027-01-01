@@ -1,0 +1,244 @@
+{
+  "schema": "generate2dmap.map_bundle.v2",
+  "id": "grove",
+  "name": "Whispering Grove",
+  "world": {
+    "width": 1536,
+    "height": 1024,
+    "unit": "px"
+  },
+  "layers": [
+    {
+      "name": "plate",
+      "kind": "image",
+      "image": "../../originals/grove.png",
+      "sha256": "c6a3553f9305b15016b5571d1a647695e5d23fe3316ae323c79057146efa90ed"
+    }
+  ],
+  "collision": {
+    "actorRadius": 8,
+    "ySquash": 0.5,
+    "walkRegions": [
+      {
+        "polygon": [
+          [
+            657,
+            985
+          ],
+          [
+            759,
+            985
+          ],
+          [
+            810,
+            813
+          ],
+          [
+            983,
+            793
+          ],
+          [
+            1181,
+            638
+          ],
+          [
+            1253,
+            467
+          ],
+          [
+            1279,
+            349
+          ],
+          [
+            1426,
+            180
+          ],
+          [
+            1354,
+            154
+          ],
+          [
+            1162,
+            291
+          ],
+          [
+            953,
+            350
+          ],
+          [
+            778,
+            382
+          ],
+          [
+            633,
+            332
+          ],
+          [
+            456,
+            361
+          ],
+          [
+            276,
+            278
+          ],
+          [
+            157,
+            143
+          ],
+          [
+            97,
+            205
+          ],
+          [
+            205,
+            338
+          ],
+          [
+            194,
+            423
+          ],
+          [
+            179,
+            550
+          ],
+          [
+            293,
+            744
+          ],
+          [
+            479,
+            790
+          ],
+          [
+            610,
+            815
+          ]
+        ]
+      }
+    ],
+    "solids": []
+  },
+  "spawns": [
+    {
+      "id": "spawn",
+      "x": 715,
+      "y": 815
+    }
+  ],
+  "portals": [
+    {
+      "id": "to-arrival",
+      "to": "arrival:spawn",
+      "circle": [
+        698,
+        923,
+        4
+      ],
+      "entranceByFrom": {
+        "arrival": "spawn",
+        "lily": "spawn",
+        "orchard": "spawn",
+        "hollow": "spawn"
+      },
+      "reciprocal": true
+    },
+    {
+      "id": "to-lily",
+      "to": "lily:spawn",
+      "circle": [
+        1326,
+        231,
+        4
+      ],
+      "entranceByFrom": {
+        "arrival": "spawn",
+        "lily": "spawn",
+        "orchard": "spawn",
+        "hollow": "spawn"
+      },
+      "reciprocal": true
+    },
+    {
+      "id": "to-orchard",
+      "to": "orchard:spawn",
+      "circle": [
+        184,
+        245,
+        4
+      ],
+      "entranceByFrom": {
+        "arrival": "spawn",
+        "lily": "spawn",
+        "orchard": "spawn",
+        "hollow": "spawn"
+      },
+      "reciprocal": true
+    },
+    {
+      "id": "to-hollow",
+      "to": "hollow:spawn",
+      "circle": [
+        226,
+        546,
+        4
+      ],
+      "entranceByFrom": {
+        "arrival": "spawn",
+        "lily": "spawn",
+        "orchard": "spawn",
+        "hollow": "spawn"
+      },
+      "reciprocal": true
+    }
+  ],
+  "interactions": [
+    {
+      "id": "fork",
+      "x": 743,
+      "y": 586,
+      "reach": 115
+    },
+    {
+      "id": "willow",
+      "x": 805,
+      "y": 391,
+      "reach": 115
+    },
+    {
+      "id": "frog",
+      "x": 1132,
+      "y": 503,
+      "reach": 115
+    },
+    {
+      "id": "share",
+      "x": 461,
+      "y": 580,
+      "reach": 115
+    },
+    {
+      "id": "crown",
+      "x": 394,
+      "y": 395,
+      "reach": 115
+    },
+    {
+      "id": "light2",
+      "x": 1040,
+      "y": 680,
+      "reach": 115
+    },
+    {
+      "id": "light3",
+      "x": 535,
+      "y": 728,
+      "reach": 115
+    },
+    {
+      "id": "save",
+      "x": 813,
+      "y": 638,
+      "reach": 115
+    }
+  ]
+}

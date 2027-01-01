@@ -1,0 +1,127 @@
+{
+  "schema": "generate2dmap.map_bundle.v2",
+  "id": "falls",
+  "name": "Behind the Falls",
+  "world": {
+    "width": 1536,
+    "height": 1024,
+    "unit": "px"
+  },
+  "layers": [
+    {
+      "name": "plate",
+      "kind": "image",
+      "image": "../../originals/falls.png",
+      "sha256": "d9ba2e493042ca121b824677e4e35001b13d69e8e574ff2f7ba919f7dc8a4fb8"
+    }
+  ],
+  "collision": {
+    "actorRadius": 8,
+    "ySquash": 0.5,
+    "walkRegions": [
+      {
+        "polygon": [
+          [
+            387,
+            1003
+          ],
+          [
+            978,
+            993
+          ],
+          [
+            752,
+            833
+          ],
+          [
+            880,
+            651
+          ],
+          [
+            853,
+            510
+          ],
+          [
+            694,
+            380
+          ],
+          [
+            838,
+            285
+          ],
+          [
+            987,
+            213
+          ],
+          [
+            819,
+            44
+          ],
+          [
+            671,
+            32
+          ],
+          [
+            796,
+            179
+          ],
+          [
+            503,
+            309
+          ],
+          [
+            444,
+            407
+          ],
+          [
+            576,
+            588
+          ],
+          [
+            505,
+            694
+          ]
+        ]
+      }
+    ],
+    "solids": []
+  },
+  "spawns": [
+    {
+      "id": "spawn",
+      "x": 602,
+      "y": 845
+    }
+  ],
+  "portals": [
+    {
+      "id": "to-rapids",
+      "to": "rapids:spawn",
+      "circle": [
+        643,
+        936,
+        4
+      ],
+      "entranceByFrom": {
+        "rapids": "spawn",
+        "spring": "spawn"
+      },
+      "reciprocal": true
+    },
+    {
+      "id": "to-spring",
+      "to": "spring:spawn",
+      "circle": [
+        748,
+        101,
+        4
+      ],
+      "entranceByFrom": {
+        "rapids": "spawn",
+        "spring": "spawn"
+      },
+      "reciprocal": true
+    }
+  ],
+  "interactions": []
+}

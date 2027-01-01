@@ -1,0 +1,191 @@
+{
+  "schema": "generate2dmap.map_bundle.v2",
+  "id": "orchard",
+  "name": "Forgotten Orchard",
+  "world": {
+    "width": 1536,
+    "height": 1024,
+    "unit": "px"
+  },
+  "layers": [
+    {
+      "name": "plate",
+      "kind": "image",
+      "image": "../../originals/orchard.png",
+      "sha256": "77848aff70e6464e6b4be02860a4302d4a6beabb8f95fb6d28e00b680113c5e3"
+    }
+  ],
+  "collision": {
+    "actorRadius": 8,
+    "ySquash": 0.5,
+    "walkRegions": [
+      {
+        "polygon": [
+          [
+            720,
+            25
+          ],
+          [
+            815,
+            28
+          ],
+          [
+            856,
+            114
+          ],
+          [
+            1043,
+            229
+          ],
+          [
+            1247,
+            303
+          ],
+          [
+            1318,
+            555
+          ],
+          [
+            1190,
+            722
+          ],
+          [
+            1108,
+            776
+          ],
+          [
+            1307,
+            962
+          ],
+          [
+            1158,
+            996
+          ],
+          [
+            1017,
+            875
+          ],
+          [
+            653,
+            922
+          ],
+          [
+            328,
+            715
+          ],
+          [
+            165,
+            593
+          ],
+          [
+            153,
+            454
+          ],
+          [
+            261,
+            397
+          ],
+          [
+            512,
+            301
+          ],
+          [
+            559,
+            221
+          ],
+          [
+            693,
+            145
+          ]
+        ]
+      }
+    ],
+    "solids": []
+  },
+  "spawns": [
+    {
+      "id": "spawn",
+      "x": 1027,
+      "y": 798
+    }
+  ],
+  "portals": [
+    {
+      "id": "to-grove",
+      "to": "grove:spawn",
+      "circle": [
+        1186,
+        926,
+        4
+      ],
+      "entranceByFrom": {
+        "grove": "spawn",
+        "meadow": "spawn",
+        "village": "spawn"
+      },
+      "reciprocal": true
+    },
+    {
+      "id": "to-meadow",
+      "to": "meadow:spawn",
+      "circle": [
+        764,
+        98,
+        4
+      ],
+      "entranceByFrom": {
+        "grove": "spawn",
+        "meadow": "spawn",
+        "village": "spawn"
+      },
+      "reciprocal": true
+    },
+    {
+      "id": "to-village",
+      "to": "village:spawn",
+      "circle": [
+        218,
+        455,
+        4
+      ],
+      "entranceByFrom": {
+        "grove": "spawn",
+        "meadow": "spawn",
+        "village": "spawn"
+      },
+      "reciprocal": true
+    }
+  ],
+  "interactions": [
+    {
+      "id": "apple",
+      "x": 884,
+      "y": 767,
+      "reach": 115
+    },
+    {
+      "id": "kite",
+      "x": 1172,
+      "y": 346,
+      "reach": 115
+    },
+    {
+      "id": "bell",
+      "x": 403,
+      "y": 538,
+      "reach": 115
+    },
+    {
+      "id": "letter",
+      "x": 709,
+      "y": 327,
+      "reach": 115
+    },
+    {
+      "id": "save",
+      "x": 584,
+      "y": 384,
+      "reach": 115
+    }
+  ]
+}

@@ -1,0 +1,248 @@
+{
+  "schema": "generate2dmap.map_bundle.v2",
+  "id": "lily",
+  "name": "Lily Crossing",
+  "world": {
+    "width": 1536,
+    "height": 1024,
+    "unit": "px"
+  },
+  "layers": [
+    {
+      "name": "plate",
+      "kind": "image",
+      "image": "../../originals/lily.png",
+      "sha256": "c0d7f44273c33b70b822c1109d276b01927fcf4bce6a6bbff2ff73bba20d388b"
+    }
+  ],
+  "collision": {
+    "actorRadius": 8,
+    "ySquash": 0.5,
+    "walkRegions": [
+      {
+        "polygon": [
+          [
+            112,
+            851
+          ],
+          [
+            175,
+            691
+          ],
+          [
+            113,
+            588
+          ],
+          [
+            173,
+            376
+          ],
+          [
+            275,
+            277
+          ],
+          [
+            411,
+            169
+          ],
+          [
+            466,
+            264
+          ],
+          [
+            498,
+            414
+          ],
+          [
+            552,
+            437
+          ],
+          [
+            576,
+            492
+          ],
+          [
+            497,
+            516
+          ],
+          [
+            452,
+            713
+          ],
+          [
+            352,
+            757
+          ],
+          [
+            216,
+            871
+          ],
+          [
+            104,
+            965
+          ],
+          [
+            65,
+            922
+          ]
+        ]
+      },
+      {
+        "polygon": [
+          [
+            541,
+            440
+          ],
+          [
+            1018,
+            440
+          ],
+          [
+            1018,
+            494
+          ],
+          [
+            542,
+            494
+          ]
+        ]
+      },
+      {
+        "polygon": [
+          [
+            951,
+            440
+          ],
+          [
+            1062,
+            371
+          ],
+          [
+            1116,
+            209
+          ],
+          [
+            1285,
+            100
+          ],
+          [
+            1448,
+            34
+          ],
+          [
+            1441,
+            247
+          ],
+          [
+            1399,
+            429
+          ],
+          [
+            1332,
+            533
+          ],
+          [
+            1350,
+            649
+          ],
+          [
+            1216,
+            798
+          ],
+          [
+            1094,
+            736
+          ],
+          [
+            1017,
+            637
+          ],
+          [
+            1008,
+            515
+          ],
+          [
+            951,
+            488
+          ]
+        ]
+      }
+    ],
+    "solids": []
+  },
+  "spawns": [
+    {
+      "id": "spawn",
+      "x": 186,
+      "y": 737
+    }
+  ],
+  "portals": [
+    {
+      "id": "to-grove",
+      "to": "grove:spawn",
+      "circle": [
+        124,
+        856,
+        4
+      ],
+      "entranceByFrom": {
+        "grove": "spawn",
+        "meadow": "spawn"
+      },
+      "reciprocal": true
+    },
+    {
+      "id": "to-meadow",
+      "to": "meadow:spawn",
+      "circle": [
+        1370,
+        129,
+        4
+      ],
+      "entranceByFrom": {
+        "grove": "spawn",
+        "meadow": "spawn"
+      },
+      "reciprocal": true
+    }
+  ],
+  "interactions": [
+    {
+      "id": "bridge",
+      "x": 545,
+      "y": 467,
+      "reach": 115
+    },
+    {
+      "id": "plank1",
+      "x": 340,
+      "y": 650,
+      "reach": 115
+    },
+    {
+      "id": "plank2",
+      "x": 205,
+      "y": 457,
+      "reach": 115
+    },
+    {
+      "id": "plank3",
+      "x": 383,
+      "y": 289,
+      "reach": 115
+    },
+    {
+      "id": "rescue",
+      "x": 1102,
+      "y": 561,
+      "reach": 115
+    },
+    {
+      "id": "save",
+      "x": 1012,
+      "y": 425,
+      "reach": 115
+    }
+  ]
+}

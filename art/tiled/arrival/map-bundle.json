@@ -1,0 +1,215 @@
+{
+  "schema": "generate2dmap.map_bundle.v2",
+  "id": "arrival",
+  "name": "Arrival Bank",
+  "world": {
+    "width": 1536,
+    "height": 1024,
+    "unit": "px"
+  },
+  "layers": [
+    {
+      "name": "plate",
+      "kind": "image",
+      "image": "../../originals/arrival.png",
+      "sha256": "3cb2f50602f86bacaebc515a1c0decea2cdbbd921af7034514d207ec229f246c"
+    }
+  ],
+  "collision": {
+    "actorRadius": 8,
+    "ySquash": 0.5,
+    "walkRegions": [
+      {
+        "polygon": [
+          [
+            600,
+            15
+          ],
+          [
+            754,
+            15
+          ],
+          [
+            778,
+            144
+          ],
+          [
+            873,
+            242
+          ],
+          [
+            894,
+            322
+          ],
+          [
+            782,
+            345
+          ],
+          [
+            780,
+            403
+          ],
+          [
+            912,
+            481
+          ],
+          [
+            1017,
+            501
+          ],
+          [
+            1043,
+            542
+          ],
+          [
+            891,
+            564
+          ],
+          [
+            797,
+            639
+          ],
+          [
+            693,
+            781
+          ],
+          [
+            587,
+            967
+          ],
+          [
+            487,
+            959
+          ],
+          [
+            423,
+            804
+          ],
+          [
+            326,
+            725
+          ],
+          [
+            282,
+            627
+          ],
+          [
+            211,
+            558
+          ],
+          [
+            225,
+            445
+          ],
+          [
+            398,
+            431
+          ],
+          [
+            418,
+            339
+          ],
+          [
+            604,
+            288
+          ],
+          [
+            527,
+            174
+          ]
+        ]
+      }
+    ],
+    "solids": []
+  },
+  "spawns": [
+    {
+      "id": "spawn",
+      "x": 925,
+      "y": 533
+    }
+  ],
+  "portals": [
+    {
+      "id": "to-grove",
+      "to": "grove:spawn",
+      "circle": [
+        665,
+        79,
+        4
+      ],
+      "entranceByFrom": {
+        "grove": "spawn"
+      },
+      "reciprocal": true
+    }
+  ],
+  "interactions": [
+    {
+      "id": "note",
+      "x": 1034,
+      "y": 530,
+      "reach": 115
+    },
+    {
+      "id": "wait",
+      "x": 687,
+      "y": 331,
+      "reach": 115
+    },
+    {
+      "id": "drawing",
+      "x": 385,
+      "y": 475,
+      "reach": 115
+    },
+    {
+      "id": "berries",
+      "x": 423,
+      "y": 653,
+      "reach": 115
+    },
+    {
+      "id": "pebbles",
+      "x": 792,
+      "y": 585,
+      "reach": 115
+    },
+    {
+      "id": "light0",
+      "x": 550,
+      "y": 835,
+      "reach": 115
+    },
+    {
+      "id": "light1",
+      "x": 533,
+      "y": 401,
+      "reach": 115
+    },
+    {
+      "id": "save",
+      "x": 802,
+      "y": 482,
+      "reach": 115
+    },
+    {
+      "id": "visitor0",
+      "x": 811,
+      "y": 288,
+      "reach": 115
+    },
+    {
+      "id": "visitor1",
+      "x": 724,
+      "y": 692,
+      "reach": 115
+    },
+    {
+      "id": "visitor2",
+      "x": 717,
+      "y": 211,
+      "reach": 115
+    }
+  ]
+}

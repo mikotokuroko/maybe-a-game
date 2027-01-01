@@ -1,0 +1,115 @@
+{
+  "schema": "generate2dmap.map_bundle.v2",
+  "id": "village",
+  "name": "Lantern Village",
+  "world": {
+    "width": 1536,
+    "height": 1024,
+    "unit": "px"
+  },
+  "layers": [
+    {
+      "name": "plate",
+      "kind": "image",
+      "image": "../../originals/village.png",
+      "sha256": "7cb37a84066e317f97bb4938df8bf8ca396325e7addb57f0faa4f1bca007c712"
+    }
+  ],
+  "collision": {
+    "actorRadius": 8,
+    "ySquash": 0.5,
+    "walkRegions": [
+      {
+        "polygon": [
+          [
+            675,
+            990
+          ],
+          [
+            868,
+            988
+          ],
+          [
+            803,
+            854
+          ],
+          [
+            1142,
+            670
+          ],
+          [
+            1239,
+            488
+          ],
+          [
+            1170,
+            330
+          ],
+          [
+            966,
+            328
+          ],
+          [
+            776,
+            403
+          ],
+          [
+            588,
+            480
+          ],
+          [
+            398,
+            531
+          ],
+          [
+            331,
+            580
+          ],
+          [
+            508,
+            693
+          ],
+          [
+            561,
+            785
+          ],
+          [
+            686,
+            862
+          ]
+        ]
+      }
+    ],
+    "solids": []
+  },
+  "spawns": [
+    {
+      "id": "spawn",
+      "x": 721,
+      "y": 817
+    }
+  ],
+  "portals": [
+    {
+      "id": "to-orchard",
+      "to": "orchard:spawn",
+      "circle": [
+        759,
+        936,
+        4
+      ],
+      "entranceByFrom": {
+        "orchard": "spawn"
+      },
+      "reciprocal": true
+    }
+  ],
+  "interactions": [
+    {
+      "id": "wish",
+      "x": 953,
+      "y": 468,
+      "reach": 115
+    }
+  ]
+}
