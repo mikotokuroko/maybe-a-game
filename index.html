@@ -20,42 +20,18 @@
     <meta property="og:image:height" content="630" />
     <meta
       property="og:image:alt"
-      content="A tiny white water spirit in a golden paper boat, under a willow."
+      content="The Boat That Came Back, with a paper boat beside a sunny woodland dock."
     />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="theme-color" content="#102f31" />
+    <meta name="theme-color" content="#172d29" />
     <link rel="icon" type="image/png" href="/art/boat.png" />
     <style>
       html {
-        background: #103b38;
-      }
-      #root > .titleScene .wordmark,
-      #root > .game .wordmark {
-        animation: none;
-      }
-      .opening {
-        min-height: clamp(86px, 13vh, 128px);
-        justify-content: center;
-        color: #fff4d6;
-        font: 650 1.23rem/1.35 var(--title);
-        text-shadow:
-          0 1px 4px #062927,
-          0 0 12px #062927;
-        text-align: center;
+        background: #172d29;
+        color: #f0efe5;
       }
       .opening p {
         margin: 0;
-      }
-      .opening p::before {
-        content: '';
-        display: inline-block;
-        margin: 0 0.5em 0.08em 0;
-        width: 0.43em;
-        height: 0.43em;
-        background: #ffe5a2;
-        box-shadow: 0 0 0.65em #ffc06a;
-        transform: rotate(45deg);
-        animation: pulse 1.35s ease-in-out infinite alternate;
       }
       .opening a {
         color: inherit;
@@ -71,22 +47,15 @@
           visibility: visible;
         }
       }
-      @media (max-height: 530px) {
-        .opening {
-          min-height: 75px;
-        }
-      }
     </style>
-    <link rel="preload" href="/art/cover.webp" as="image" media="(min-aspect-ratio: 1/1)" />
-    <link rel="preload" href="/art/portrait.webp" as="image" media="(max-aspect-ratio: 1/1)" />
-    <link rel="preload" href="/art/title.webp" as="image" />
+    <link rel="preload" href="/art/arrival.png" as="image" fetchpriority="high" />
   </head>
   <body>
     <div id="root">
       <main class="titleScene">
         <div class="forestCover"></div>
         <div class="wordmark">
-          <h1><img src="/art/title.webp" alt="The Boat That Came Back" /></h1>
+          <h1>The Boat<br />That Came Back</h1>
           <div class="titleMenu opening">
             <p role="status">Finding the river…</p>
             <noscript>Turn on JavaScript to play.</noscript>

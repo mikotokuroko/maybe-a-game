@@ -9,19 +9,19 @@ export const presets: Stats[] = [
   [2, 2, 2, 2],
 ]
 export const traits = [
-  ['Strength', 'Roll a log. Reflect from farther away.', 'Double your push.'],
-  ['Intelligence', 'Read stones. See waves sooner.', 'See the moth’s flower by name.'],
-  ['Agility', 'Leap across lilies. Dash more often.', 'Sprint faster on dry land.'],
-  ['Empathy', 'Call turtles. Calm a ripple.', 'Hear the river guardian’s thoughts.'],
-]
+  ['Strength', 'Push logs. Reach farther.'],
+  ['Intelligence', 'Read clues. Spot waves early.'],
+  ['Agility', 'Leap across lilies. Dash sooner.'],
+  ['Empathy', 'Call turtles. Calm waves.'],
+] as const
 export const cast = [
-  ['Fern', 'Woman'],
-  ['Dahlia', 'Woman'],
-  ['Iris', 'Woman'],
-  ['Rowan', 'Man'],
-  ['Clover', 'Man'],
-  ['Aster', 'Nonbinary'],
-]
+  ['Fern', 'Ranger'],
+  ['Dahlia', 'Bard'],
+  ['Iris', 'Moon mage'],
+  ['Rowan', 'Swordsman'],
+  ['Clover', 'Lancer'],
+  ['Aster', 'Stargazer'],
+] as const
 export type Submission = {
   id: string
   name: string

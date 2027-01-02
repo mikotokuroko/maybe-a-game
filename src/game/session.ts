@@ -10,15 +10,16 @@ import {
   type Book,
   type Journey,
 } from '../shared/saves'
-import { can, derive, type Stats, type Story, type Bridge } from '../shared/story'
+import { can, derive, matches, ready, type Stats, type Story, type Bridge } from '../shared/story'
 import { type VisitorFlower } from '../shared/records'
 import { visitors } from '../shared/api'
-import { entrance, type Zone, type XY } from './world'
+import { entrance, map, type Zone, type XY, type Course } from './world'
 import { cue, mix, readPrefs, type Prefs } from './audio'
+import type { Command } from './duel'
 import { combatScore, type CombatResult } from './round'
 
 export type Mode = 'title' | 'create' | 'play' | 'fight' | 'ride' | 'result'
-export type Panel = 'pause' | 'journal' | 'settings' | 'map' | 'board' | 'plant' | 'controls'
+export type Panel = 'pause' | 'journal' | 'settings' | 'map' | 'board' | 'plant' | 'controls' | 'atlas'
 export type Option = [string, () => void, string?]
 export type Page = {
   speaker: string
@@ -28,7 +29,15 @@ export type Page = {
   memory?: boolean
   challenge?: { method: Bridge; step: number; total: number }
 }
-export type Bout = { remaining: number; seals: number; cue: string; lives: number }
+export type Bout = {
+  remaining: number
+  seals: number
+  cue: Command
+  lives: number
+  hits: number
+  canDash: boolean
+  canAttack: boolean
+}
 type UI = {
   book: Book
   mode: Mode
@@ -36,6 +45,7 @@ type UI = {
   panels: Panel[]
   dialog?: Page
   near?: string
+  destination?: Course
   ready: boolean
   missingArt?: boolean
   toast?: string
@@ -84,6 +94,7 @@ export function release() {
   input.keys.clear()
   input.action = input.dash = input.run = false
   input.stop()
+  if (state().destination) put({ destination: undefined })
 }
 export const blocked = () => !state().ready || !!state().dialog || state().panels.length > 0
 export function panel(page?: Panel) {
@@ -178,27 +189,45 @@ export function title() {
   })
 }
 export function go(zone: Zone) {
+  const from = run().zone
+  if (!map[from].exits[zone]) return
+  arrive(zone, entrance(zone, from, story()), false)
+}
+
+// Map travel uses the same entry hooks as walking. A teleport within the
+// current clearing must not trigger any new arrival events.
+export function arrive(zone: Zone, pos: XY, assisted: boolean) {
   const j = run(),
-    s = story(),
-    from = j.zone
-  const pos = entrance(zone, from, s)
+    from = j.zone,
+    s = story()
+  const trip = state().destination
+  const destination =
+    assisted || trip?.zone === from || (trip?.zone === zone && !trip.id) ? undefined : trip
   release()
   const active: Journey = {
     ...j,
     zone,
     pos,
-    facing: from === 'spring' || (from === 'rapids' && zone === 'meadow') ? 0 : 3,
+    facing:
+      from === zone ? j.facing : from === 'spring' || (from === 'rapids' && zone === 'meadow') ? 0 : 3,
+    ...(assisted ? ({ mapTravel: true, replay: true } as const) : {}),
     visited: Array.from(new Set([...j.visited, zone])),
     companion: [pos[0] + 54, pos[1] - 34],
   }
-  put({ book: { ...state().book, active }, near: undefined, flash: Date.now() })
+  put({ book: { ...state().book, active }, panels: [], destination, near: undefined, flash: Date.now() })
   cue('rustle')
-  if (zone === 'meadow') checkpoint('meadow', 'Glasswing Meadow')
-  if (zone === 'grove' && !s.route) checkpoint('fork', 'Beneath the willow')
-  if (zone === 'rapids' && !s.guardian) checkpoint('rapids', 'Silver Rapids')
-  if (zone === 'spring' && !s.seen.has('reflection')) checkpoint('spring', 'The First Spring')
-  if (zone === 'hollow' && !s.seen.has('hollow')) add('hollow')
-  if (zone === 'village' && !s.seen.has('village')) add('village')
+  if (from === zone) {
+    persist()
+    return
+  }
+  // Walking through a clearing can precede its story. Only record an
+  // encounter or checkpoint once its prerequisites are actually satisfied.
+  if (zone === 'meadow' && matches(s, ready)) checkpoint('meadow', 'Glasswing Meadow')
+  if (zone === 'rapids' && s.seen.has('home') && !s.guardian) checkpoint('rapids', 'Silver Rapids')
+  if (zone === 'spring' && s.guardian && !s.seen.has('reflection'))
+    checkpoint('spring', 'The First Spring')
+  if (zone === 'hollow' && can(s, 'hollow')) add('hollow')
+  if (zone === 'village' && can(s, 'village')) add('village')
   persist()
 }
 export function pose(p: 'reach' | 'cheer' = 'reach') {

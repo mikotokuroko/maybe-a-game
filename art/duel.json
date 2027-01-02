@@ -1,0 +1,121 @@
+{
+  "stage": {
+    "key": "duel",
+    "width": 1152,
+    "height": 648,
+    "floor": 0.764
+  },
+  "hero": {
+    "width": 448,
+    "height": 336,
+    "feet": 310,
+    "scale": 0.6,
+    "order": [
+      "ready",
+      "run",
+      "slide",
+      "draw",
+      "strike",
+      "recover"
+    ],
+    "pivots": {
+      "fern": [
+        244,
+        723,
+        1272,
+        248,
+        759,
+        1273
+      ],
+      "dahlia": [
+        255,
+        746,
+        1303,
+        245,
+        776,
+        1325
+      ],
+      "iris": [
+        247,
+        758,
+        1284,
+        251,
+        764,
+        1288
+      ],
+      "rowan": [
+        280,
+        742,
+        1314,
+        249,
+        780,
+        1333
+      ],
+      "clover": [
+        283,
+        792,
+        1314,
+        259,
+        815,
+        1322
+      ],
+      "aster": [
+        240,
+        708,
+        1281,
+        238,
+        741,
+        1288
+      ]
+    }
+  },
+  "guardian": {
+    "width": 652,
+    "height": 448,
+    "feet": 424,
+    "scale": 0.95,
+    "order": [
+      "ready",
+      "coil",
+      "raise",
+      "pounce",
+      "tumble",
+      "cheer"
+    ],
+    "pivots": {
+      "brindle": [
+        306,
+        784,
+        1336,
+        237,
+        851,
+        1343
+      ]
+    }
+  },
+  "tall": {
+    "key": "duel-tall",
+    "width": 648,
+    "height": 1152,
+    "floor": 0.682
+  },
+  "effects": {
+    "size": 288,
+    "currents": [
+      "bubble",
+      "wave",
+      "geyser",
+      "seal",
+      "impact",
+      "slash"
+    ],
+    "skills": [
+      "arrow",
+      "chord",
+      "ice",
+      "flare",
+      "bolt",
+      "comet"
+    ]
+  }
+}

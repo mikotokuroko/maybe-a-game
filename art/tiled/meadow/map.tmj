@@ -618,42 +618,6 @@
         },
         {
           "id": 20,
-          "name": "tree",
-          "type": "foliage",
-          "x": 1016,
-          "y": 192,
-          "visible": true,
-          "point": true,
-          "properties": [
-            {
-              "name": "image",
-              "type": "file",
-              "value": "../../../public/art/tree.png"
-            },
-            {
-              "name": "size",
-              "type": "int",
-              "value": 227
-            },
-            {
-              "name": "depth",
-              "type": "int",
-              "value": 192
-            },
-            {
-              "name": "flipX",
-              "type": "bool",
-              "value": false
-            },
-            {
-              "name": "scrollFactor",
-              "type": "float",
-              "value": 1
-            }
-          ]
-        },
-        {
-          "id": 21,
           "name": "irisrock",
           "type": "foliage",
           "x": 727,
@@ -701,7 +665,7 @@
       "y": 0,
       "objects": [
         {
-          "id": 22,
+          "id": 21,
           "name": "teal",
           "type": "foliage",
           "x": 90,
@@ -737,7 +701,7 @@
           ]
         },
         {
-          "id": 23,
+          "id": 22,
           "name": "teal",
           "type": "foliage",
           "x": 360,
@@ -773,7 +737,7 @@
           ]
         },
         {
-          "id": 24,
+          "id": 23,
           "name": "teal",
           "type": "foliage",
           "x": 1190,
@@ -809,7 +773,7 @@
           ]
         },
         {
-          "id": 25,
+          "id": 24,
           "name": "teal",
           "type": "foliage",
           "x": 1480,
@@ -848,7 +812,7 @@
     }
   ],
   "nextlayerid": 7,
-  "nextobjectid": 26,
+  "nextobjectid": 25,
   "orientation": "orthogonal",
   "properties": [
     {

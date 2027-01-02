@@ -1,0 +1,63 @@
+{
+  "schema": "forge-crop-boxes/v1",
+  "source": {
+    "path": "../originals/currents.png",
+    "sha256": "266eca7c1657e73d05a39dcf7ffb619d8e76c3173f453566e31f48caf19811a7"
+  },
+  "items": [
+    {
+      "id": "bubble",
+      "box": [
+        0,
+        0,
+        510,
+        510
+      ]
+    },
+    {
+      "id": "wave",
+      "box": [
+        510,
+        0,
+        1024,
+        510
+      ]
+    },
+    {
+      "id": "geyser",
+      "box": [
+        1024,
+        0,
+        1536,
+        510
+      ]
+    },
+    {
+      "id": "seal",
+      "box": [
+        0,
+        510,
+        510,
+        1024
+      ]
+    },
+    {
+      "id": "impact",
+      "box": [
+        510,
+        510,
+        1024,
+        1024
+      ]
+    },
+    {
+      "id": "slash",
+      "box": [
+        1024,
+        510,
+        1536,
+        1024
+      ]
+    }
+  ]
+}

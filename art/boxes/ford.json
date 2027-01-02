@@ -1,0 +1,18 @@
+{
+  "schema": "forge-crop-boxes/v1",
+  "source": {
+    "path": "../originals/ford.png",
+    "sha256": "58fd0de342287a79c4bf3cf2c33f39b5b13adc11d245b7660a4f8227024f5a78"
+  },
+  "items": [
+    {
+      "id": "ford",
+      "box": [
+        0,
+        0,
+        2172,
+        724
+      ]
+    }
+  ]
+}

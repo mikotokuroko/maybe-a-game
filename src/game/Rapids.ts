@@ -1,392 +1,452 @@
 import Phaser from 'phaser'
-import { COMBAT_MAX_ATTEMPTS, COMBAT_MAX_EVENTS, COMBAT_SECONDS } from './round'
+import { COMBAT_SECONDS, type CombatResult } from './round'
+import { heroSheet, stageFor } from './assets'
+import { Duel, attackTip, poolRange, type DuelEvent, cracks } from './duel'
+import type { Cue } from './audio'
+import type { Bout } from './session'
+import layout from '../../art/duel.json' with { type: 'json' }
 
-type Status = { remaining: number; seals: number; cue: string; lives: number }
-type Sound = 'ping' | 'splash' | 'step'
-type Result = { attempts: number; hits: number; dodges: number }
-type Point = { x: number; y: number }
-type Wave = {
-  target: Point
-  age: number
-  warning: number
-  duration: number
-  resolved: boolean
-  reflected: boolean
-}
+type Pic = Phaser.GameObjects.Image
+const clamp = (n: number, low = 0, high = 1) => Math.max(low, Math.min(n, high))
+const smooth = (x: number) => 1 - (1 - clamp(x)) ** 3
+const white = 0xfff6ce,
+  gold = 0xffdc6d,
+  foam = 0x6ff9ff,
+  warning = 0xff733b
 
-const SEAL_POS: readonly Point[] = [
-  { x: 0.23, y: 0.36 },
-  { x: 0.77, y: 0.43 },
-  { x: 0.5, y: 0.78 },
-]
-const CREAM = 0xfff4d6,
-  GOLD = 0xffd781,
-  AQUA = 0x63dfda,
-  LILAC = 0xc4a8f5
-
-/** Screen-space arena. Coordinates are normalized so rotation preserves progress. */
+/** A fixed side view. All actors, including attack poses, register to the
+ * stone path. Only projectiles, water and the three seals rise above it. */
 export class Rapids {
+  private d: Duel
   private root: Phaser.GameObjects.Container
-  private fx: Phaser.GameObjects.Graphics
-  private hero: Phaser.GameObjects.Image
-  private otter: Phaser.GameObjects.Image
-  private player: Point = { x: 0.5, y: 0.55 }
-  private waves: Wave[] = []
-  private broken = [false, false, false]
-  private elapsed = 0
-  private nextWave = 1.2
-  private lives = 3
-  private done = false
-  private invulnerable = 0
-  private dashTime = 0
-  private actionCooldown = 0
-  private lastDeflection = -1
-  private dashCooldown = 0
-  private flash = 0
-  private stepClock = 0
-  private moving = false
-  private reportClock = 0
-  private cue = 'Approach each seal and interact. Ripples can be deflected.'
-  private result: Result = { attempts: 0, hits: 0, dodges: 0 }
-  private width = 1
-  private height = 1
-  private facing = 0
+  private stage: Pic
+  private floor: Phaser.GameObjects.Graphics
+  private sparks: Phaser.GameObjects.Graphics
+  private actor: Pic
+  private otter: Pic
+  private behind: Phaser.GameObjects.Container
+  private ahead: Phaser.GameObjects.Container
+  private back: Pic[] = []
+  private top: Pic[] = []
+  private count = [0, 0]
+  private w = 0
+  private h = 0
+  private y = 0
+  private heroH = 0
+  private otterH = 0
+  private bossX = 0
+  private previous = ''
+  private closed = false
 
   constructor(
     private scene: Phaser.Scene,
-    private stats: readonly number[],
+    stats: readonly number[],
     avatar: number,
-    private report: (status: Status) => void,
-    private sound: (s: Sound) => void,
-    private finish: (won: boolean, combat: Result) => void,
+    private report: (status: Bout) => void,
+    private sound: (s: Cue, rate?: number) => void,
+    private finish: (won: boolean, combat: CombatResult) => void,
     private reduced: () => boolean,
   ) {
-    this.root = scene.add.container(0, 0).setDepth(1000)
-    this.fx = scene.add.graphics()
-    this.otter = scene.add.image(0, 0, 'otter').setOrigin(0.5)
-    this.hero = scene.add.image(0, 0, 'hero' + avatar, 0).setOrigin(0.5, 0.92)
-    this.root.add([this.fx, this.otter, this.hero])
-    this.layout()
+    this.d = new Duel(avatar, stats, this.listen)
+    const make = scene.add
+    this.root = make.container().setDepth(1000)
+    this.stage = make.image(0, 0, stageFor(scene.scale.width, scene.scale.height)).setOrigin(0.5, 0)
+    this.floor = make.graphics()
+    this.behind = make.container()
+    this.ahead = make.container()
+    this.actor = make
+      .image(0, 0, heroSheet(avatar), 0)
+      .setOrigin(0.5, layout.hero.feet / layout.hero.height)
+    this.otter = make
+      .image(0, 0, 'brindle', 0)
+      .setOrigin(0.5, layout.guardian.feet / layout.guardian.height)
+    this.sparks = make.graphics()
+    this.root.add([this.stage, this.floor, this.behind, this.otter, this.actor, this.ahead, this.sparks])
     this.draw()
     this.publish()
   }
 
-  private layout() {
-    const w = this.scene.scale.width,
-      h = this.scene.scale.height
-    const top = 78,
-      bottom = h > w ? 100 : 78
-    const margin = w < 500 ? 14 : Math.min(54, w * 0.045)
-    this.width = Math.max(1, w - margin * 2)
-    this.height = Math.max(1, h - top - bottom)
-    this.root.setPosition(margin, top)
-  }
-
-  private px(p: Point): Point {
-    return { x: p.x * this.width, y: p.y * this.height }
-  }
-  private distance(a: Point, b: Point) {
-    const p = this.px(a),
-      q = this.px(b)
-    return Math.hypot(p.x - q.x, p.y - q.y)
-  }
-  private active(i: number) {
-    return this.elapsed >= [0, 10, 21][i] && !this.broken[i]
+  private listen = (e: DuelEvent) => {
+    if (e.kind === 'cast') {
+      const fx = ['bow', 'lyre', 'ice', 'slash', 'slash', 'ice'] as const
+      this.sound(fx[this.d.avatar], [1, 1, 1.06, 1, 1.28, 0.68][this.d.avatar])
+      if (this.d.avatar === 4) this.sound('bow', 0.84)
+      if (this.d.avatar === 5) this.sound('rustle', 1.4)
+    } else if (e.kind === 'reflect') this.sound('ping', 1.22)
+    else if (e.kind === 'seal') this.sound('chirp', 1.07)
+    else if (e.kind === 'launch') this.sound('rustle', 1.56)
+    else if (e.kind === 'dash') this.sound('step', 1.12)
+    else if (e.kind === 'calm') this.sound('lyre', 0.85)
+    else if (e.kind === 'spray' || (e.kind === 'hit' && e.current !== 'pool'))
+      this.sound('splash', e.x < 0.32 ? 1.3 : 1)
   }
   private publish() {
-    this.report({
-      remaining: Math.max(0, Math.ceil(COMBAT_SECONDS - this.elapsed)),
-      seals: this.broken.filter(Boolean).length,
-      cue: this.cue,
-      lives: this.lives,
-    })
-  }
-  private end(won: boolean) {
-    if (this.done) return
-    this.done = true
-    this.publish()
-    this.finish(won, { ...this.result })
-  }
-
-  update(dt: number, x: number, y: number, action: boolean, dash: boolean): void {
-    if (this.done) return
-    // Substep long frames to keep collisions and timing consistent after a stall.
-    this.layout()
-    let left = Math.min(250, Math.max(0, dt)) / 1000
-    let first = true
-    while (left > 0 && !this.done) {
-      const step = Math.min(left, 0.025)
-      this.tick(step, x, y, first && action, first && dash)
-      first = false
-      left -= step
+    const d = this.d
+    const status: Bout = {
+      remaining: Math.max(0, Math.ceil(COMBAT_SECONDS - d.time)),
+      seals: d.seals,
+      lives: d.lives,
+      cue: d.command,
+      hits: d.result.hits,
+      canDash: d.dashWait <= 0,
+      canAttack: !d.strike && !d.dash && !d.hitStun,
     }
-    if (!this.done) this.draw()
+    const key = Object.values(status).join('/')
+    if (key !== this.previous) {
+      this.previous = key
+      this.report(status)
+    }
   }
 
-  private tick(dt: number, x: number, y: number, action: boolean, dash: boolean) {
-    this.elapsed += dt
-    this.actionCooldown = Math.max(0, this.actionCooldown - dt)
-    this.invulnerable = Math.max(0, this.invulnerable - dt)
-    this.dashTime = Math.max(0, this.dashTime - dt)
-    this.dashCooldown = Math.max(0, this.dashCooldown - dt)
-    this.flash = Math.max(0, this.flash - dt)
-    const len = Math.hypot(x, y)
-    this.moving = len > 0.1
-    if (dash && !this.dashCooldown) {
-      this.dashTime = 0.28
-      this.dashCooldown = Math.max(0.85, 2.1 - (this.stats[2] || 1) * 0.24)
-      this.invulnerable = Math.max(this.invulnerable, 0.32)
-      this.sound('step')
-      this.cue = 'A swift current carries you forward.'
+  // Reuse sprites even for the short white-hot impact frames. No allocations
+  // or texture decoding on a cast, burst or change of facing.
+  private sprite(key: string, index: number, x: number, y: number, size: number, back = false) {
+    const bank = back ? this.back : this.top
+    const id = this.count[back ? 0 : 1]++
+    let im = bank[id]
+    if (!im) {
+      im = this.scene.add.image(0, 0, key, index)
+      bank.push(im)
+      const target = back ? this.behind : this.ahead
+      target.add(im)
     }
-    if (len > 0.1) {
-      const speed = this.dashTime > 0 ? 460 : 150 + (this.stats[2] || 1) * 5
-      this.player.x = Phaser.Math.Clamp(
-        this.player.x + ((x / len) * speed * dt) / this.width,
-        0.035,
-        0.965,
-      )
-      this.player.y = Phaser.Math.Clamp(
-        this.player.y + ((y / len) * speed * dt) / this.height,
-        0.06,
-        0.96,
-      )
-      // Leave the lower corners free for landscape touch controls.
-      if (this.width > this.height * 1.3 && this.player.y > 0.72) {
-        this.player.x = Phaser.Math.Clamp(this.player.x, 0.2, 0.8)
+    im.setTexture(key, index)
+      .setVisible(true)
+      .setPosition(Math.round(x), Math.round(y))
+      .setOrigin(0.5)
+      .setAlpha(1)
+      .setRotation(0)
+      .setFlip(false, false)
+      .clearTint()
+      .setBlendMode(Phaser.BlendModes.NORMAL)
+      .setDisplaySize(size, size)
+    return im
+  }
+  private glow(x: number, y: number, size: number, ink: number, alpha: number, back = false) {
+    this.sprite('riverlight', 0, x, y, size, back)
+      .setTint(ink)
+      .setAlpha(alpha)
+      .setBlendMode(Phaser.BlendModes.ADD)
+  }
+  private compose() {
+    const w = (this.w = this.scene.scale.width),
+      h = (this.h = this.scene.scale.height)
+    const portrait = stageFor(w, h) === 'duel-tall'
+    const p = portrait ? layout.tall : layout.stage
+    const scale = Math.max(w / p.width, h / p.height)
+    const top = clamp(
+      h * (portrait ? 0.665 : 0.743) - p.floor * p.height * scale,
+      h - p.height * scale,
+      0,
+    )
+    this.stage
+      .setTexture(p.key)
+      .setPosition(w / 2, top)
+      .setDisplaySize(scale * p.width, scale * p.height)
+    this.y = Math.round(top + scale * p.height * p.floor)
+    this.heroH = Math.min(h * 0.31, w * (portrait ? 0.222 : 0.176))
+    this.otterH = Math.min(h * 0.427, w * (portrait ? 0.288 : 0.267))
+    this.bossX = w * (portrait ? 0.235 : 0.225)
+  }
+  private scenery() {
+    const d = this.d,
+      g = this.floor,
+      quiet = this.reduced(),
+      time = quiet ? 0 : d.time
+    const w = this.w,
+      h = this.h,
+      base = this.y,
+      H = this.heroH
+    // A cool band of reflected river light sets off the warm foreground cels.
+    g.fillStyle(0x0a2453, 0.1).fillRect(0, 0, w, h)
+    if (!quiet) {
+      const spread = Math.min(h * 0.135, H * 0.44)
+      for (let i = 0; i < 44; i++) {
+        const k = i * 17.47,
+          x = (i * 59.78 + Math.sin(time * 0.5 + k) * 12) % w
+        const z = Math.sin(k + time * 1.95),
+          y = base - (0.12 + ((i * 0.318) % 1) * 0.83) * spread
+        g.lineStyle(1.5, i % 4 === 1 ? gold : 0xbeffff, 0.19 + z * 0.15).lineBetween(
+          x,
+          y,
+          x + 8 + 9 * z,
+          y,
+        )
       }
-      this.facing = Math.abs(x) > Math.abs(y) ? (x < 0 ? 3 : 2) : y < 0 ? 1 : 0
-      this.stepClock += dt
-      if (this.stepClock > 0.38) {
-        this.stepClock = 0
-        this.sound('step')
+      for (let i = 0; i < 49; i++) {
+        const x = (i * 443.46 + time * (5 + (i % 6) * 2)) % w
+        const y = (i * 368.47 + 12 * Math.sin(time + i)) % (h * 0.84)
+        g.fillStyle(i % 3 === 0 ? gold : white, 0.43 + 0.35 * Math.sin(i * 13 + time * 2))
+        g.fillCircle(x, y, Math.max(1, H * 0.006) * (1 + (i % 3) * 0.46))
       }
     }
-    if (action && !this.actionCooldown) {
-      this.actionCooldown = 0.44
-      this.interact()
+    const actorX = (d.strike?.x ?? d.x) * w
+    for (const [x, size] of [
+      [this.bossX - this.otterH * 0.16, this.otterH * 1.1],
+      [actorX, H * 0.62],
+    ]) {
+      g.fillStyle(0x092027, 0.29).fillEllipse(x, base + 3, size, H * 0.096)
+      g.fillStyle(0x051c2b, 0.44).fillEllipse(x, base + 1, size * 0.74, H * 0.052)
     }
-    if (this.elapsed >= this.nextWave) {
-      const warning = 1.12 + (this.stats[1] || 1) * 0.135
-      this.waves.push({
-        target: { ...this.player },
-        age: 0,
-        warning,
-        duration: 0.58,
-        resolved: false,
-        reflected: false,
-      })
-      this.nextWave += 2.24
-      this.cue = 'A ripple is gathering. Move away, or interact to deflect it.'
-    }
-    for (const wave of this.waves) {
-      wave.age += dt
-      if (!wave.resolved && wave.age >= wave.warning + wave.duration) {
-        wave.resolved = true
-        if (this.distance(this.player, wave.target) < 35) {
-          if (this.invulnerable > 0) {
-            this.result.dodges = Math.min(COMBAT_MAX_EVENTS, this.result.dodges + 1)
-            this.cue = 'Clean dodge!'
-          } else {
-            this.lives--
-            this.invulnerable = 1.25
-            this.flash = 0.35
-            this.cue = 'A splash caught you. Move out of the ring next time.'
-            this.sound('splash')
-            if (this.lives <= 0) this.end(false)
-          }
-        } else {
-          this.result.dodges = Math.min(COMBAT_MAX_EVENTS, this.result.dodges + 1)
-          this.cue = 'Clean dodge!'
+    this.glow(this.bossX, base - this.otterH * 0.5, this.otterH * 1.65, foam, 0.22, true)
+    this.glow(actorX, base - H * 0.42, H * 1.5, d.style.tint, 0.23, true)
+  }
+  private actors() {
+    const d = this.d,
+      H = this.heroH,
+      B = this.otterH,
+      t = d.threat,
+      a = d.strike
+    let pose = 0
+    if (d.lives === 0 || d.seals === 3) pose = 5
+    else if (d.stagger > 0) pose = 4
+    else if (t && t.state === 'charge') pose = t.age / t.warning < 0.53 ? 1 : 2
+    else if (t && (t.state === 'flight' || t.kind === 'pool') && t.age - t.warning < 0.31) pose = 3
+    const x = this.bossX + (pose === 3 ? B * 0.04 : pose === 4 ? -B * 0.035 : 0)
+    this.otter
+      .setFrame(pose)
+      .setPosition(Math.round(x), this.y)
+      .setScale(B / 345)
+    this.otter.clearTint()
+    if (!this.reduced() && d.stagger > 0.3) this.otter.setTintFill(0xfff1ae)
+    let frame = 0
+    if (d.hitStun > 0) frame = 5
+    else if (d.dash > 0) frame = 2
+    else if (a) frame = a.age < d.style.draw ? 3 : a.age < d.style.draw + d.style.active * 0.78 ? 4 : 5
+    else if (d.moving) frame = Math.floor(d.stride / 0.042) % 2
+    const heroX = (a?.x ?? d.x) * this.w
+    this.actor
+      .setFrame(frame)
+      .setPosition(Math.round(heroX), this.y)
+      .setScale(H / [268, 269, 278, 260, 262, 268][d.avatar])
+    this.actor.clearTint()
+    if (d.hitStun > 0) this.actor.setTint(0xffbfa4)
+    if (d.dash > 0 && !this.reduced()) {
+      const last = d.toasts.find((v) => v.kind === 'dash')
+      if (last)
+        for (let i = 1; i < 4; i++) {
+          const ghost = this.sprite(
+            heroSheet(d.avatar),
+            2,
+            (d.x + (last.x - d.x) * i * 0.24) * this.w,
+            this.y,
+            H,
+            true,
+          )
+          ghost
+            .setOrigin(0.5, layout.hero.feet / layout.hero.height)
+            .setScale(this.actor.scaleX)
+            .setAlpha(0.24 - (i - 1) * 0.06)
+            .setTint(d.style.tint)
         }
-      }
     }
-    this.waves = this.waves.filter((w) => w.age < w.warning + w.duration + 0.35)
-    if (this.broken.every(Boolean) && this.elapsed >= 32) {
-      this.sound('ping')
-      this.cue = 'The three seals dissolve. The otter bows.'
-      this.end(true)
-    } else if (this.elapsed >= COMBAT_SECONDS) {
-      this.cue = 'The current settles. Try again or choose another path.'
-      this.end(false)
-    }
-    this.reportClock += dt
-    if (this.reportClock >= 0.12) {
-      this.reportClock = 0
-      this.publish()
+    this.seals()
+  }
+  private seals() {
+    const d = this.d,
+      size = Math.max(24, this.otterH * 0.178)
+    const time = this.reduced() ? 0 : d.time
+    const gap = Math.max(size * 1.05, this.otterH * 0.235)
+    for (let i = d.seals; i < 3; i++) {
+      const x = this.bossX + gap * (i - 1)
+      const y = this.y - this.otterH * (i === 1 ? 1.175 : 1.105) + Math.sin(time * 2.6 + i) * size * 0.055
+      const selected = i === d.seals
+      this.glow(x, y, size * 1.9, gold, selected ? 0.78 : 0.29, true)
+      this.sprite('currents', 3, x, y, selected ? size : size * 0.8).setAlpha(selected ? 1 : 0.8)
+      const progress = i === 0 ? d.result.hits : d.result.hits - cracks[i - 1]
+      if (selected)
+        for (let k = 0; k < 3; k++) {
+          const cx = x + (k - 1) * size * 0.205,
+            cy = y + size * 0.57
+          this.sparks.fillStyle(0x302238, 0.94).fillCircle(cx, cy, Math.max(3, size * 0.098))
+          this.sparks
+            .fillStyle(k < progress ? 0xffea70 : 0x816b5e)
+            .fillCircle(cx, cy, Math.max(1.8, size * 0.062))
+        }
     }
   }
-
-  private interact() {
-    const nearSeal = SEAL_POS.findIndex((p, i) => this.active(i) && this.distance(this.player, p) < 58)
-    if (nearSeal >= 0) {
-      this.broken[nearSeal] = true
-      this.flash = 0.25
-      this.cue = 'Seal released! Follow the next floating light.'
-      this.sound('ping')
+  private current() {
+    const d = this.d,
+      t = d.threat
+    if (!t || t.state === 'done') return
+    const w = this.w,
+      base = this.y,
+      H = this.heroH,
+      x = t.x * w,
+      time = this.reduced() ? 0 : d.time
+    const charge = clamp(t.age / t.warning)
+    if (t.kind === 'pool') {
+      const radius = poolRange * w
+      const g = this.floor
+      g.fillStyle(0xef492e, 0.36).fillEllipse(x, base - 3, radius * 2.15, H * 0.23)
+      g.lineStyle(Math.max(2, H * 0.019), warning, 0.89).strokeEllipse(x, base - 2, radius * 2, H * 0.22)
+      g.lineStyle(2, white, 0.98).strokeEllipse(
+        x,
+        base - 2,
+        radius * 2 * (1 - charge * 0.94),
+        H * 0.22 * (1 - charge * 0.94),
+      )
+      for (let i = 0; i < 12; i++) {
+        const phase = (time * 2.27 + i * 0.37) % 1,
+          xx = x + Math.sin(i * 828.2) * radius * 0.96
+        g.lineStyle(1.8, 0xffc965, 0.92 - phase * 0.8).lineBetween(
+          xx,
+          base - 6 - phase * H * 0.39,
+          xx,
+          base - 15 - phase * H * 0.39,
+        )
+      }
+      this.glow(x, base - 12, Math.min(radius * 2, H * 0.85), warning, 0.5, true)
       return
     }
-    const reach = 47 + (this.stats[0] || 1) * 8 + ((this.stats[3] || 1) >= 3 ? 12 : 0)
-    const wave = this.waves.find(
-      (w) =>
-        !w.resolved && w.age < w.warning + w.duration && this.distance(this.player, w.target) < reach,
-    )
-    this.result.attempts = Math.min(COMBAT_MAX_ATTEMPTS, this.result.attempts + 1)
-    if (wave) {
-      wave.resolved = true
-      wave.reflected = true
-      this.result.hits = Math.min(COMBAT_MAX_EVENTS, this.result.hits + 1)
-      this.invulnerable = Math.max(this.invulnerable, 0.35)
-      this.flash = 0.22
-      this.cue =
-        (this.stats[3] || 1) >= 3 ? 'You calm the ripple. The otter relaxes.' : 'Ripple deflected!'
-      this.sound('ping')
-      this.lastDeflection = this.elapsed
-      if ((this.stats[3] || 1) >= 4) this.invulnerable = 1.15
-      // Reflected water can open a currently available seal.
-      const index = SEAL_POS.findIndex((_, i) => this.active(i))
-      if (index >= 0) this.broken[index] = true
-    } else {
-      this.flash = 0.14
-      this.cue = 'No ripple in reach. Approach a glowing seal or a ripple.'
+    const wave = t.kind === 'wave'
+    const returned = t.state === 'returned'
+    const size = H * (wave ? 0.92 : 0.49) * (t.state === 'charge' ? 0.2 + 0.8 * smooth(charge) : 1)
+    const y = base - H * (wave ? 0.31 : 0.53) + Math.sin(time * 8) * H * 0.016
+    const pos = x + (wave ? size * (returned ? 0.19 : -0.19) : 0)
+    this.glow(pos, y, size * 1.65, returned ? gold : foam, 0.69)
+    if (t.state === 'charge') {
+      for (let n = 0; n < 2; n++)
+        this.sparks
+          .lineStyle(n + 1, n ? foam : white, 0.9)
+          .strokeCircle(x, y, H * (0.35 - 0.23 * charge) + n * 6)
+    } else if (!this.reduced()) {
+      for (let n = 1; n < 16; n++) {
+        const tailX = pos + size * (returned ? 1 : -1) * (0.25 + n * 0.045)
+        const tailY = y + Math.sin(time * 15 + n * 17) * size * 0.22
+        this.sparks
+          .fillStyle(returned ? gold : foam, 1 - n / 17)
+          .fillCircle(tailX, tailY, 1 + size * 0.023 * (n % 3))
+      }
+    }
+    const effect = this.sprite('currents', wave ? 1 : 0, pos, y, size)
+    if (returned) effect.setFlipX(true).setTint(0xffe3bc)
+    if (!wave) effect.setRotation(time * (returned ? -2.3 : 1.8))
+  }
+  private attack() {
+    const d = this.d,
+      a = d.strike
+    if (!a) return
+    const style = d.style,
+      H = this.heroH,
+      hand = a.x * this.w - H * 0.28
+    const y = this.y - H * [0.57, 0.58, 0.51, 0.47, 0.51, 0.59][d.avatar]
+    if (a.age < style.draw) {
+      const k = clamp(a.age / style.draw)
+      this.glow(hand, y, H * (0.34 + 0.56 * k), style.tint, 0.68)
+      if (!this.reduced())
+        for (let i = 0; i < 7; i++) {
+          const angle = (i * 6.28) / 7 + d.time * 3
+          const r = H * (1 - k * 0.88)
+          this.sparks
+            .fillStyle(white, 0.83)
+            .fillCircle(hand + Math.cos(angle) * r, y + Math.sin(angle) * r, 3.4)
+        }
+      return
+    }
+    const k = (a.age - style.draw) / style.active
+    if (k > 1) return
+    const tip = attackTip(d, a) * this.w
+    const scale = [0.84, 1.05, 1.05, 1.34, 0.97, 1.03][d.avatar] * (d.power ? 1.17 : 1)
+    const size = H * scale * (0.58 + 0.42 * smooth(k * 3))
+    const x = d.avatar === 3 ? tip + size * 0.27 : Math.min(tip + size * 0.38, hand - size * 0.23)
+    const opacity = clamp((1 - k) * 4.5)
+    this.glow(tip + size * 0.22, y, size * 1.14, style.tint, opacity * 0.73)
+    if (!this.reduced() && d.avatar === 3) {
+      this.sprite('currents', 5, x + size * 0.14, y - H * 0.07, size * 0.94)
+        .setRotation(-0.35 + k * 0.56)
+        .setAlpha(opacity * 0.72)
+    }
+    const projectile = this.sprite('skills', d.avatar, x, y, size)
+    projectile.setAlpha(opacity)
+    if (d.avatar === 3) projectile.setRotation(-0.62 + k * 1.07)
+    if (!this.reduced()) {
+      const stroke = this.sparks
+      for (let i = 0; i < 12; i++) {
+        const phase = (k + i * 0.17) % 1
+        const p = tip + (hand - tip) * phase
+        const cy = y + Math.sin(i * 6.04 + i * 13) * H * 0.127 * (phase + 0.45)
+        stroke
+          .lineStyle(1.4 + (i % 3), i % 4 ? style.tint : white, opacity * 0.82 * (1 - phase))
+          .lineBetween(p, cy, p + size * 0.13, cy + (phase - 0.5) * 5)
+      }
     }
   }
-
-  private draw() {
-    const g = this.fx,
+  private bursts() {
+    const d = this.d,
+      H = this.heroH,
       quiet = this.reduced(),
-      t = quiet ? 0 : this.elapsed
-    const size = Phaser.Math.Clamp(Math.min(this.width / 775, this.height / 415), 0.88, 1.45)
-    g.clear()
-    // A quiet boundary and small glints keep the playable water visible.
-    g.lineStyle(1, AQUA, 0.22).strokeRoundedRect(2, 2, this.width - 4, this.height - 4, 20)
-    for (let i = 0; i < 34; i++) {
-      const x = (((i * 137.3 + t * (5 + (i % 3))) % 1000) / 1000) * this.width
-      const y = (((i * 79.7) % 100) / 100) * this.height
-      g.lineStyle(1, CREAM, 0.12 + 0.07 * Math.sin(t * 2 + i))
-      g.lineBetween(x, y, x + 8 + (i % 5) * 3, y - 1)
-    }
-    for (let i = 0; i < 3; i++) {
-      const p = this.px(SEAL_POS[i]),
-        y = p.y + Math.sin(t * 2 + i) * 3
-      if (this.broken[i]) {
-        g.lineStyle(1.5, GOLD, 0.35).strokeEllipse(p.x, p.y, 38, 12)
-        continue
+      g = this.sparks
+    for (const e of d.toasts) {
+      const k = clamp(e.age / 0.54),
+        x = e.x * this.w
+      if (e.kind === 'spray') {
+        const up = smooth(k * 3)
+        const size = H * 1.43 * (0.32 + 0.68 * up)
+        this.sprite('currents', 2, x, this.y - size / 2, size).setAlpha(clamp((1 - k) * 2.65))
       }
-      const on = this.active(i),
-        color = on ? GOLD : LILAC
-      const r = on ? 17 * size : 10 * size
-      if (on) {
-        g.fillStyle(0x183b39, 0.6).fillCircle(p.x, y, r + 4)
-        g.lineStyle(2, 0xffefbc, 0.8).strokeCircle(p.x, y, r + 6)
-        g.lineStyle(1.5, 0xffefbc, 0.58).strokeCircle(p.x, y, r + 11 + Math.sin(t * 5 + i) * 3)
+      if (['cast', 'dash', 'launch'].includes(e.kind)) continue
+      const cracked = e.kind === 'seal',
+        right = e.x > 0.38
+      const pos = cracked ? this.bossX + Math.max(25, this.otterH * 0.235) * (d.seals - 2) : x
+      const y = cracked ? this.y - this.otterH * 1.1 : this.y - H * (e.kind === 'dodge' ? 0.06 : 0.48)
+      const ink =
+        e.kind === 'dodge' || e.kind === 'calm'
+          ? foam
+          : cracked
+            ? gold
+            : e.kind === 'hit' && right
+              ? warning
+              : d.style.tint
+      const fade = 1 - k
+      if (e.kind !== 'dodge') {
+        if (k < 0.55)
+          this.sprite('currents', 4, pos, y, H * (0.45 + smooth(k * 2) * 0.62)).setAlpha(
+            quiet ? fade * 0.46 : 1 - k / 0.55,
+          )
+        this.glow(pos, y, H * 1.22, ink, 0.41 * fade)
       }
-      g.fillStyle(color, on ? 0.15 : 0.06).fillCircle(p.x, y, r + 9)
-      g.lineStyle(1.5, color, on ? 0.85 : 0.35).strokeEllipse(p.x, y + 13, r * 3, 10)
-      g.fillStyle(color, on ? 0.8 : 0.35)
-      g.fillPoints(
-        [
-          new Phaser.Geom.Point(p.x, y - r),
-          new Phaser.Geom.Point(p.x + r * 0.68, y),
-          new Phaser.Geom.Point(p.x, y + r),
-          new Phaser.Geom.Point(p.x - r * 0.68, y),
-        ],
-        true,
-      )
-      g.lineStyle(1.5, CREAM, on ? 0.95 : 0.35)
-      g.strokePoints(
-        [
-          new Phaser.Geom.Point(p.x, y - r),
-          new Phaser.Geom.Point(p.x + r * 0.68, y),
-          new Phaser.Geom.Point(p.x, y + r),
-          new Phaser.Geom.Point(p.x - r * 0.68, y),
-        ],
-        true,
-      )
-    }
-    for (const wave of this.waves) {
-      const p = this.px(wave.target),
-        progress = Math.min(1, wave.age / wave.warning)
-      const impact = wave.age >= wave.warning
-      const r = impact ? 35 + (wave.age - wave.warning) * 30 : 9 + progress * 26
-      if (!wave.resolved) {
-        g.lineStyle(4, 0x154040, 0.72).strokeCircle(p.x, p.y, 35)
-        g.lineStyle(2, CREAM, 0.97).strokeCircle(p.x, p.y, 35)
-        for (let n = 0; n < 7; n++) {
-          const ang = (n * Math.PI * 2) / 7 + t * 0.65
-          const rr = 35 + (1 - progress) * 28
-          const x = p.x + Math.cos(ang) * rr,
-            y = p.y + Math.sin(ang) * rr
-          g.fillStyle(AQUA, 0.48).fillCircle(x, y, 5 + (n % 3))
-          g.lineStyle(1.5, CREAM, 0.92).strokeCircle(x, y, 5 + (n % 3))
-          g.fillStyle(CREAM, 0.95).fillCircle(x - 1, y - 2, 1.7)
-        }
-      }
-      const c = wave.resolved ? GOLD : AQUA
-      // Curved strands carry the eye from the guardian to the gathering ripple.
-      if (!wave.resolved && !impact) {
-        const source = this.px({ x: 0.5 + Math.sin(t * 0.8) * 0.08, y: 0.15 })
-        const bendX = (source.x + p.x) / 2 + Math.sin(t * 2) * 12
-        const bendY = (source.y + p.y) / 2 - 18
-        g.lineStyle(1.5, AQUA, 0.22 + progress * 0.2)
-        let last = source
-        for (let k = 1; k <= 12; k++) {
-          const u = k / 12,
-            v = 1 - u
-          const next = {
-            x: v * v * source.x + 2 * v * u * bendX + u * u * p.x,
-            y: v * v * source.y + 2 * v * u * bendY + u * u * p.y,
-          }
-          g.lineBetween(last.x, last.y, next.x, next.y)
-          if ((k + Math.floor(t * 8)) % 5 === 0) {
-            g.fillStyle(CREAM, 0.75).fillCircle(next.x, next.y, 2)
-          }
-          last = next
-        }
-      }
-      g.fillStyle(c, wave.resolved ? 0.08 : 0.06 + progress * 0.08).fillCircle(p.x, p.y, r)
-      g.lineStyle(impact ? 3 : 2, c, 0.65 + progress * 0.3).strokeCircle(p.x, p.y, r)
-      g.lineStyle(1, CREAM, 0.65).strokeCircle(p.x, p.y, Math.max(4, r * 0.7))
-      for (let k = 0; k < 4; k++) {
-        const a = t * 1.8 + (k * Math.PI) / 2
-        g.fillStyle(CREAM, 0.8).fillCircle(p.x + Math.cos(a) * r, p.y + Math.sin(a) * r, 2.5)
+      if (quiet || k >= 1) continue
+      const r = H * (0.13 + smooth(k) * 0.64)
+      g.lineStyle(Math.max(1, fade * 4), ink, fade * 0.9).strokeCircle(pos, y, r * 0.76)
+      for (let i = 0; i < (cracked ? 23 : 14); i++) {
+        const a = i * 2.4,
+          distance = r * (0.62 + (i % 5) * 0.15)
+        const sx = pos + Math.cos(a) * distance,
+          sy = y + Math.sin(a) * distance + H * k * k * 0.3
+        g.lineStyle(Math.max(1, fade * ((i % 4) + 2)), i % 3 ? ink : white, fade).lineBetween(
+          sx,
+          sy,
+          sx + Math.cos(a) * r * 0.16,
+          sy + Math.sin(a) * r * 0.16,
+        )
       }
     }
-    const p = this.px(this.player)
-    g.fillStyle(0x193d38, 0.38).fillEllipse(p.x, p.y + 1, 38, 10)
-    if (this.flash > 0 || this.dashTime > 0) {
-      g.lineStyle(2, GOLD, 0.8).strokeCircle(p.x, p.y - 15, 23 + this.flash * 22)
-    }
-    const o = this.px({ x: 0.5 + Math.sin(t * 0.8) * 0.08, y: 0.15 + Math.cos(t * 1.1) * 0.025 })
-    const waved = this.elapsed - this.lastDeflection < 0.71
-    this.otter.setTexture(waved ? 'wave' : 'otter').setPosition(o.x, o.y)
-    this.otter.setScale((100 * size) / Math.max(this.otter.width, this.otter.height))
-    g.lineStyle(2, 0xdffff3, 0.76).strokeEllipse(
-      o.x,
-      o.y + this.otter.displayHeight * 0.4,
-      94 * size,
-      20 * size,
-    )
-    if (waved && !quiet) {
-      const f = (this.elapsed - this.lastDeflection) / 0.71
-      for (let l = 0; l < 7; l++) {
-        const k = Phaser.Math.Clamp(f - l * 0.037, 0, 1)
-        const x = p.x + (o.x - p.x) * k,
-          y = p.y + (o.y - p.y) * k - 46 * Math.sin(k * Math.PI)
-        g.fillStyle(l % 2 ? GOLD : CREAM, 1 - l * 0.1).fillCircle(x, y, 8 - l * 0.7)
-      }
-    }
-    this.hero.setPosition(p.x, p.y).setDisplaySize(74 * size, 74 * size)
-    const step = this.moving ? 1 + (Math.floor(t * 8) % 2) : 0
-    let frame =
-      this.facing === 1 ? (step ? 3 + step : 3) : this.facing >= 2 ? (step ? 6 + step : 6) : step
-    if (this.flash > 0) frame = 9
-    this.hero.setFrame(frame).setFlipX(this.facing === 3)
-    this.hero.setAlpha(!quiet && this.invulnerable > 0 && Math.floor(t * 12) % 2 ? 0.55 : 1)
   }
-
+  draw() {
+    this.compose()
+    this.count.fill(0)
+    this.floor.clear()
+    this.sparks.clear()
+    this.scenery()
+    this.actors()
+    this.current()
+    this.attack()
+    this.bursts()
+    for (let i = this.count[0]; i < this.back.length; i++) this.back[i].setVisible(false)
+    for (let i = this.count[1]; i < this.top.length; i++) this.top[i].setVisible(false)
+  }
+  update(dt: number, x: number, action: boolean, dash: boolean) {
+    if (this.closed) return
+    this.d.update(dt / 1000, x, action, dash)
+    this.draw()
+    this.publish()
+    if (this.d.done) {
+      this.closed = true
+      this.finish(this.d.won, { ...this.d.result })
+    }
+  }
   destroy() {
-    this.done = true
     this.root.destroy(true)
   }
 }

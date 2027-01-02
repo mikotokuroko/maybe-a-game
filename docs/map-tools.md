@@ -58,7 +58,9 @@ The Tiled `collision` object layer records walk regions, and
 the original PNG. Phaser's tilemap parser does not render this image layer
 automatically. Render the plate as an image in the game and use the authored
 world geometry for gameplay. Lily Crossing's completed bridge remains in the
-walk union for static validation. The game only opens that walk region after the bridge puzzle on the river route. Returning explorers from the orchard can use stepping stones.
+walk union for static validation. The game opens the central walk region after the bridge puzzle. The lower stepping stones connect the banks on foot from the start.
+
+The [forest map](../src/ui/ForestMap.tsx) uses this geometry for both its thumbnail and the local pin view. The overview uses the painted atlas. [Travel rules](../src/game/travel.ts) check every leg of a teleport and resolve a walkable landing on the correct bank. A new adjacent clearing can be the destination of a jump. Longer jumps require a connected route through visited clearings. Teleports across a broken bridge are unavailable even when the player can walk over the stones. The map closes for the duel, and [encounters](../src/game/encounters.ts) determine which actions exist on an early visit.
 
 The [world controller](../src/game/world.ts) calculates the player's landing from the incoming exit and spawn. Its `landings` table contains the exceptions for bends in the river, the falls and the far side of Lily Crossing. Keep the landing outside the return prompt and on the correct bank. The movement tests cover all 22 directed entrances.
 

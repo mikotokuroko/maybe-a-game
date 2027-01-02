@@ -27,6 +27,209 @@
     "arena",
     "passage"
   ],
+  "duel": {
+    "stage": {
+      "key": "duel",
+      "width": 1152,
+      "height": 648,
+      "floor": 0.764
+    },
+    "hero": {
+      "width": 448,
+      "height": 336,
+      "feet": 310,
+      "scale": 0.6,
+      "order": [
+        "ready",
+        "run",
+        "slide",
+        "draw",
+        "strike",
+        "recover"
+      ],
+      "pivots": {
+        "fern": [
+          244,
+          723,
+          1272,
+          248,
+          759,
+          1273
+        ],
+        "dahlia": [
+          255,
+          746,
+          1303,
+          245,
+          776,
+          1325
+        ],
+        "iris": [
+          247,
+          758,
+          1284,
+          251,
+          764,
+          1288
+        ],
+        "rowan": [
+          280,
+          742,
+          1314,
+          249,
+          780,
+          1333
+        ],
+        "clover": [
+          283,
+          792,
+          1314,
+          259,
+          815,
+          1322
+        ],
+        "aster": [
+          240,
+          708,
+          1281,
+          238,
+          741,
+          1288
+        ]
+      }
+    },
+    "guardian": {
+      "width": 652,
+      "height": 448,
+      "feet": 424,
+      "scale": 0.95,
+      "order": [
+        "ready",
+        "coil",
+        "raise",
+        "pounce",
+        "tumble",
+        "cheer"
+      ],
+      "pivots": {
+        "brindle": [
+          306,
+          784,
+          1336,
+          237,
+          851,
+          1343
+        ]
+      }
+    },
+    "tall": {
+      "key": "duel-tall",
+      "width": 648,
+      "height": 1152,
+      "floor": 0.682
+    },
+    "effects": {
+      "size": 288,
+      "currents": [
+        "bubble",
+        "wave",
+        "geyser",
+        "seal",
+        "impact",
+        "slash"
+      ],
+      "skills": [
+        "arrow",
+        "chord",
+        "ice",
+        "flare",
+        "bolt",
+        "comet"
+      ]
+    }
+  },
+  "cuts": {
+    "cast": [
+      "fern",
+      "dahlia",
+      "iris",
+      "rowan",
+      "clover",
+      "aster"
+    ],
+    "currents": [
+      "bubble",
+      "wave",
+      "geyser",
+      "seal",
+      "impact",
+      "slash"
+    ],
+    "skills": [
+      "arrow",
+      "chord",
+      "ice",
+      "flare",
+      "bolt",
+      "comet"
+    ],
+    "brindle": [
+      "ready",
+      "coil",
+      "raise",
+      "pounce",
+      "tumble",
+      "cheer"
+    ],
+    "duel-fern": [
+      "ready",
+      "run",
+      "slide",
+      "draw",
+      "strike",
+      "recover"
+    ],
+    "duel-dahlia": [
+      "ready",
+      "run",
+      "slide",
+      "draw",
+      "strike",
+      "recover"
+    ],
+    "duel-iris": [
+      "ready",
+      "run",
+      "slide",
+      "draw",
+      "strike",
+      "recover"
+    ],
+    "duel-rowan": [
+      "ready",
+      "run",
+      "slide",
+      "draw",
+      "strike",
+      "recover"
+    ],
+    "duel-clover": [
+      "ready",
+      "run",
+      "slide",
+      "draw",
+      "strike",
+      "recover"
+    ],
+    "duel-aster": [
+      "ready",
+      "run",
+      "slide",
+      "draw",
+      "strike",
+      "recover"
+    ]
+  },
   "heroes": {
     "order": [
       "fern",
@@ -37,12 +240,13 @@
       "aster"
     ],
     "frame": [
-      68,
-      68
+      204,
+      204
     ],
+    "height": 159,
     "anchor": [
-      34,
-      62
+      102,
+      186
     ],
     "rowMajor": [
       "stand-south",
@@ -60,6 +264,9 @@
     ]
   },
   "props": {
+    "ford": [
+      "ford"
+    ],
     "riverfolk": [
       "spirit",
       "bound",
@@ -140,6 +347,13 @@
       "prompt": "prompts/aster.txt",
       "design": "cast.png"
     },
+    "atlas.png": {
+      "art_source": "host_image",
+      "sha256": "449f748ce210ac3a560cc8eeb01c67eb0928c3518ac1bda9de01df9415ad3fdf",
+      "width": 1402,
+      "height": 1122,
+      "prompt": "prompts/atlas.txt"
+    },
     "blooms.png": {
       "art_source": "host_image",
       "sha256": "364d8793e953e2a38ca0363f84591f31a6869202e967e935a94d804a3cbd4031",
@@ -147,6 +361,14 @@
       "height": 1086,
       "prompt": "prompts/blooms.txt",
       "boxes": "boxes/blooms.json"
+    },
+    "brindle.png": {
+      "art_source": "host_image",
+      "sha256": "7a4f0767a13bdaa33b292f12146b0fd5a3a61a71ee3d777b8b48637dc23d3845",
+      "width": 1536,
+      "height": 1024,
+      "prompt": "prompts/brindle.txt",
+      "boxes": "boxes/brindle.json"
     },
     "canopy.png": {
       "art_source": "host_image",
@@ -161,7 +383,8 @@
       "sha256": "262be8a22462d78ff50fa4cd498a32342117589bf7a1dcafa5593147f96d9d99",
       "width": 1536,
       "height": 1024,
-      "prompt": "prompts/cast.txt"
+      "prompt": "prompts/cast.txt",
+      "boxes": "boxes/cast.json"
     },
     "clover.png": {
       "art_source": "host_image",
@@ -178,6 +401,14 @@
       "height": 941,
       "prompt": "prompts/cover.txt"
     },
+    "currents.png": {
+      "art_source": "host_image",
+      "sha256": "266eca7c1657e73d05a39dcf7ffb619d8e76c3173f453566e31f48caf19811a7",
+      "width": 1536,
+      "height": 1024,
+      "prompt": "prompts/currents.txt",
+      "boxes": "boxes/currents.json"
+    },
     "dahlia.png": {
       "art_source": "host_image",
       "sha256": "387df79c4507ade64dea540ee282818ee5da93ac41dbd6ec54d8984de587f821",
@@ -185,6 +416,68 @@
       "height": 1448,
       "prompt": "prompts/dahlia.txt",
       "design": "cast.png"
+    },
+    "duel-aster.png": {
+      "art_source": "host_image",
+      "sha256": "28897625810673c139447cef9d647b6eb8ead4b1efd030be759e51bb952d326c",
+      "width": 1536,
+      "height": 1024,
+      "prompt": "prompts/duel-aster.txt",
+      "boxes": "boxes/duel-aster.json"
+    },
+    "duel-clover.png": {
+      "art_source": "host_image",
+      "sha256": "5afbcb23f616ce447836635694cf2830389087cbc6f290cc17de4aebabfde3a3",
+      "width": 1536,
+      "height": 1024,
+      "prompt": "prompts/duel-clover.txt",
+      "boxes": "boxes/duel-clover.json"
+    },
+    "duel-dahlia.png": {
+      "art_source": "host_image",
+      "sha256": "4b49a58b46e7b99cab7e8d6a90cc10bb4fdc025e1ee641f31ce01da20f8776d8",
+      "width": 1536,
+      "height": 1024,
+      "prompt": "prompts/duel-dahlia.txt",
+      "boxes": "boxes/duel-dahlia.json"
+    },
+    "duel-fern.png": {
+      "art_source": "host_image",
+      "sha256": "e7238c533ff0c608ac3f7b2a8a71e022f3d586c146bebb2239e98ad4886bb5db",
+      "width": 1536,
+      "height": 1024,
+      "prompt": "prompts/duel-fern.txt",
+      "boxes": "boxes/duel-fern.json"
+    },
+    "duel-iris.png": {
+      "art_source": "host_image",
+      "sha256": "3e6edd8e75b9a632ca9e6224c311d7133f75f3f19f2bd075e55967ce91e84287",
+      "width": 1536,
+      "height": 1024,
+      "prompt": "prompts/duel-iris.txt",
+      "boxes": "boxes/duel-iris.json"
+    },
+    "duel-rowan.png": {
+      "art_source": "host_image",
+      "sha256": "5270637272e1a1406e3c53afd4af1aba84809539bd99614bee0aca5ba0035dc6",
+      "width": 1536,
+      "height": 1024,
+      "prompt": "prompts/duel-rowan.txt",
+      "boxes": "boxes/duel-rowan.json"
+    },
+    "duel-tall.png": {
+      "art_source": "host_image",
+      "sha256": "223c22dea94be27f50570b82cc9d476180bf12736a25a360c7f538cafb134101",
+      "width": 941,
+      "height": 1672,
+      "prompt": "prompts/duel-tall.txt"
+    },
+    "duel.png": {
+      "art_source": "host_image",
+      "sha256": "da55dfd9c0a68409640b7cfd2dc2518bc504255e78ae07f28a27cb476ec388d0",
+      "width": 1672,
+      "height": 941,
+      "prompt": "prompts/duel.txt"
     },
     "falls.png": {
       "art_source": "host_image",
@@ -200,6 +493,14 @@
       "height": 1448,
       "prompt": "prompts/fern.txt",
       "design": "cast.png"
+    },
+    "ford.png": {
+      "art_source": "host_image",
+      "sha256": "58fd0de342287a79c4bf3cf2c33f39b5b13adc11d245b7660a4f8227024f5a78",
+      "width": 2172,
+      "height": 724,
+      "prompt": "prompts/ford.txt",
+      "boxes": "boxes/ford.json"
     },
     "grove.png": {
       "art_source": "host_image",
@@ -281,6 +582,14 @@
       "prompt": "prompts/rowan.txt",
       "design": "cast.png"
     },
+    "skills.png": {
+      "art_source": "host_image",
+      "sha256": "480c9aa2f9058961b099ef7a691d0d33dbddc9607c1a2cc193156e7e948f3500",
+      "width": 1536,
+      "height": 1024,
+      "prompt": "prompts/skills.txt",
+      "boxes": "boxes/skills.json"
+    },
     "spring.png": {
       "art_source": "host_image",
       "sha256": "34afb4e63cb92c8a355253bddce4029057b716a5730ede7b57c5264333eadaa1",
@@ -315,6 +624,7 @@
     "apple.png": "6fdb7336fab6cfd3ae8bc9543d517a08cfad4a16c1a033b54fef166545ce5b4c",
     "arena.png": "48b86fb9ba14f281c49d94c4c188aa8701d696815d1d679081b7029d06e0e771",
     "arrival.png": "2c67d38656d33164a064e167cc4daebab3c801da12c714c0812869dd4b486dc3",
+    "atlas.webp": "8d5e197b974b54ec2bb67479d5701fe0abd9ceaf6e260e982174691fa4764ab6",
     "bell.png": "26a34a2ff8ff03952f3019d0f836cee3d11bdc88291d812a3ad1e9c59a2f43a0",
     "bellflower.png": "0b7eeee96ef7a5e50fe1ced5860659ae3e14904c72b5699f719a1d2c7146ce5c",
     "berries.png": "2e8c8cdfc164ba83c40aa7629d0ba70c9e3c6b7d89ac28e5de25bd7e702474ac",
@@ -322,27 +632,38 @@
     "bottle.png": "3964c92c0f12a7409298c136f6b2a76c6f23642c09a5c2939f3bf71954efbe8c",
     "bound.png": "03d3c2642e641f1f8666bc0979fed76344fa243d3377bd878bf07d5a22c072b0",
     "branch.png": "9312e18cfeb2acf1b822c5a84384d75c1e4759ee4687c91b9d72e1bb73a6a93b",
+    "brindle.webp": "b3f549b865b519d46ab88d3c084e620db87050b0bafd14c01729b305bece3e46",
     "bud.png": "abe0e2af5d2772b458e32feee582b9ae0434a2107d00db607e528ca26617082c",
     "butterfly.png": "2ec5374e8ae96266fb5c65aedf5e05761ddf5620431072ab31b4c9263ee24649",
     "cherry.png": "fce9bcf626cd4973bd3bc579ecf6ef558846c232f2428c655b671827f8786e5e",
     "clump.png": "256e2a506a35041b7b01ae70dc06dd85fa7f5c4d55b590aa1e503d469febec1a",
     "cover.webp": "c05fd70595ee61176bfd2500e4eafc684af4dc2e4f7d8e7a4d4794d4fb0cfa7e",
     "crown.png": "c17e4c00577685271eff4784154aaa6c06979bd28a6d6dc94d3032659f242b44",
+    "currents.webp": "01d50a4fa67085422a85b139cc92b97eb7e4addc5a03b01478025736b6f4f6ce",
     "drawing.png": "83e22e0bc5dbcec62a3f39c1e9523084b5dca40750f30c970f63b5045c82d77c",
+    "duel-aster.webp": "67d935cc6b84424521dfb3d02cb1cbb12d79c194f1673f3dd7bab38bfe9228c4",
+    "duel-clover.webp": "360fae85786af387feca5e4f2956d9c3fc6278a6ed5b69abf1d25784771a008c",
+    "duel-dahlia.webp": "c787e8925b6cf9133a20b7e6bab403e5ac9629f65a23a5cc9053572c2c9f3684",
+    "duel-fern.webp": "98916dbd6e8e53ceb96493c7331353e09bc7340a28c0dd0ea2d689e1be438dcc",
+    "duel-iris.webp": "0a8646feda44ded4873a3355c88f439a7e42da670f6b1f62fcc283955fe74c83",
+    "duel-rowan.webp": "0c3132cf714366b5ef2b2d7cf138fc8b5207b6c85e493d82aa2df03fea7258a8",
+    "duel-tall.png": "4f6f8f1df3dc15f66f39daa83c6796622f07e8a9d8cb77541b789eadcbfd90ee",
+    "duel.png": "be78c7a2c728edccf0bbd6828cfb5e2eba48f97b8b32c1f490b5d3dcfd657cf5",
     "fairy.png": "7cfdc8ac85fed066ae89bfe644eb17c18591973cbefcab8084f7e59ecc11f0d6",
     "falls.png": "08652a23d850c32aa6f77445838bf88d682c9d630a7cd4446263a5f2ef922e7c",
     "fernrock.png": "efa261bc79b088c20ad92eae8244e456f0277977d324761218e00fbfc2d555ce",
     "finch.png": "42ab6845015e25cf44c2d95d6fedd3af405fc12fd63e32627352a3b9437a8bca",
+    "ford.png": "b18406bd0c350b5c4389a296f1cffc86ec7c9081527b751aadf9307bd19cf096",
     "frog.png": "dc0b2d83a6a58e5afca53f4cfb6f23c9751cd0b6402f1cb2d42991b002d042c4",
     "grove.png": "285139c1b1d104d3a2fe0a6d806c904309ec1497ff48998013b27aee145ee739",
-    "hero0.png": "c72e46e3bdcfe5ce8669610bb3381851b4b2104b782289acbb1e6959668ff158",
-    "hero1.png": "7f433696e00b13cc50f11545f9598545c69b9c92bebdec8cd00eaefe24058823",
-    "hero2.png": "43ae104b0a49d128520708358938e0355cd7184ce965cf552ba151664c2d55e8",
-    "hero3.png": "4765ce4d41598e2c0e518d0f6c49eff5bed0fc3dbf921b5883409e5f4a12d022",
-    "hero4.png": "a8db18c392f621535fc5726eb68bf8de82af3ef793d9be244f9c3de5f1921c63",
-    "hero5.png": "f416a2f9ca5a769c6e758ffad847c4370ed9d33068021f4a02fb0ee56763f9fc",
+    "hero0.png": "25480ce8b1681b1020e9d596987ecf6fc19e4b7195d038887cf9004c339b283a",
+    "hero1.png": "3cc7719b877fe45c31d5876db694257d3216d9354015fce14e4baf5cefe6bb9f",
+    "hero2.png": "a069d16ff69cf4dfa0659c51a3dde56e94ee2a0fd08fc3f1ffa56b1e0945e3f3",
+    "hero3.png": "fc00f8ed1e20a6ab8a01cad4837222c57cafad76ae17f29bccdfb30961d241a6",
+    "hero4.png": "67b246e33093d3d2fafb375ab1ccb424fdee57e9b84299442360b09314031574",
+    "hero5.png": "d92fea5c35b9bcaa9e20b0b18d218df67c6d23d05a7e957496f82a1a652c4265",
     "hollow.png": "43c3f0ce6db163b7cf08dc7ea4f8735ea22deb55b90a1d90a76687a983e5a946",
-    "invitation.jpg": "8cae2e3707c93ce9c37da7b4f1ab80e830541ebcfe94f39cefa7e88de17ebcd6",
+    "invitation.jpg": "d9b72aa760b0fe7683592dc8e291bbab80581befdedaec1e83bb2905f441b9e5",
     "irisrock.png": "0bf5733c0cc17868ed56e85b646e8875cb30641e3100b2657285873dd7e866d0",
     "kite.png": "4f35b67a469703646dc8030a1e03669ced0a2df8109541cba97ad80c557b46f1",
     "leaves.png": "ab5e315dae68474099ef8d3a789a92f1a951d1cc2bce7200ba69bd6c313faa12",
@@ -362,17 +683,18 @@
     "pebbles.png": "e4cdedb9e21fe5ad2bebf607d4b523eb4b8d3593e1e028582494917813db4984",
     "plank.png": "44ebf199504e2b936739412c7d5640df2eea35f6a4f7a1f6aa81538ee95299a1",
     "portrait.webp": "1a767c5e3971982ead7d7901fe4b512054c78c3438f82adedcc9e863242a8753",
-    "pose0.png": "1cef967bd287fa8993aa1a0db7811624e0cfa17a8b213a3bb516d871c4b3d1cd",
-    "pose1.png": "f05e35981af05ffc8512576c955c0f43250971c9bc742f39663bc8e154b21605",
-    "pose2.png": "34cfb04bf008ba6409aafde6324ccd8435bcc382d71083690672121b87ff23ca",
-    "pose3.png": "ef01cb229d768f3c934fda1e9c57593e013d3fe51bac8709b32c46d2e3b48331",
-    "pose4.png": "b36a6b59e710219bb3d06bd103d15fe48897e3a8287d8f3f17bc0c3f975009b6",
-    "pose5.png": "be24c2ba99f7b0817c5a29ec124bff45c04b0c783a23bce7fae469b6d72f79c2",
+    "pose0.png": "a3accc9f0b77511294920ec65e116533b1912cf91de499cfe2f23630e5e1828d",
+    "pose1.png": "75b20ac3dfb3e5eab31ca4270449bd304dc4a82ad3f5f522032bf5512de0e3af",
+    "pose2.png": "fdae765f37fbf9594588f1954adf8b5d8ea31cbd3bb20af4f228cd9d1483dc07",
+    "pose3.png": "810c4444f80b598e40447e55f2ef03862801afb9250f5a43916f362d5ea20ff2",
+    "pose4.png": "351b5e988027465c0506d13f3c8f505d03467fad51c09162298d49a371a14a14",
+    "pose5.png": "5efc884d7fdd9bd1e2dd4d5aff34f9391f2a9103cf34b90cf67abc702bd66cdd",
     "raft.png": "75bddababaaa930ce5ac5b14ca66e806bf9b4961df91d2e4609b2745c55ce1dd",
     "rapids.png": "e8d1a58d798ec9344e8b7028b52af34d9c5c86002cd3dac13076d255bdf353e4",
     "ribbon.png": "f9c2ce5079268ab77aee583f107e23bcb1c040d9e828465fc8816c81893870ef",
     "shy.png": "af48f665029e8dc1ab6a1d8ab5596d533165ab78047fc5303d7b2248a8477882",
     "sign.png": "6ba1a37a96833d89135bbff7bb2e6f57700a3ae8808ead55cad37c43348efd2a",
+    "skills.webp": "559e12b7986e0ec862829710ad75929f234b8c77aa0e1703ff5285a697e9be4c",
     "snail.png": "d94d6e28e13f5660620834e3277ddfa3b708658832c276e76592128f27fddc85",
     "spirit.png": "f938da259019777043d67bc94bb7365354234e765930075f619c44c4c01d7f15",
     "spring.png": "f9f1146814b273f2a1a88f715eceece2baa30baab2480d05e1773311bf63dfa5",
@@ -390,9 +712,21 @@
     "wisteria.png": "bce53948efafd21535227cd26b9608de40aa0914baf4e32ae889eb009a80cb04"
   },
   "audio": {
+    "bow.mp3": {
+      "source": "Sound",
+      "sha256": "558abc9cb56eebe934c3fcb2592e53ec6d925f7d03218111030d614dbf8bf137"
+    },
     "chirp.mp3": {
       "source": "Sound",
       "sha256": "1a6cb6fd6918c95b67c11181d2fd0afc489aff376e6f2cd1acccf1ea495a4b54"
+    },
+    "ice.mp3": {
+      "source": "Sound",
+      "sha256": "28bfaadad21dd2e0b3bd4f362369c6e7525d7f825692fc63b87aa483b2fa037e"
+    },
+    "lyre.mp3": {
+      "source": "Sound",
+      "sha256": "45c2082036a1b15224ce319b4fdfa2a19aab3935c4450a2e8b29501b539e33ce"
     },
     "ping.mp3": {
       "source": "Sound",
@@ -405,6 +739,10 @@
     "score.mp3": {
       "source": "Sound",
       "sha256": "02133fb4ad13353e5e851bf2c6ee01680798b2e6d740c87c6c8ee09ab246ce21"
+    },
+    "slash.mp3": {
+      "source": "Sound",
+      "sha256": "237d5e89980ebfc70bbc748863c64db430763d11a7a477b325a0597adc8916ad"
     },
     "splash.mp3": {
       "source": "Sound",

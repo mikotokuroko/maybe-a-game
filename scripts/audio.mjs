@@ -10,8 +10,13 @@ const clips = {
   rustle: ['foley', 6.47, 1.83, -7],
   ping: ['bell', 0, 1.7, -6],
   splash: ['splash', 0, 1.8, -6],
+  bow: ['duet', 0, 0.42, -5],
+  lyre: ['duet', 1.86, 1.42, -8],
+  ice: ['duet', 5.94, 1.18, -9],
+  slash: ['duet', 8.43, 0.61, -7],
 }
 for (const [key, [src, start, len, desired]] of Object.entries(clips)) {
+  if (process.argv.length > 2 && !process.argv.slice(2).includes(key)) continue
   const input = ['-ss', String(start), '-t', String(len), '-i', '.studio/audio/' + src + '.wav']
   const res = spawnSync(ffmpeg.path, [...input, '-af', 'volumedetect', '-f', 'null', '-'], {
     encoding: 'utf8',

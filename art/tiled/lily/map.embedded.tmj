@@ -198,6 +198,35 @@
               "y": 48
             }
           ]
+        },
+        {
+          "id": 4,
+          "name": "region-3",
+          "type": "walkRegion",
+          "rotation": 0,
+          "visible": true,
+          "x": 350,
+          "y": 610,
+          "width": 0,
+          "height": 0,
+          "polygon": [
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "x": 800,
+              "y": 0
+            },
+            {
+              "x": 800,
+              "y": 40
+            },
+            {
+              "x": 0,
+              "y": 40
+            }
+          ]
         }
       ],
       "opacity": 1,
@@ -235,7 +264,7 @@
       "objects": [
         {
           "height": 0,
-          "id": 4,
+          "id": 5,
           "name": "spawn",
           "point": true,
           "properties": [],
@@ -247,7 +276,7 @@
           "y": 737
         },
         {
-          "id": 5,
+          "id": 6,
           "name": "to-grove",
           "type": "portal",
           "rotation": 0,
@@ -286,7 +315,7 @@
           ]
         },
         {
-          "id": 6,
+          "id": 7,
           "name": "to-meadow",
           "type": "portal",
           "rotation": 0,
@@ -326,7 +355,7 @@
         },
         {
           "height": 0,
-          "id": 7,
+          "id": 8,
           "name": "bridge",
           "point": true,
           "properties": [
@@ -345,7 +374,7 @@
         },
         {
           "height": 0,
-          "id": 8,
+          "id": 9,
           "name": "plank1",
           "point": true,
           "properties": [
@@ -364,7 +393,7 @@
         },
         {
           "height": 0,
-          "id": 9,
+          "id": 10,
           "name": "plank2",
           "point": true,
           "properties": [
@@ -383,7 +412,7 @@
         },
         {
           "height": 0,
-          "id": 10,
+          "id": 11,
           "name": "plank3",
           "point": true,
           "properties": [
@@ -402,7 +431,7 @@
         },
         {
           "height": 0,
-          "id": 11,
+          "id": 12,
           "name": "rescue",
           "point": true,
           "properties": [
@@ -421,7 +450,7 @@
         },
         {
           "height": 0,
-          "id": 12,
+          "id": 13,
           "name": "save",
           "point": true,
           "properties": [
@@ -456,7 +485,7 @@
       "y": 0,
       "objects": [
         {
-          "id": 13,
+          "id": 14,
           "name": "water-0",
           "type": "waterRegion",
           "x": 632,
@@ -513,28 +542,28 @@
       "y": 0,
       "objects": [
         {
-          "id": 14,
-          "name": "tree",
+          "id": 15,
+          "name": "ford",
           "type": "foliage",
-          "x": 398,
-          "y": 808,
+          "x": 746,
+          "y": 672,
           "visible": true,
           "point": true,
           "properties": [
             {
               "name": "image",
               "type": "file",
-              "value": "../../../public/art/tree.png"
+              "value": "../../../public/art/ford.png"
             },
             {
               "name": "size",
               "type": "int",
-              "value": 219
+              "value": 636
             },
             {
               "name": "depth",
               "type": "int",
-              "value": 808
+              "value": 672
             },
             {
               "name": "flipX",
@@ -549,7 +578,7 @@
           ]
         },
         {
-          "id": 15,
+          "id": 16,
           "name": "clump",
           "type": "foliage",
           "x": 1083,
@@ -585,7 +614,7 @@
           ]
         },
         {
-          "id": 16,
+          "id": 17,
           "name": "irisrock",
           "type": "foliage",
           "x": 501,
@@ -607,42 +636,6 @@
               "name": "depth",
               "type": "int",
               "value": 399
-            },
-            {
-              "name": "flipX",
-              "type": "bool",
-              "value": false
-            },
-            {
-              "name": "scrollFactor",
-              "type": "float",
-              "value": 1
-            }
-          ]
-        },
-        {
-          "id": 17,
-          "name": "tree",
-          "type": "foliage",
-          "x": 1209,
-          "y": 206,
-          "visible": true,
-          "point": true,
-          "properties": [
-            {
-              "name": "image",
-              "type": "file",
-              "value": "../../../public/art/tree.png"
-            },
-            {
-              "name": "size",
-              "type": "int",
-              "value": 228
-            },
-            {
-              "name": "depth",
-              "type": "int",
-              "value": 206
             },
             {
               "name": "flipX",

@@ -2,29 +2,32 @@ import { useState, useRef, useEffect, useLayoutEffect, type ReactNode, type Poin
 import { gsap } from 'gsap'
 import {
   ArrowLeft,
+  BowArrow,
+  Music2,
+  WandSparkles,
+  Sword,
+  Zap,
+  BookOpenText,
   ArrowRight,
   BookOpen,
   ChevronRight,
   FastForward,
-  Feather,
-  Leaf,
   Map as MapIcon,
   Minus,
   Plus,
   Settings2,
   Sparkles,
+  Sparkle,
   Trophy,
   Volume2,
   VolumeX,
   X,
   Pause,
   Play,
-  Compass,
   Flower2,
   Check,
   RefreshCcw,
   Hand,
-  Waves,
   Wind,
   Heart,
   Brain,
@@ -78,7 +81,9 @@ import { cue, unlock } from '../game/audio'
 import { artURL, background, loadSprites, warmLandscapes } from '../game/assets'
 import { combatScore } from '../game/round'
 import { map, goal } from '../game/world'
-import { battleEnd, interact, spot, targets } from '../game/encounters'
+import { battleEnd, interact, spot } from '../game/encounters'
+import { styles } from '../game/duel'
+import { ForestMap, MiniMap, NearbyMap } from './ForestMap'
 import { StoryMap } from './StoryMap'
 
 export function Art({ name, cls = '' }: { name: string; cls?: string }) {
@@ -106,6 +111,11 @@ function keyControls(e: KeyboardEvent) {
   const { dialog, panels, mode, ready } = state()
   if (!ready && (mode === 'play' || mode === 'fight')) return
   const menu = panels.at(-1)
+  if (e.code === 'KeyM' && mode === 'play' && !dialog && (!menu || menu === 'atlas')) {
+    e.preventDefault()
+    if (!e.repeat) panel(menu ? undefined : 'atlas')
+    return
+  }
   const control = (e.target as HTMLElement)?.closest('button')
   if (e.code === 'Escape') {
     if (e.repeat) return
@@ -193,20 +203,6 @@ function Arrival() {
   return (
     <main className="titleScene">
       <div className="forestCover" />
-      <div className="lightpath" />
-      <div className="dust" aria-hidden>
-        {Array.from({ length: 38 }, (_, i) => (
-          <i
-            key={i}
-            style={{
-              top: ((i * 41) % 99) + '%',
-              left: ((i * 63) % 98) + '%',
-              animationDelay: -i * 0.63 + 's',
-              animationDuration: 6 + (i % 5) + 's',
-            }}
-          />
-        ))}
-      </div>
       <div className="titleTools flex gap-2">
         <button className="round" aria-label={pref.mute ? 'Unmute' : 'Mute'} onClick={toggleSound}>
           {pref.mute ? <VolumeX /> : <Volume2 />}
@@ -217,12 +213,13 @@ function Arrival() {
       </div>
       <div className="wordmark">
         <h1>
-          <img src="/art/title.webp" alt="The Boat That Came Back" draggable="false" />
+          The Boat
+          <br />
+          That Came Back
         </h1>
         <div className="titleMenu">
           {has && !ended && (
             <button className="mainAction primary" onClick={() => resume()}>
-              <Play />
               Continue
             </button>
           )}
@@ -230,26 +227,16 @@ function Arrival() {
             className={'mainAction ' + (!has || ended ? 'primary' : '')}
             onClick={() => (has && !ended ? ask(true) : put({ mode: 'create' }))}
           >
-            <Feather />
-            New Journey
+            New Journey <ArrowRight aria-hidden="true" />
           </button>
           {ended && (
             <button className="mainAction" onClick={() => resume()}>
-              <BookOpen />
               My last journey
             </button>
           )}
           <div className="smallLinks flex flex-wrap justify-center">
-            <button onClick={() => panel('board')}>
-              <Trophy />
-              Friends’ scores
-            </button>
-            {book.gallery.length > 0 && (
-              <button onClick={() => panel('map')}>
-                <MapIcon />
-                Story map
-              </button>
-            )}
+            <button onClick={() => panel('board')}>Friends’ scores</button>
+            {book.gallery.length > 0 && <button onClick={() => panel('map')}>Story map</button>}
           </div>
         </div>
       </div>
@@ -270,6 +257,7 @@ function Arrival() {
     </main>
   )
 }
+const weapons = [BowArrow, Music2, WandSparkles, Sword, Zap, BookOpenText]
 const skills = [BicepsFlexed, Brain, Wind, Heart]
 function Creator() {
   const [name, setName] = useState(''),
@@ -308,9 +296,6 @@ function Creator() {
           >
             <ArrowLeft />
           </button>
-          <span className="eyebrow">
-            {step ? 'Your gifts' : 'Your traveller'} &nbsp; {step + 1} / 2
-          </span>
           <button
             type="button"
             className="round"
@@ -327,7 +312,6 @@ function Creator() {
               <Art name={'pose' + avatar} />
               <div>
                 <h3>{cast[avatar][0]}</h3>
-                <small>{cast[avatar][1]}</small>
               </div>
             </div>
             <div className="pickHero">
@@ -338,45 +322,43 @@ function Creator() {
                 autoComplete="off"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                placeholder="Enter a name"
-                aria-describedby="preview"
+                placeholder=""
+                aria-invalid={!!n && !nameOK(n)}
+                aria-describedby={n && !nameOK(n) ? 'preview' : undefined}
                 maxLength={128}
               />
-              <p className="preview" id="preview">
-                {n && nameOK(n) ? (
-                  <>
-                    “To <bdi>{n}</bdi>, you’ve been gone for quite a while.”
-                  </>
-                ) : n ? (
-                  'Use 1–16 characters, including a letter, number or symbol.'
-                ) : (
-                  'Up to 16 characters. Any language is welcome.'
-                )}
-              </p>
+              {n && !nameOK(n) && (
+                <p className="preview" id="preview">
+                  Use 1–16 characters.
+                </p>
+              )}
               <div className="cast grid grid-cols-3 gap-2">
-                {cast.map(([label, gender], i) => (
-                  <button
-                    key={label}
-                    type="button"
-                    aria-pressed={i === avatar}
-                    aria-label={label + ', ' + gender}
-                    onClick={() => {
-                      pick(i)
-                      cue('rustle')
-                    }}
-                  >
-                    <Art name={'pose' + i} />
-                    <span>{label}</span>
-                    <small className="role">{gender}</small>
-                  </button>
-                ))}
+                {cast.map(([label, role], i) => {
+                  const Icon = weapons[i]
+                  return (
+                    <button
+                      key={label}
+                      type="button"
+                      aria-pressed={i === avatar}
+                      aria-label={label + ', ' + role}
+                      title={role}
+                      onClick={() => {
+                        pick(i)
+                        cue('rustle')
+                      }}
+                    >
+                      <Art name={'pose' + i} />
+                      <span>{label}</span>
+                      <Icon aria-hidden className="weapon" />
+                    </button>
+                  )
+                })}
               </div>
             </div>
           </div>
         ) : (
           <div className="build">
             <h2>How do you meet the world?</h2>
-            <p>Every path is open. Choose a gift or share four points among them.</p>
             <div className="chips">
               {['Strong', 'Clever', 'Swift', 'Kind', 'Balanced'].map((label, i) => (
                 <button
@@ -389,16 +371,14 @@ function Creator() {
                 </button>
               ))}
             </div>
-            {traits.map(([trait, at3, at4], i) => {
+            {traits.map(([trait, brief], i) => {
               const Icon = skills[i]
               return (
                 <div className="trait" key={trait}>
                   <Icon />
                   <div>
                     <b>{trait}</b>
-                    <small>
-                      3 · {at3} &nbsp; 4 · {at4}
-                    </small>
+                    <small>{brief}</small>
                   </div>
                   <div className="counter">
                     <button
@@ -425,15 +405,17 @@ function Creator() {
           </div>
         )}
         <footer className="flex justify-between items-center gap-3">
-          {!step ? (
-            <small>Appearance won’t affect your gifts.</small>
-          ) : (
+          {step === 1 && remaining > 0 && (
             <small aria-live="polite">
-              {remaining} points left · {stats.join(' / ')}
+              {remaining} {remaining === 1 ? 'point' : 'points'} left
             </small>
           )}
-          <button className="primary mainAction" disabled={step ? !validStats(stats) : !nameOK(n)}>
-            {step ? 'Set out' : 'Choose gifts'} <ArrowRight />
+          <button
+            className="primary mainAction"
+            aria-label={step ? 'Set out' : 'Choose gifts'}
+            disabled={step ? !validStats(stats) : !nameOK(n)}
+          >
+            <ArrowRight aria-hidden />
           </button>
         </footer>
       </form>
@@ -443,11 +425,13 @@ function Creator() {
 export function Window({
   title,
   children,
+  heading,
   onClose = () => panel(),
   narrow = false,
   wide = false,
 }: {
   title: string
+  heading?: ReactNode
   children: ReactNode
   onClose?: () => void
   narrow?: boolean
@@ -497,7 +481,7 @@ export function Window({
         ref={ref}
       >
         <header className="flex justify-between items-center gap-3">
-          <h2>{title}</h2>
+          {heading || <h2>{title}</h2>}
           <button aria-label="Close" className="round" onClick={onClose}>
             <X />
           </button>
@@ -540,17 +524,15 @@ function Settings() {
 function Help() {
   return (
     <Window title="Along the river">
-      <p>
-        Follow the little light. When a white moonflower opens, your journey is saved on this device. The
-        journal keeps a note of what to do next.
-      </p>
+      <p>Tap the gold star to walk to your next task. Move to stop.</p>
       <div className="keylist">
         {[
           ['WASD or arrows', 'Walk'],
           ['Shift', 'Run or dash'],
-          ['E or Space', 'Interact or deflect'],
+          ['E or Space', 'Interact or strike'],
           ['Enter', 'Advance a conversation'],
-          ['Tab', 'Journal and local paths'],
+          ['M', 'Forest map'],
+          ['Tab', 'Journal'],
           ['Esc', 'Pause or go back'],
         ].map(([key, v]) => (
           <div key={key}>
@@ -559,18 +541,30 @@ function Help() {
           </div>
         ))}
       </div>
-      <p>
-        Tap the ground to walk. Tap a creature, glowing object or sign to approach and interact. On
-        touchscreens, you can also use the thumbstick, action and run buttons.
-      </p>
-      <p>
-        In the water game, avoid the expanding ripples or interact while the ring forms around you.
-        Release each glowing seal with an interaction nearby. You can always surrender or skip.
-      </p>
+      <p>Walk anywhere. Teleport to a landmark, the next clearing or one you’ve visited.</p>
+      <p>Face Brindle with ← and →. Strike blue waves back. Dash clear of orange rings.</p>
       <button className="link" onClick={() => panel('settings')}>
         <Settings2 />
         Settings
       </button>
+    </Window>
+  )
+}
+function MapWindow() {
+  const [world, setWorld] = useState(false)
+  const tabs = (
+    <nav className="mapTabs" aria-label="Map view">
+      <button aria-pressed={!world} onClick={() => setWorld(false)}>
+        Nearby
+      </button>
+      <button aria-pressed={world} onClick={() => setWorld(true)}>
+        Forest
+      </button>
+    </nav>
+  )
+  return (
+    <Window title="Forest map" heading={tabs}>
+      {world ? <ForestMap nearby={() => setWorld(false)} /> : <NearbyMap />}
     </Window>
   )
 }
@@ -582,7 +576,7 @@ function Journal() {
   return (
     <Window title={j.name + '’s journal'}>
       <div className="chips">
-        {['Journey', 'Memories', 'Local paths'].map((n, i) => (
+        {['Journey', 'Memories'].map((n, i) => (
           <button key={n} aria-pressed={i === view} onClick={() => tab(i)}>
             {n}
           </button>
@@ -635,7 +629,7 @@ function Journal() {
             </blockquote>
           )}
         </>
-      ) : view === 1 ? (
+      ) : (
         <>
           <h3>{bloom(s)} blooms</h3>
           <p>
@@ -656,24 +650,6 @@ function Journal() {
               </div>
             </div>
           ))}
-        </>
-      ) : (
-        <>
-          <p>Choose a place or object. Your traveller will walk there.</p>
-          <div className="localPaths">
-            {targets(j.zone, s).map((t) => (
-              <button
-                key={t.id}
-                onClick={() => {
-                  put({ panels: [] })
-                  window.dispatchEvent(new CustomEvent('willow:walk', { detail: t.id }))
-                }}
-              >
-                {t.art ? <Art name={t.art} /> : <Compass />}
-                {t.name}
-              </button>
-            ))}
-          </div>
         </>
       )}
     </Window>
@@ -708,6 +684,8 @@ function PauseMenu() {
 }
 function Conversation({ page }: { page: Page }) {
   const ref = useRef<HTMLDivElement>(null)
+  const advance =
+    page.options?.length === 1 && page.options[0][0] === 'Continue' ? page.options[0] : undefined
   useLayoutEffect(() => {
     ref.current!.scrollTop = 0
     if (!state().pref.reduced)
@@ -718,7 +696,16 @@ function Conversation({ page }: { page: Page }) {
       )
   }, [page])
   return (
-    <section role="dialog" aria-label={page.speaker} className="conversation paper" ref={ref}>
+    <section
+      role="dialog"
+      aria-label={page.speaker}
+      className="conversation paper"
+      ref={ref}
+      data-advance={!!advance}
+      onClick={(event) => {
+        if (advance && !(event.target as HTMLElement).closest('button')) select(advance)
+      }}
+    >
       <div className="talktext" aria-live="polite">
         {page.icon && (
           <div className="cameo">
@@ -732,9 +719,15 @@ function Conversation({ page }: { page: Page }) {
       </div>
       <div className={'responses ' + (page.options!.length === 1 ? 'one' : '')}>
         {page.options?.map((choice, i) => (
-          <button key={choice[0]} data-answer={i} onClick={() => select(choice)}>
-            {choice[0]}
-            <ChevronRight />
+          <button key={choice[0]} data-answer={i} aria-label={choice[0]} onClick={() => select(choice)}>
+            {advance ? (
+              <ArrowRight aria-hidden />
+            ) : (
+              <>
+                {choice[0]}
+                <ChevronRight aria-hidden />
+              </>
+            )}
           </button>
         ))}
       </div>
@@ -774,6 +767,99 @@ function Thumb() {
     </div>
   )
 }
+function DuelPad() {
+  const j = run()
+  const stateOfFight = useSession((s) => s.bout)
+  const Icon = weapons[j.avatar]
+  const prompt = stateOfFight?.cue
+  const ability = styles[j.avatar]
+  const end = (i: number) => {
+    if (input.axis[0] === i) input.axis = [0, 0]
+  }
+  return (
+    <>
+      <div className="duelDirections" role="group" aria-label="Move">
+        {[-1, 1].map((i) => (
+          <button
+            key={i}
+            className="round"
+            aria-label={i < 0 ? 'Move left' : 'Move right'}
+            onPointerDown={(e) => {
+              e.currentTarget.setPointerCapture(e.pointerId)
+              input.axis = [i, 0]
+            }}
+            onPointerCancel={() => end(i)}
+            onPointerUp={() => end(i)}
+            onLostPointerCapture={() => end(i)}
+            onClick={(e) => {
+              if (e.detail === 0) {
+                input.axis = [i, 0]
+                window.setTimeout(() => end(i), 140)
+              }
+            }}
+          >
+            {i === -1 ? <ArrowLeft /> : <ArrowRight />}
+          </button>
+        ))}
+      </div>
+      <div className="duelActions">
+        <button
+          className="round"
+          data-lit={prompt === 'dash'}
+          data-ready={stateOfFight?.canDash}
+          aria-label="Dash"
+          title="Dash · Shift"
+          onPointerDown={() => {
+            input.dash = true
+          }}
+          onClick={(e) => {
+            if (e.detail === 0) input.dash = true
+          }}
+        >
+          <Wind />
+          <kbd>Shift</kbd>
+        </button>
+        <button
+          className="round"
+          data-lit={prompt === 'strike'}
+          data-ready={stateOfFight?.canAttack}
+          aria-label="Deflect"
+          title={ability.name + ' · E'}
+          onPointerDown={() => {
+            input.action = true
+          }}
+          onClick={(e) => {
+            if (e.detail === 0) input.action = true
+          }}
+        >
+          <Icon />
+          <kbd>E</kbd>
+        </button>
+      </div>
+      {prompt && (
+        <div className="battleCue" data-cue={prompt} role="status">
+          {prompt === 'strike' ? (
+            <>
+              <Icon />
+              Strike
+            </>
+          ) : prompt === 'dash' ? (
+            <>
+              <Wind />
+              Dash
+            </>
+          ) : prompt === 'calm' ? (
+            'Calmed'
+          ) : prompt === 'broken' ? (
+            'Seal broken'
+          ) : prompt === 'victory' ? (
+            'Well played!'
+          ) : null}
+        </div>
+      )}
+    </>
+  )
+}
 function HUD() {
   const ui = useSession(),
     j = run(),
@@ -784,18 +870,19 @@ function HUD() {
   return (
     <div className={'hud ' + (fight ? 'fight' : '')}>
       {!fight ? (
-        <div className="place">
-          <Leaf />
-          <span>{map[j.zone].name}</span>
-        </div>
+        <MiniMap />
       ) : (
-        <div className="fightStatus">
-          <b>{ui.bout?.seals ?? 0}/3 seals</b> <span>{ui.bout?.remaining}s</span>
-          <span className="flex">
-            {Array.from({ length: ui.bout?.lives || 0 }, (_, i) => (
-              <Heart key={i} fill="currentColor" />
+        <div className="fightStatus" data-cue={ui.bout?.cue} data-hits={ui.bout?.hits}>
+          <span className="duelHearts flex" aria-label={(ui.bout?.lives ?? 3) + ' hearts'}>
+            {[1, 2, 3].map((i) => (
+              <Heart key={i} fill={i <= (ui.bout?.lives ?? 3) ? 'currentColor' : 'none'} />
             ))}
           </span>
+          <span className="duelSeals" aria-label={(ui.bout?.seals ?? 0) + ' of 3 seals'}>
+            <Sparkle fill="currentColor" />
+            {ui.bout?.seals ?? 0}/3
+          </span>
+          <span className="duelTime">{ui.bout?.remaining ?? 42}s</span>
         </div>
       )}
       <div className="tools flex gap-2">
@@ -813,15 +900,25 @@ function HUD() {
           <Pause />
         </button>
       </div>
-      {fight && (
-        <div className="battleCue" role="status">
-          {ui.bout?.cue}
-        </div>
-      )}
+      {fight && <DuelPad />}
       {!fight && ui.toast && (
-        <div role="status" className="toast" key={ui.toast}>
-          {ui.toast.includes('remembered') ? <Art name="moonflower" /> : <Sparkles />}
-          {ui.toast}
+        <div
+          role="status"
+          className={'toast ' + (ui.toast.includes('remembered') ? 'saved' : '')}
+          key={ui.toast}
+        >
+          {ui.toast.includes('remembered') ? (
+            <>
+              <Art name="moonflower" />
+              <span className="sr-only">{ui.toast}</span>
+              <span aria-hidden>Saved</span>
+            </>
+          ) : (
+            <>
+              <Sparkles />
+              {ui.toast}
+            </>
+          )}
         </div>
       )}
       {!fight && ui.unsaved && (
@@ -834,34 +931,31 @@ function HUD() {
           <ChevronRight />
         </button>
       )}
-      {!fight && !j.events.length && !near && <div className="context">Approach the paper boat</div>}
-      <div className="touch">
-        <Thumb />
-        <button
-          className="round dash"
-          aria-label={fight ? 'Dash' : 'Run'}
-          onPointerDown={(e) => {
-            e.currentTarget.setPointerCapture(e.pointerId)
-            input.run = true
-            input.dash = true
-          }}
-          onLostPointerCapture={() => (input.run = false)}
-          onPointerUp={() => (input.run = false)}
-        >
-          <Wind />
-        </button>
-        <button
-          className={'round action ' + (near ? 'lit' : '')}
-          aria-label={fight ? 'Deflect' : 'Interact'}
-          onClick={() => {
-            if (fight) input.action = true
-            else interact(ui.near)
-          }}
-        >
-          {fight ? <Waves /> : <Hand />}
-        </button>
-      </div>
-      {fight && <div className="fightHelp">Move · E to deflect · Shift to dash</div>}
+      {!fight && (
+        <div className="touch">
+          <Thumb />
+          <button
+            className="round dash"
+            aria-label="Run"
+            onPointerDown={(e) => {
+              e.currentTarget.setPointerCapture(e.pointerId)
+              input.run = true
+              input.dash = true
+            }}
+            onLostPointerCapture={() => (input.run = false)}
+            onPointerUp={() => (input.run = false)}
+          >
+            <Wind />
+          </button>
+          <button
+            className={'round action ' + (near ? 'lit' : '')}
+            aria-label="Interact"
+            onClick={() => interact(ui.near)}
+          >
+            <Hand />
+          </button>
+        </div>
+      )}
     </div>
   )
 }
@@ -888,7 +982,7 @@ function Board() {
   const desc = {
     bloom: 'Up to 1,000 blooms. Take your time. Equal scores share a rank.',
     speed:
-      'Fresh journeys only. Time starts when you take control at the landing and ends at your final choice. Reading, pauses and time away count.',
+      'Fresh journeys on foot. Teleports and replays don’t count. The clock includes reading and pauses.',
     combat: 'Won rounds only. 40% accuracy, 40% successful deflections, 20% clean dodges.',
     endings: 'Different endings you chose to post from this browser, out of five.',
   }
@@ -1060,7 +1154,9 @@ function Results() {
           </div>
           <div>
             <b>{clock(j.elapsed)}</b>
-            <small>{j.replay ? 'Branch replay' : 'Journey time'}</small>
+            <small>
+              {j.mapTravel ? 'Map-assisted time' : j.replay ? 'Branch replay' : 'Journey time'}
+            </small>
           </div>
           <div>
             <b>{book.gallery.length} / 5</b>
@@ -1131,6 +1227,8 @@ function Menu({ page }: { page: Panel }) {
   switch (page) {
     case 'settings':
       return <Settings />
+    case 'atlas':
+      return <MapWindow />
     case 'journal':
       return <Journal />
     case 'pause':

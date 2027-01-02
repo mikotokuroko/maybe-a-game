@@ -40,6 +40,7 @@ const frameNames = [
 ]
 const names = ['fern', 'dahlia', 'iris', 'rowan', 'clover', 'aster']
 const props = {
+  ford: ['ford'],
   riverfolk: [
     'spirit',
     'bound',
@@ -147,15 +148,15 @@ for (const [i, name] of names.entries()) {
     '--frames',
     frames,
     '--target-height',
-    '53',
+    '159',
     '--outline',
     '#241a32',
     '--colors',
-    '28',
+    '112',
     '--canvas',
-    '68x68',
+    '204x204',
     '--canvas-anchor',
-    '34,62',
+    '102,186',
     '--loop-policy',
     'oneshot',
     '--output-dir',
@@ -167,21 +168,39 @@ for (const [i, name] of names.entries()) {
     .filter((f) => f.endsWith('.png'))
     .sort()
   if (items.length !== 12) throw Error('Missing character frame')
-  await sharp({ create: { width: 68 * 3, height: 68 * 4, channels: 4, background: '#00000000' } })
+  await sharp({ create: { width: 204 * 3, height: 204 * 4, channels: 4, background: '#00000000' } })
     .composite(
-      items.map((f, k) => ({
-        input: dest + '/frames/' + f,
-        left: (k % 3) * 68,
-        top: Math.floor(k / 3) * 68,
-      })),
+      await Promise.all(
+        items.map(async (f, k) => {
+          // Forge rounds the top or sole of some frames outwards by one pixel.
+          // Resample only that extra row before registering to the boot line.
+          const frame = dest + '/frames/' + f
+          const a = await sharp(frame).extractChannel('alpha').raw().toBuffer()
+          const top = Math.floor(a.findIndex((v) => v > 0) / 204)
+          const bottom = Math.floor(a.findLastIndex((v) => v > 0) / 204)
+          const height = bottom - top + 1
+          if (Math.abs(height - 159) > 1) throw Error('Unexpected walk height ' + name + ' ' + f)
+          const input = await sharp(frame)
+            .extract({ left: 0, top, width: 204, height })
+            .resize(204, 159, { fit: 'fill', kernel: 'nearest' })
+            .png()
+            .toBuffer()
+          return { input, left: (k % 3) * 204, top: Math.floor(k / 3) * 204 + 27 }
+        }),
+      ),
     )
     .png({ palette: true })
     .toFile(out + 'hero' + i + '.png')
-  await sharp(dest + '/frames/' + items[0])
-    .png()
-    .toFile(out + 'pose' + i + '.png')
 }
-for (const [name, labels] of Object.entries(props)) {
+const duel = json('art/duel.json')
+const cuts = {
+  cast: names,
+  currents: duel.effects.currents,
+  skills: duel.effects.skills,
+  brindle: duel.guardian.order,
+  ...Object.fromEntries(names.map((n) => ['duel-' + n, duel.hero.order])),
+}
+for (const [name, labels] of Object.entries({ ...props, ...cuts })) {
   if (!want(name)) continue
   console.log(name)
   const dest = dir + '/' + name
@@ -196,7 +215,7 @@ for (const [name, labels] of Object.entries(props)) {
     '--background-mode',
     'native_alpha',
     '--alpha-floor',
-    '42',
+    name === 'duel-dahlia' ? '114' : '42',
     '--alpha-hygiene',
     'both',
     '--art-source',
@@ -206,23 +225,79 @@ for (const [name, labels] of Object.entries(props)) {
     '--output-dir',
     dest,
   )
-  qa(name + '.png', json(dest + '/prop-pack.json').qa || {})
+  const pack = json(dest + '/prop-pack.json')
+  qa(name + '.png', pack.qa || {})
+  if (pack.accepted.length !== labels.length || pack.qa.status === 'fail')
+    throw Error('Invalid cutout pack: ' + name)
+  if (name === 'cast') {
+    for (const [i, label] of names.entries())
+      await sharp(dest + '/' + label + '/prop.png')
+        .resize({ height: 404 })
+        .png({ palette: true, colours: 224, dither: 0.18 })
+        .toFile(out + 'pose' + i + '.png')
+    continue
+  }
+  if (name === 'skills' || name === 'currents') {
+    const wh = duel.effects.size
+    const cells = await Promise.all(
+      pack.accepted.map(async (item, i) => {
+        const input = await sharp(dest + '/' + item.image)
+          .resize(wh, wh, { fit: 'contain', background: '#00000000' })
+          .png()
+          .toBuffer()
+        return { input, left: (i % 3) * wh, top: Math.floor(i / 3) * wh }
+      }),
+    )
+    await sharp({ create: { width: wh * 3, height: wh * 2, channels: 4, background: '#00000000' } })
+      .composite(cells)
+      .webp({ quality: 93, alphaQuality: 100 })
+      .toFile(out + name + '.webp')
+    continue
+  }
+  if (name in cuts) {
+    const actor = name.replace('duel-', '')
+    const { width, height, scale, feet, pivots } = actor === 'brindle' ? duel.guardian : duel.hero
+    const cells = await Promise.all(
+      pack.accepted.map(async (item, i) => {
+        const { data, info } = await sharp(dest + '/' + item.image)
+          .resize(Math.round(item.output_size[0] * scale))
+          .webp({ lossless: true })
+          .toBuffer({ resolveWithObject: true })
+        // Align the centre of each stance, independent of the extent of a
+        // cloak, weapon, tail or outstretched hand. All boot soles share a line.
+        const x = Math.round(width / 2 - (pivots[actor][i] - item.source_rect[0]) * scale)
+        const y = feet - Math.round(item.anchor_px[1] * scale)
+        if (x < 1 || x + info.width >= width || y < 1 || y + info.height >= height)
+          throw Error(name + ' ' + item.label + ' overflows its frame')
+        return { input: data, left: x + (i % 3) * width, top: y + Math.floor(i / 3) * height }
+      }),
+    )
+    await sharp({
+      create: { width: width * 3, height: height * 2, channels: 4, background: '#00000000' },
+    })
+      .composite(cells)
+      .webp({ quality: 95, alphaQuality: 100, effort: 5 })
+      .toFile(out + name + '.webp')
+    continue
+  }
   for (const label of labels) {
     const size =
-      name === 'canopy'
-        ? 176
-        : ['plank', 'log'].includes(label)
-          ? 132
-          : ['otter', 'wave', 'boat', 'raft'].includes(label)
-            ? 106
-            : 66
+      name === 'ford'
+        ? 340
+        : name === 'canopy'
+          ? 176
+          : ['plank', 'log'].includes(label)
+            ? 132
+            : ['otter', 'wave', 'boat', 'raft'].includes(label)
+              ? 106
+              : 66
     await sharp(dest + '/' + label + '/prop.png')
       .resize(size, size, { fit: 'inside' })
-      .png({ palette: true, colours: 64, dither: 0 })
+      .png({ palette: true, colours: name === 'ford' ? 108 : 64, dither: 0 })
       .toFile(out + label + '.png')
   }
 }
-for (const name of [...zones, 'arena', 'passage']) {
+for (const name of [...zones, 'arena', 'passage', 'duel', 'duel-tall']) {
   if (!want(name)) continue
   console.log(name)
   const dest = dir + '/' + name
@@ -232,9 +307,13 @@ for (const name of [...zones, 'arena', 'passage']) {
     '--input',
     src(name),
     '--size',
-    '768x512',
+    name === 'duel'
+      ? duel.stage.width + 'x' + duel.stage.height
+      : name === 'duel-tall'
+        ? duel.tall.width + 'x' + duel.tall.height
+        : '768x512',
     '--colors',
-    '104',
+    name.startsWith('duel') ? '224' : '104',
     '--smooth',
     '0',
     '--preview-scale',
@@ -247,6 +326,11 @@ for (const name of [...zones, 'arena', 'passage']) {
     .png({ palette: true, dither: 0 })
     .toFile(out + name + '.png')
 }
+if (want('atlas'))
+  await sharp(src('atlas'))
+    .resize(1260, 1008)
+    .webp({ quality: 91 })
+    .toFile(out + 'atlas.webp')
 if (want('portrait'))
   await sharp(src('portrait'))
     .resize(900)
@@ -262,13 +346,36 @@ if (want('title') && fs.existsSync(src('title')))
     .resize(1152)
     .webp({ quality: 95, alphaQuality: 99 })
     .toFile(out + 'title.webp')
-if (want('cover') || want('title') || want('invitation')) {
-  const title = await sharp(src('title')).resize(535).png().toBuffer()
-  await sharp(src('cover'))
-    .resize(1200, 630)
-    .composite([{ input: title, left: 55, top: 114 }])
-    .jpeg({ quality: 92 })
-    .toFile(out + 'invitation.jpg')
+if (want('arrival') || want('invitation')) {
+  // The social preview uses the same local typeface and artwork as the game.
+  const { chromium } = await import('@playwright/test')
+  const data = (file, mime) => 'data:' + mime + ';base64,' + fs.readFileSync(file).toString('base64')
+  const browser = await chromium.launch()
+  try {
+    const page = await browser.newPage({ viewport: { width: 1200, height: 630 } })
+    const style = fs
+      .readFileSync('src/ui/title.css', 'utf8')
+      .replaceAll(/\/art\/(\w+)\.png/g, (_, id) => data(out + id + '.png', 'image/png'))
+    const family = data(
+      'node_modules/@fontsource-variable/alegreya/files/alegreya-latin-wght-normal.woff2',
+      'font/woff2',
+    )
+    await page.setContent(`<!doctype html><html><head><style>
+       @font-face{font-family:'Alegreya Variable';font-weight:400 900;src:url('${family}')}
+       *{box-sizing:border-box;margin:0}
+       html{font-size:17px}
+       .titleScene{height:100vh}
+       ${style}
+     </style></head><body><main class="titleScene">
+       <div class="forestCover"></div><div class="wordmark">
+         <h1>The Boat<br>That Came Back</h1>
+       </div>
+     </main></body></html>`)
+    await page.evaluate(() => document.fonts.ready)
+    await page.screenshot({ type: 'jpeg', quality: 94, path: out + 'invitation.jpg' })
+  } finally {
+    await browser.close()
+  }
 }
 const manifest = {
   source: 'host_image',
@@ -279,7 +386,9 @@ const manifest = {
   terrain: [768, 512],
   zones,
   cinematic: ['arena', 'passage'],
-  heroes: { order: names, frame: [68, 68], anchor: [34, 62], rowMajor: frameNames },
+  duel,
+  cuts,
+  heroes: { order: names, frame: [204, 204], height: 159, anchor: [102, 186], rowMajor: frameNames },
   props,
   masters: {},
   runtime: {},

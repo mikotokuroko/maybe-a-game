@@ -5,6 +5,19 @@ import type { Journey } from '../src/shared/saves'
 const folder = process.env.SHOTS || '.studio/shots'
 mkdirSync(folder, { recursive: true })
 const paced = Number(process.env.READ_WPM || 0)
+async function playDuel(page: Page) {
+  const status = page.locator('.fightStatus')
+  const maxTime = Date.now() + 85000
+  while (Date.now() < maxTime && (await status.isVisible())) {
+    const cue = await status.getAttribute('data-cue', { timeout: 1500 }).catch(() => null)
+    if (cue === 'strike' || cue === 'dash') {
+      await page.waitForTimeout(125)
+      await page.keyboard.press(cue === 'strike' ? 'e' : 'Shift')
+      await page.waitForTimeout(175)
+    } else await page.waitForTimeout(42)
+  }
+  await expect(page.getByRole('button', { name: 'Go to the spring', exact: true })).toBeVisible()
+}
 function controls(page: Page, label: string) {
   const errors: string[] = []
   page.on('pageerror', (e) => {
@@ -50,9 +63,9 @@ function controls(page: Page, label: string) {
     expect((await run()).avatar).toBe(avatar)
   }
   async function walk(name: string, wait?: string) {
-    await click('Journal')
-    await click('Local paths')
-    await page.locator('.localPaths').getByRole('button', { name, exact: true }).first().click()
+    await click('Forest map')
+    await page.locator('.nearbyScene').getByRole('button', { name, exact: true }).first().click()
+    await click('Walk here')
     if (wait === 'dialog') await page.locator('.conversation').waitFor({ timeout: 17500 })
     else if (wait) await expect(page.locator('.place')).toHaveText(wait, { timeout: 17500 })
   }
@@ -348,10 +361,9 @@ test('a new guardian loses, retries, and wins', async ({ page }) => {
   await a.fight()
   await expect(a.button('Retry')).toBeVisible({ timeout: 25000 })
   await a.fight(true)
-  for (let i = 0; i < 95 && !(await a.button('Go to the spring').isVisible()); i++) {
-    if (await page.locator('.fightStatus').isVisible()) await page.keyboard.press('e')
-    await page.waitForTimeout(465)
-  }
+  // Play from the same visible cues as the player. A stationary barrage
+  // cannot defend against the marked geysers.
+  await playDuel(page)
   await a.resolve('Victory')
   await a.finish('02')
 })

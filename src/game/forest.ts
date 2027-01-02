@@ -1,5 +1,13 @@
 import Phaser from 'phaser'
-import { background, decodedBackground, type Artwork, type Landscape } from './assets'
+import {
+  background,
+  decodedBackground,
+  battleKeys,
+  warmDuel,
+  type Artwork,
+  type Landscape,
+} from './assets'
+import duel from '../../art/duel.json' with { type: 'json' }
 import layers from '../../art/maps/foliage.json' with { type: 'json' }
 import { Rapids } from './Rapids'
 import {
@@ -17,9 +25,9 @@ import {
   type Mode,
 } from './session'
 import { battleEnd, guardian, interact, guide, targets, type Target } from './encounters'
-import { map, path, walkable, dist, contains, type Zone, type XY } from './world'
+import { map, path, walkable, dist, contains, waypoint, type Zone, type XY } from './world'
 import { cue } from './audio'
-import { heroFrameSize, zoomFor, footDepth, covers, eyelids } from './camera'
+import { heroFrameSize, renderRatio, zoomFor, footDepth, covers, eyelids } from './camera'
 import { type Story } from '../shared/story'
 import type { Journey } from '../shared/saves'
 
@@ -54,11 +62,11 @@ export class Forest extends Phaser.Scene {
   private things: Target[] = []
   private foliage: Pic[] = []
   private flowers = new Map<string, Pic>()
-  private labels = new Map<string, Phaser.GameObjects.Text>()
   private flies: Pic[] = []
   private water: XY[] = []
   private walk: XY[] = []
   private interactAt?: string
+  private compass?: { id: string; p: XY }
   private strides = 0
   private timeSinceSave = 0
   private timeStep = 0
@@ -78,8 +86,23 @@ export class Forest extends Phaser.Scene {
     this.interactAt = undefined
   }
   private pending = new Set<Landscape>()
-  constructor(private art: Artwork) {
+  constructor(
+    private art: Artwork,
+    private density: () => number,
+  ) {
     super('Forest')
+  }
+  private texture(key: Landscape, image: HTMLImageElement) {
+    if (this.textures.exists(key)) return
+    if (key === 'brindle' || (key.startsWith('duel-') && key !== 'duel-tall')) {
+      const { width, height } = key === 'brindle' ? duel.guardian : duel.hero
+      this.textures.addSpriteSheet(key, image, { frameWidth: width, frameHeight: height })
+    } else if (key === 'currents' || key === 'skills') {
+      this.textures.addSpriteSheet(key, image, {
+        frameWidth: duel.effects.size,
+        frameHeight: duel.effects.size,
+      })
+    } else this.textures.addImage(key, image)
   }
   private available(key: Landscape) {
     if (this.textures.exists(key)) return true
@@ -87,20 +110,23 @@ export class Forest extends Phaser.Scene {
     // A prefetched location can change in this frame without a loading flash.
     const cached = decodedBackground(key)
     if (cached) {
-      this.textures.addImage(key, cached)
+      this.texture(key, cached)
       return true
     }
     this.pending.add(key)
     void background(key)
       .then((image) => {
-        if (this.sys.isActive()) this.textures.addImage(key, image)
+        if (this.sys.isActive()) this.texture(key, image)
       })
       .catch(() => put({ missingArt: true }))
       .finally(() => this.pending.delete(key))
     return false
   }
   private readyFor(mode: Mode, j: Journey, s: Story) {
-    if (mode === 'fight') return this.available('arena')
+    if (mode === 'fight')
+      return battleKeys(j.avatar, this.scale.width, this.scale.height)
+        .map((key) => this.available(key))
+        .every(Boolean)
     if (mode !== 'ride') return this.available(j.zone)
     if (!this.available('spring')) return false
     if (s.ending === '05') return this.available('passage')
@@ -114,7 +140,7 @@ export class Forest extends Phaser.Scene {
   create() {
     for (const [name, image] of Object.entries(this.art)) {
       if (name.startsWith('hero'))
-        this.textures.addSpriteSheet(name, image, { frameWidth: 68, frameHeight: 68 })
+        this.textures.addSpriteSheet(name, image, { frameWidth: 204, frameHeight: 204 })
       else if (!name.startsWith('pose')) this.textures.addImage(name, image)
     }
     const aura = this.textures.createCanvas('riverlight', 96, 96)
@@ -132,24 +158,23 @@ export class Forest extends Phaser.Scene {
     input.stop = this.stopWalk
     this.input.on('pointerdown', (pointer: Phaser.Input.Pointer) => {
       if (blocked() || state().mode !== 'play' || !this.zone) return
+      if (state().destination) release()
       const p = this.cameras.main.getWorldPoint(pointer.x, pointer.y)
-      const clicked = this.things
-        .filter(
-          (t) =>
-            Math.abs(t.p[0] - p.x) < Math.max(50, (t.size || 0) * 0.65) &&
-            p.y <= t.p[1] + 34 &&
-            p.y >= t.p[1] - Math.max(90, (t.size || 0) + 32),
-        )
-        .sort((a, b) => dist(a.p, [p.x, p.y + 22]) - dist(b.p, [p.x, p.y + 22]))[0]
+      const pin = this.compass
+      const marked =
+        pin && dist(pin.p, [p.x, p.y]) < 34 ? this.things.find((t) => t.id === pin.id) : undefined
+      const clicked =
+        marked ||
+        this.things
+          .filter(
+            (t) =>
+              Math.abs(t.p[0] - p.x) < Math.max(50, (t.size || 0) * 0.65) &&
+              p.y <= t.p[1] + 34 &&
+              p.y >= t.p[1] - Math.max(90, (t.size || 0) + 32),
+          )
+          .sort((a, b) => dist(a.p, [p.x, p.y + 22]) - dist(b.p, [p.x, p.y + 22]))[0]
       this.travel(clicked?.p || [p.x, p.y], clicked?.id)
     })
-    window.addEventListener('willow:walk', this.onWalk)
-    this.events.on('shutdown', () => window.removeEventListener('willow:walk', this.onWalk))
-  }
-  private onWalk = (e: Event) => {
-    const id = (e as CustomEvent<string>).detail
-    const target = this.things.find((t) => t.id === id)
-    if (target) this.travel(target.p, id)
   }
   private travel(to: XY, id?: string) {
     if (!this.zone || blocked()) return
@@ -170,10 +195,10 @@ export class Forest extends Phaser.Scene {
     this.foliage = []
     this.auras = []
     this.flowers.clear()
-    this.labels.clear()
     this.flies = []
     this.water = []
     this.things = []
+    this.compass = undefined
     this.shadow = undefined
   }
   private pic(name: string, x: number, y: number, size: number, d = y) {
@@ -192,7 +217,7 @@ export class Forest extends Phaser.Scene {
   private player(j: Journey) {
     this.actor = this.add
       .image(...j.pos, 'hero' + j.avatar, 0)
-      .setOrigin(0.5, 62 / 68)
+      .setOrigin(0.5, 186 / 204)
       .setDisplaySize(heroFrameSize, heroFrameSize)
     this.shadow = this.add.ellipse(...j.pos, 58, 14, 0x132535, 0.3)
     this.eyes = this.add.graphics()
@@ -212,8 +237,9 @@ export class Forest extends Phaser.Scene {
       if (water.some((w) => contains(...p, w))) this.water.push(p)
     }
     for (const [art, x, y, size] of scenery[zone].accents) {
-      const prop = this.pic(art, x, y, size)
-      this.foliage.push(prop)
+      // The lower ford belongs under the player's feet, even at its north edge.
+      if (art === 'ford') this.pic(art, x, y, size, 1)
+      else this.foliage.push(this.pic(art, x, y, size))
     }
     for (const [i, [art, x, y, size]] of scenery[zone].foreground.entries()) {
       const im = this.pic(art, x, y, size, 1510 + i)
@@ -228,7 +254,7 @@ export class Forest extends Phaser.Scene {
           .setOrigin(0.5)
           .setDisplaySize(148, 75)
     }
-    if (zone === 'lily' && (s.crossing || s.route === 'orchard' || trial)) {
+    if (zone === 'lily' && (s.crossing || trial)) {
       const key = (
         { planks: 'plank', stones: 'stone', lilies: 'pad', turtles: 'turtle', log: 'log' } as const
       )[s.crossing || trial?.method || 'stones']
@@ -291,6 +317,7 @@ export class Forest extends Phaser.Scene {
     const changed = this.zone !== j.zone || this.last !== 'play'
     this.wipe()
     this.zone = j.zone
+    if (changed && (j.zone === 'rapids' || j.zone === 'meadow')) warmDuel(j.avatar)
     this.landscape(j.zone, s)
     this.player(j)
     if (changed) {
@@ -312,21 +339,6 @@ export class Forest extends Phaser.Scene {
         const im = this.pic(t.art, x, y, t.size ?? 68)
         if (t.id.startsWith('to-')) {
           im.setFlipX(x < 700)
-          const text = this.add
-            .text(x, y - 90, t.name, {
-              fontFamily: 'Georgia, serif',
-              fontSize: '23px',
-              color: '#fff6d1',
-              stroke: '#102f2f',
-              strokeThickness: 6,
-              align: 'center',
-            })
-            .setOrigin(0.5, 1)
-            .setDepth(1519)
-            .setResolution(2)
-          text.x = Phaser.Math.Clamp(x, text.width / 2 + 10, 1526 - text.width / 2)
-          text.y = Math.max(53, y - 86)
-          this.labels.set(t.id, text)
         }
         if (t.id === 'snail' && s.seen.has('snail')) im.setPosition(x + 54, y - 42)
         if (
@@ -410,19 +422,9 @@ export class Forest extends Phaser.Scene {
           .strokeEllipse(749, 454, 261 + ray * 19 + n * 37, 86 + n * 20 + ray * 9)
     }
     if (state().mode === 'ride') return
-    const focus = guide(run(), s)
-    const [ax, ay] = run().pos
-    for (const label of this.labels.values()) {
-      const inFront =
-        Math.abs(ax - label.x) < label.width * 0.5 + 48 && ay > label.y - 43 && ay < label.y + 133
-      const view = this.cameras.main.worldView
-      const inside =
-        label.y - label.height > view.top + 4 &&
-        label.y < view.bottom - 24 &&
-        label.x > view.left + label.width / 2 &&
-        label.x < view.right - label.width / 2
-      label.setVisible(!state().dialog && !inFront && inside)
-    }
+    const destination = state().destination
+    const focus = (destination && waypoint(run().zone, destination)) || guide(run(), s)
+    this.compass = undefined
     for (const {
       id,
       p: [x, y],
@@ -449,17 +451,38 @@ export class Forest extends Phaser.Scene {
             .strokeEllipse(x, y, 50 + active / 11, 20 + active / 19)
         }
       }
-      if (id === focus || near) {
-        base
-          .lineStyle(3, near ? PALETTE.gold : PALETTE.blue, 0.89)
-          .strokeEllipse(x, y, 74 + bob, 25 + bob * 0.4)
-        if (id === focus && !id.startsWith('to-')) {
-          const top = y - (size || 40) - 16 + bob
-          fx.fillStyle(0xffe5a3)
-            .fillTriangle(x - 6, top, x, top - 10, x + 6, top)
-            .fillTriangle(x - 6, top, x, top + 10, x + 6, top)
-          fx.fillStyle(0xfffbd6).fillCircle(x, top, 3)
-        }
+      if (near && !id.startsWith('to-')) {
+        base.lineStyle(2, PALETTE.gold, 0.79).strokeEllipse(x, y, 66 + bob, 20 + bob * 0.38)
+      }
+      if (id === focus && !state().dialog) {
+        // Use a pin silhouette to distinguish the objective from collectible
+        // lights. If a low camera would cut it off, pin beside the subject.
+        const rect = this.cameras.main.worldView
+        const cx = im?.x ?? x,
+          height = im?.displayHeight || size || 52
+        const top = y - height - 30 + bob
+        const high = top < rect.top + 24
+        const side = (im?.displayWidth || size || 64) * 0.46 + 20
+        const px = high ? cx + (cx > rect.centerX ? -side : side) : cx
+        const py = high ? Math.max(rect.top + 23, y - height * 0.55 + bob) : top
+        this.compass = { id, p: [px, py] }
+        const r = quiet ? 12.5 : 12.5 + Math.sin(t / 290)
+        const jewel = Array.from({ length: 8 }, (_, n) => {
+          const rad = n % 2 ? r * 0.38 : r
+          return {
+            x: px + Math.cos((n * Math.PI) / 4) * rad,
+            y: py + Math.sin((n * Math.PI) / 4) * rad * 1.12,
+          }
+        })
+        fx.fillStyle(0x103932, 0.96)
+          .fillTriangle(px - 12, py + 11, px + 12, py + 11, px, py + 28)
+          .fillCircle(px, py, 18)
+        fx.lineStyle(2, 0xffefaa)
+          .strokeCircle(px, py, 17)
+          .fillStyle(0xffda62)
+          .fillPoints(jewel, true)
+          .fillStyle(0xfffee4)
+          .fillCircle(px, py, 3)
       }
       if (!im && !id.startsWith('to-')) {
         base.lineStyle(2, 0xd2fff5, 0.73).strokeEllipse(x, y, 45 + bob, 19)
@@ -479,7 +502,9 @@ export class Forest extends Phaser.Scene {
     const [x, y] = j.pos,
       quiet = state().pref.reduced
     if (this.friend) {
-      const target = this.things.find((v) => v.id === guide(j, s))
+      const chosen = state().destination
+      const id = (chosen && waypoint(j.zone, chosen)) || guide(j, s)
+      const target = this.things.find((v) => v.id === id)
       const [gx, gy] = target?.p ?? [x + 65, y - 29]
       const distance = Math.hypot(gx - x, gy - y) || 1
       const step = Math.min(distance, 158)
@@ -532,7 +557,19 @@ export class Forest extends Phaser.Scene {
   }
   private move(j: Journey, s: Story, dt: number, dx: number, dy: number) {
     const pos = j.pos
-    if (dx || dy) this.stopWalk()
+    const destination = state().destination
+    if (dx || dy) {
+      this.stopWalk()
+      if (destination) put({ destination: undefined })
+    } else if (destination && !this.walk.length && !this.interactAt) {
+      const id = waypoint(j.zone, destination)
+      const target = this.things.find((t) => t.id === id)
+      if (!target) put({ destination: undefined })
+      else {
+        this.travel(target.p, target.id)
+        if (j !== run() || blocked()) return
+      }
+    }
     const speed =
       ((input.run || input.keys.has('ShiftLeft') || input.keys.has('ShiftRight')
         ? s.stats[2] === 4
@@ -585,17 +622,30 @@ export class Forest extends Phaser.Scene {
       .filter((v) => dist(v.p, j.pos) < 122)
       .sort((a, b) => dist(a.p, j.pos) - dist(b.p, j.pos))[0]?.id
     if (near !== state().near) put({ near })
+    // Walking directly into a passage crosses it. A tap on an unrelated
+    // item or an automated walk past the sign still honours its own target.
+    if (!this.interactAt && this.moved && near?.startsWith('to-')) {
+      const doorway = map[j.zone].exits[near.slice(3) as Zone]!
+      if (dist(doorway, j.pos) <= 54) {
+        interact(near)
+        return
+      }
+    }
     if (this.interactAt) {
       const target = this.things.find((v) => v.id === this.interactAt)
       if (target && dist(target.p, j.pos) < (this.walk.length ? 98 : 122)) {
         this.stopWalk()
         interact(target.id)
-      } else if (!this.walk.length) this.stopWalk()
+      } else if (!this.walk.length) {
+        this.stopWalk()
+        if (destination) put({ destination: undefined })
+      }
     }
   }
   private lookAt(x: number, y: number) {
     const c = this.cameras.main,
-      z = zoomFor(c.width, c.height)
+      ratio = this.density(),
+      z = zoomFor(c.width / ratio, c.height / ratio) * ratio
     c.setBounds(0, 0, 1536, 1024).setZoom(z).centerOn(Math.round(x), Math.round(y))
     c.roundPixels = true
   }
@@ -618,6 +668,7 @@ export class Forest extends Phaser.Scene {
     }
     if (!blocked()) this.move(j, s, dt, dx, dy)
     else this.moved = false
+    if (run().zone !== j.zone) return
     const facing = Math.abs(j.facing)
     let [x, y] = j.pos
     const hopping = trial?.method === 'lilies' && trial.step > 0
@@ -640,11 +691,16 @@ export class Forest extends Phaser.Scene {
     const eyes = this.eyes!.clear()
     if (this.moved || state().pose) this.lastMotion = this.elapsed
     if (!state().pref.reduced && frame === 0 && (this.elapsed - this.lastMotion) % 3590 > 3430) {
-      const [left, right, top, tint] = eyelids[j.avatar]
-      eyes.setDepth(footDepth(y) + 0.1).setPosition(Math.round(x) - 68, Math.round(y) - 124)
+      const [left, right, top, width, height, tint] = eyelids[j.avatar]
+      eyes
+        .setDepth(footDepth(y) + 0.1)
+        .setPosition(Math.round(x) - 68, Math.round(y) - 124)
+        .setScale(heroFrameSize / 204)
       for (const ix of [left, right]) {
-        eyes.fillStyle(tint).fillRect(ix * 2, (top - 1) * 2, 6, 8)
-        eyes.fillStyle(0x3a2028).fillRect(ix * 2, (top + 1) * 2, 6, 2)
+        eyes.fillStyle(tint).fillRect(ix, top, width, height)
+        const lid = top + Math.round(height * 0.65)
+        eyes.fillStyle(0x3a2028).fillRect(ix + 1, lid, width - 2, 2)
+        eyes.fillRect(ix, lid - 1, 2, 2).fillRect(ix + width - 2, lid - 1, 2, 2)
       }
     }
     this.shadow!.setPosition(x, y - 1).setDepth(y - 1)
@@ -655,16 +711,16 @@ export class Forest extends Phaser.Scene {
     }
     this.flourish(t, s)
     this.followFriend(j, s, t, dt)
-    if (page?.memory) this.lookAt(749, 452 + Math.min(133, this.scale.height * 0.17))
-    else if (trial) this.lookAt(729, 469 + Math.min(156, this.scale.height * 0.23))
-    else this.lookAt(x, y - 28 + (page ? Math.min(140, this.scale.height * 0.2) : 0))
+    const screenHeight = this.scale.height / this.density()
+    if (page?.memory) this.lookAt(749, 452 + Math.min(133, screenHeight * 0.17))
+    else if (trial) this.lookAt(729, 469 + Math.min(156, screenHeight * 0.23))
+    else this.lookAt(x, y - 28 + (page ? Math.min(140, screenHeight * 0.2) : 0))
   }
-  private combat(j: Journey, dt: number, x: number, y: number) {
+  private combat(j: Journey, dt: number, x: number) {
     if (!this.round) {
       this.wipe()
       this.zone = undefined
       this.cameras.main.removeBounds().setZoom(1).setScroll(0, 0)
-      this.add.image(0, 0, 'arena').setOrigin(0.5).setTint(0xa5cccc)
       this.round = new Rapids(
         this,
         j.stats,
@@ -681,10 +737,8 @@ export class Forest extends Phaser.Scene {
         () => state().pref.reduced,
       )
     }
-    const { width: w, height: h } = this.scale
-    const bg = this.children.list[0] as Pic
-    bg.setPosition(w / 2, h / 2).setScale(Math.max(w / 768, h / 512))
-    if (!blocked()) this.round.update(dt, x, y, input.action, input.dash)
+    if (!blocked()) this.round.update(dt, x, input.action, input.dash)
+    else this.round.draw()
     input.action = input.dash = false
   }
   private closing(j: Journey, s: Story, dt: number) {
@@ -853,7 +907,8 @@ export class Forest extends Phaser.Scene {
     if (!this.readyFor(mode, j, s)) {
       if (ui.ready) {
         release()
-        put({ ready: false, near: undefined })
+        // A cold landscape fetch must not abandon a multi-clearing route.
+        put({ ready: false, near: undefined, destination: ui.destination })
       }
       return
     }
@@ -863,7 +918,7 @@ export class Forest extends Phaser.Scene {
     const dx = input.axis[0] + axis('ArrowRight', 'KeyD') - axis('ArrowLeft', 'KeyA')
     const dy = input.axis[1] + axis('ArrowDown', 'KeyS') - axis('ArrowUp', 'KeyW')
     if (!ui.panels.length) this.elapsed += dt
-    if (mode === 'fight') this.combat(j, dt, dx, dy)
+    if (mode === 'fight') this.combat(j, dt, dx)
     else if (mode === 'ride') this.closing(j, s, dt)
     else this.explore(j, s, dt, dx, dy)
     this.last = mode
@@ -872,28 +927,41 @@ export class Forest extends Phaser.Scene {
 const matchesReady = (j: Journey, s: Story) =>
   s.letter === 'read' || s.seen.has('wish') || j.zone === 'meadow'
 export function mountGame(parent: HTMLElement, sprites: Artwork) {
+  const size = () => {
+    const width = parent.clientWidth,
+      height = parent.clientHeight
+    const ratio = renderRatio(width, height, window.devicePixelRatio || 1)
+    return { width: Math.round(width * ratio), height: Math.round(height * ratio), ratio }
+  }
+  let screen = size()
   const game = new Phaser.Game({
     type: Phaser.AUTO,
     parent,
     backgroundColor: '#112f31',
     pixelArt: true,
     roundPixels: true,
-    scale: { mode: Phaser.Scale.RESIZE, width: parent.clientWidth, height: parent.clientHeight },
+    scale: { mode: Phaser.Scale.FIT, width: screen.width, height: screen.height },
     input: { keyboard: false, touch: { capture: false } },
-    scene: new Forest(sprites),
+    scene: new Forest(sprites, () => screen.ratio),
     render: { antialias: false, powerPreference: 'low-power' },
     audio: { noAudio: true },
   })
   // iOS can change the visual viewport after the orientation event, and touch
   // devices do not always dispatch another window resize to the scale manager.
-  const resize = new ResizeObserver(() => {
-    const width = parent.clientWidth,
-      height = parent.clientHeight
-    if (!game.isBooted || !game.canvas || !width || !height) return
-    if (width !== game.scale.width || height !== game.scale.height)
-      game.scale.setParentSize(width, height)
-  })
+  const fit = () => {
+    if (!game.isBooted || !game.canvas || !parent.clientWidth || !parent.clientHeight) return
+    screen = size()
+    if (screen.width !== game.scale.width || screen.height !== game.scale.height) {
+      game.scale.setParentSize(parent.clientWidth, parent.clientHeight)
+      game.scale.setGameSize(screen.width, screen.height)
+    }
+  }
+  const resize = new ResizeObserver(fit)
   resize.observe(parent)
-  game.events.once(Phaser.Core.Events.DESTROY, () => resize.disconnect())
+  window.addEventListener('resize', fit)
+  game.events.once(Phaser.Core.Events.DESTROY, () => {
+    resize.disconnect()
+    window.removeEventListener('resize', fit)
+  })
   return game
 }

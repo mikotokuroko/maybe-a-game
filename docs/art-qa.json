@@ -11,8 +11,16 @@
     "fern/finish.json": {
       "source": "fern.png",
       "report": "fern/finish.json",
-      "status": "needs-visual-review",
-      "alerts": []
+      "status": "warn",
+      "alerts": [
+        {
+          "id": "pixel-reduction",
+          "status": "warn",
+          "value": 2,
+          "threshold": 4,
+          "note": "source px per output px; pixel art comes from about 8-12x"
+        }
+      ]
     },
     "dahlia/pipeline-meta.json": {
       "source": "dahlia.png",
@@ -23,8 +31,16 @@
     "dahlia/finish.json": {
       "source": "dahlia.png",
       "report": "dahlia/finish.json",
-      "status": "needs-visual-review",
-      "alerts": []
+      "status": "warn",
+      "alerts": [
+        {
+          "id": "pixel-reduction",
+          "status": "warn",
+          "value": 1.994,
+          "threshold": 4,
+          "note": "source px per output px; pixel art comes from about 8-12x"
+        }
+      ]
     },
     "iris/pipeline-meta.json": {
       "source": "iris.png",
@@ -35,8 +51,16 @@
     "iris/finish.json": {
       "source": "iris.png",
       "report": "iris/finish.json",
-      "status": "needs-visual-review",
-      "alerts": []
+      "status": "warn",
+      "alerts": [
+        {
+          "id": "pixel-reduction",
+          "status": "warn",
+          "value": 1.994,
+          "threshold": 4,
+          "note": "source px per output px; pixel art comes from about 8-12x"
+        }
+      ]
     },
     "rowan/pipeline-meta.json": {
       "source": "rowan.png",
@@ -47,8 +71,16 @@
     "rowan/finish.json": {
       "source": "rowan.png",
       "report": "rowan/finish.json",
-      "status": "needs-visual-review",
-      "alerts": []
+      "status": "warn",
+      "alerts": [
+        {
+          "id": "pixel-reduction",
+          "status": "warn",
+          "value": 1.994,
+          "threshold": 4,
+          "note": "source px per output px; pixel art comes from about 8-12x"
+        }
+      ]
     },
     "clover/pipeline-meta.json": {
       "source": "clover.png",
@@ -59,8 +91,16 @@
     "clover/finish.json": {
       "source": "clover.png",
       "report": "clover/finish.json",
-      "status": "needs-visual-review",
-      "alerts": []
+      "status": "warn",
+      "alerts": [
+        {
+          "id": "pixel-reduction",
+          "status": "warn",
+          "value": 1.994,
+          "threshold": 4,
+          "note": "source px per output px; pixel art comes from about 8-12x"
+        }
+      ]
     },
     "aster/pipeline-meta.json": {
       "source": "aster.png",
@@ -71,8 +111,16 @@
     "aster/finish.json": {
       "source": "aster.png",
       "report": "aster/finish.json",
-      "status": "needs-visual-review",
-      "alerts": []
+      "status": "warn",
+      "alerts": [
+        {
+          "id": "pixel-reduction",
+          "status": "warn",
+          "value": 2,
+          "threshold": 4,
+          "note": "source px per output px; pixel art comes from about 8-12x"
+        }
+      ]
     },
     "riverfolk/prop-pack.json": {
       "source": "riverfolk.png",
@@ -169,6 +217,100 @@
       "report": "passage/plate.json",
       "status": "needs-visual-review",
       "alerts": []
+    },
+    "cast/prop-pack.json": {
+      "source": "cast.png",
+      "report": "cast/prop-pack.json",
+      "status": "pass",
+      "alerts": []
+    },
+    "currents/prop-pack.json": {
+      "source": "currents.png",
+      "report": "currents/prop-pack.json",
+      "status": "pass",
+      "alerts": []
+    },
+    "skills/prop-pack.json": {
+      "source": "skills.png",
+      "report": "skills/prop-pack.json",
+      "status": "pass",
+      "alerts": []
+    },
+    "brindle/prop-pack.json": {
+      "source": "brindle.png",
+      "report": "brindle/prop-pack.json",
+      "status": "pass",
+      "alerts": []
+    },
+    "duel-fern/prop-pack.json": {
+      "source": "duel-fern.png",
+      "report": "duel-fern/prop-pack.json",
+      "status": "pass",
+      "alerts": []
+    },
+    "duel-dahlia/prop-pack.json": {
+      "source": "duel-dahlia.png",
+      "report": "duel-dahlia/prop-pack.json",
+      "status": "pass",
+      "alerts": []
+    },
+    "duel-iris/prop-pack.json": {
+      "source": "duel-iris.png",
+      "report": "duel-iris/prop-pack.json",
+      "status": "pass",
+      "alerts": []
+    },
+    "duel-rowan/prop-pack.json": {
+      "source": "duel-rowan.png",
+      "report": "duel-rowan/prop-pack.json",
+      "status": "pass",
+      "alerts": []
+    },
+    "duel-clover/prop-pack.json": {
+      "source": "duel-clover.png",
+      "report": "duel-clover/prop-pack.json",
+      "status": "pass",
+      "alerts": []
+    },
+    "duel-aster/prop-pack.json": {
+      "source": "duel-aster.png",
+      "report": "duel-aster/prop-pack.json",
+      "status": "pass",
+      "alerts": []
+    },
+    "ford/prop-pack.json": {
+      "source": "ford.png",
+      "report": "ford/prop-pack.json",
+      "status": "pass",
+      "alerts": []
+    },
+    "duel/plate.json": {
+      "source": "duel.png",
+      "report": "duel/plate.json",
+      "status": "needs-visual-review",
+      "alerts": [
+        {
+          "id": "reduction",
+          "status": "warn",
+          "value": 1.451,
+          "threshold": 2,
+          "note": "painting px per plate px; under 2x the majority has little to vote"
+        }
+      ]
+    },
+    "duel-tall/plate.json": {
+      "source": "duel-tall.png",
+      "report": "duel-tall/plate.json",
+      "status": "needs-visual-review",
+      "alerts": [
+        {
+          "id": "reduction",
+          "status": "warn",
+          "value": 1.451,
+          "threshold": 2,
+          "note": "painting px per plate px; under 2x the majority has little to vote"
+        }
+      ]
     }
   },
   "map": {
@@ -692,6 +834,22 @@
             ]
           ],
           "threshold": []
+        }
+      ]
+    },
+    {
+      "source": "duel-dahlia.png",
+      "report": "duel-dahlia/prop-pack.json",
+      "status": "warn",
+      "alerts": [
+        {
+          "id": "edge_touch",
+          "status": "warn",
+          "value": [
+            "draw",
+            "strike"
+          ],
+          "threshold": 0
         }
       ]
     }

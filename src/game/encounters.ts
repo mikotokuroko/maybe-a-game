@@ -5,13 +5,11 @@ import {
   memories,
   trustActs,
   bridges,
-  ready,
-  matches,
   type Bridge,
   type Story,
   type Ending,
 } from '../shared/story'
-import { map, goal, present, dist, type Zone, type XY } from './world'
+import { map, objectiveFor, dist, waypoint, type Zone, type XY } from './world'
 import {
   add,
   blocked,
@@ -29,6 +27,7 @@ import {
   story,
   type Option,
 } from './session'
+import { styles } from './duel'
 import { type CombatResult } from './round'
 import { cue, mix } from './audio'
 
@@ -64,23 +63,7 @@ export function spot(id: string, s = story(), zone = run().zone): Item | undefin
   const seen = (v: string) => s.seen.has(v)
   if (id.startsWith('to-')) {
     const dest = id.slice(3) as Zone
-    if (!present(dest, s)) return
-    if (
-      !matches(s, ready) &&
-      ((dest === 'orchard' && s.route === 'follow') || (dest === 'lily' && s.route === 'orchard'))
-    )
-      return
-    if (
-      (zone === 'rapids' && dest === 'spring' && s.guardian === 'skip') ||
-      (zone === 'spring' && dest === 'rapids' && s.guardian === 'skip')
-    )
-      return
-    if (
-      zone === 'meadow' &&
-      ((s.route === 'follow' && dest === 'orchard') || (s.route === 'orchard' && dest === 'lily')) &&
-      !seen('home')
-    )
-      return
+    if (!map[zone].exits[dest]) return
     return {
       name: map[dest].name,
       art: dest === 'village' ? 'fairy' : 'sign',
@@ -91,29 +74,23 @@ export function spot(id: string, s = story(), zone = run().zone): Item | undefin
     const f = state().flowers[Number(id.slice(-1))]
     return f ? { name: f.name + '’s flower', art: f.flower, size: 52 } : undefined
   }
-  if (
-    id === 'save' ||
-    id === 'willow' ||
-    id === 'frog' ||
-    id === 'choir' ||
-    (id === 'snail' && seen('snail')) ||
-    (id === 'guardian' && s.guardian !== 'skip')
-  )
-    return items[id]
-  if (id === 'guardian') return
+  if (id === 'save') return items[id]
+  if (id === 'guardian') return seen('home') ? items[id] : undefined
+  if (id === 'reflection') return can(s, 'reflection') || seen('reflection') ? items[id] : undefined
+  if (id === 'choir') return can(s, 'trio') || seen('trio') ? items[id] : undefined
+  if (id === 'snail') return can(s, id) || seen(id) ? items[id] : undefined
+  if (id === 'willow' || id === 'frog') return seen('note') ? items[id] : undefined
   if (id.startsWith('light'))
     return can(s, id) ? { name: 'Gather light', art: 'light', size: 46 } : undefined
-  if (id === 'fork') return !s.route ? items[id] : undefined
+  if (id === 'fork') return can(s, 'follow') || can(s, 'orchard') ? items[id] : undefined
   if (id === 'bridge') return s.route === 'follow' && !s.crossing ? items[id] : undefined
   if (id.startsWith('plank'))
     return can(s, id) ? { name: 'Pick up a board', art: 'plank', size: 83 } : undefined
-  if (id === 'rescue') return s.route === 'follow' && !s.boat ? items[id] : undefined
-  if (id === 'letter') return s.route === 'orchard' && !s.letter && seen('bell') ? items[id] : undefined
-  if (['apple', 'kite', 'bell'].includes(id))
-    return s.route === 'orchard' && !seen(id) ? items[id] : undefined
-  if (['rose', 'gold', 'blue'].includes(id)) return items[id]
-  if (id === 'reflection') return items[id]
-  if (id === 'wish' && seen('village')) return items[id]
+  if (id === 'rescue') return can(s, 'give') || can(s, 'keep') ? items[id] : undefined
+  if (id === 'letter') return can(s, 'read') || can(s, 'leave') ? items[id] : undefined
+  if (['apple', 'kite', 'bell'].includes(id)) return can(s, id) ? items[id] : undefined
+  if (['rose', 'gold', 'blue'].includes(id)) return seen('moth') ? items[id] : undefined
+  if (id === 'wish') return seen('village') ? items[id] : undefined
   return can(s, id) ? items[id] : undefined
 }
 export function targets(zone: Zone, s: Story) {
@@ -128,20 +105,14 @@ export function targets(zone: Zone, s: Story) {
   }
   return list
 }
-export function guide(j = run(), s = story()): string | undefined {
-  const z = j.zone
-  if (z === 'arrival') return s.seen.has('note') ? 'to-grove' : 'note'
-  if (z === 'grove') return !s.route ? 'fork' : s.route === 'follow' ? 'to-lily' : 'to-orchard'
-  if (z === 'lily' && !matches(s, ready)) return !s.crossing ? 'bridge' : 'rescue'
-  if (z === 'orchard' && !matches(s, ready))
-    return s.letter ? 'to-village' : ['apple', 'kite', 'bell', 'letter'].find((k) => !s.seen.has(k))
-  if (z === 'lily' || z === 'orchard') return 'to-meadow'
-  if (z === 'hollow') return 'to-grove'
-  if (z === 'village') return s.seen.has('wish') ? 'to-orchard' : 'wish'
-  if (z === 'meadow') return s.seen.has('home') ? 'to-rapids' : s.seen.has('moth') ? undefined : 'moth'
-  if (z === 'rapids') return s.guardian ? (s.guardian === 'skip' ? 'to-falls' : 'to-spring') : 'guardian'
-  if (z === 'falls') return 'to-spring'
-  if (z === 'spring') return 'reflection'
+// Use the same trail everywhere so the compass, atlas, companion and
+// automatic walking always indicate the same exit.
+export function objective(j = run(), s = story(j)) {
+  return objectiveFor(s)
+}
+export function guide(j = run(), s = story(j)): string {
+  const target = objective(j, s)
+  return waypoint(j.zone, target) ?? target.id
 }
 const dialog = (speaker: string, body: string, icon?: string, options?: Option[]) =>
   show([line(speaker, body, icon, options)])
@@ -190,11 +161,11 @@ export function interact(id?: string) {
     s = story(),
     item = targets(j.zone, s).find((t) => t.id === id)
   if (!item || dist(j.pos, item.p) > 140) return
-  release()
   if (id.startsWith('to-')) {
     go(id.slice(3) as Zone)
     return
   }
+  release()
   pose()
   const { name } = j
   if (id === 'save') {
@@ -272,7 +243,6 @@ export function interact(id?: string) {
         () => {
           add('note')
           cue('chirp')
-          notice('Follow the path north. Look for the willow.')
         },
       )
       break
@@ -643,7 +613,7 @@ export function interact(id?: string) {
       spring()
       break
     default:
-      notice(goal(s, j.zone))
+      notice(objective(j, s).label)
   }
 }
 function meadowLine(s: Story) {
@@ -665,10 +635,9 @@ function crossing() {
   options.push(later)
   dialog(
     'Lily Crossing',
-    'The river has taken the middle of the bridge. ' +
-      (n < 3
-        ? 'Three loose boards washed up on this bank. You’ve found ' + n + ' of them.'
-        : 'Three boards. Three pairs of notches in the posts.'),
+    n < 3
+      ? 'The middle washed away. Loose boards on this bank · ' + n + '/3'
+      : 'Three boards. Three pairs of notches.',
     'plank',
     options,
   )
@@ -676,33 +645,11 @@ function crossing() {
 function challenge(b: Bridge) {
   const s = story()
   const pattern: { [K in Bridge]: [string, string[], number[], string] } = {
-    log: [
-      s.stats[0] === 4
-        ? 'Your first push can carry the log past the knot. Two pushes will do it.'
-        : 'Brace the log. Push with the grain, then steady it, then push once more.',
-      ['Push', 'Steady'],
-      s.stats[0] === 4 ? [0, 0] : [0, 1, 0],
-      'log',
-    ],
-    stones: [
-      'Read the ripples from smallest to largest. Repeat the order of the stones beneath them.',
-      ['Crescent', 'Star', 'Shell'],
-      [2, 0, 1],
-      'stone',
-    ],
-    lilies: ['Watch the drifting leaves.', ['Left pad', 'Right pad'], [0, 1, 0], 'pad'],
-    turtles: [
-      'Three small heads surface. Echo their calls to bring them together.',
-      ['Low hum', 'High whistle'],
-      [0, 0, 1],
-      'turtle',
-    ],
-    planks: [
-      'Fit each end to the shape of the notch in the post.',
-      ['Round', 'Square', 'Forked'],
-      [1, 2, 0],
-      'plank',
-    ],
+    log: ['', ['Push', 'Steady'], s.stats[0] === 4 ? [0, 0] : [0, 1, 0], 'log'],
+    stones: ['Smallest ripple first.', ['Crescent', 'Star', 'Shell'], [2, 0, 1], 'stone'],
+    lilies: ['', ['Left pad', 'Right pad'], [0, 1, 0], 'pad'],
+    turtles: ['Echo their calls.', ['Low hum', 'High whistle'], [0, 0, 1], 'turtle'],
+    planks: ['', ['Round', 'Square', 'Forked'], [1, 2, 0], 'plank'],
   }
   const [instruction, words, order, icon] = pattern[b]
   const count = s.seen.has(b + '2') ? 2 : s.seen.has(b + '1') ? 1 : 0
@@ -727,7 +674,7 @@ function challenge(b: Bridge) {
     {
       ...line(
         graph[b].label + '   ' + (count + 1) + ' / ' + order.length,
-        instruction + '\n' + hint,
+        [instruction, hint].filter(Boolean).join('\n'),
         icon,
         [
           ...words.map((word, i): Option => [
@@ -735,7 +682,7 @@ function challenge(b: Bridge) {
             () => {
               if (i !== mark) {
                 cue('splash')
-                dialog('A little slip', 'The current nudges it back. Try that step again.', icon, [
+                dialog('A little slip', 'The current nudges it back.', icon, [
                   ['Try again', () => challenge(b)],
                   later,
                 ])
@@ -750,11 +697,7 @@ function challenge(b: Bridge) {
                   persist()
                 }
                 pose('cheer')
-                dialog(
-                  'A way across',
-                  'The far shore is within reach. A tiny squeak comes from the roots on the other side.',
-                  icon,
-                )
+                dialog('A way across', 'A tiny squeak comes from the roots across the river.', icon)
                 return
               }
               add(b + (count + 1))
@@ -820,7 +763,7 @@ export function guardian(defeat = false) {
     put({
       mode: 'fight',
       near: undefined,
-      bout: { remaining: 42, lives: 3, seals: 0, cue: 'Touch three seals or turn the ripples back.' },
+      bout: { remaining: 42, lives: 3, seals: 0, hits: 0, cue: 'watch', canDash: true, canAttack: true },
     })
   }
   const choices: Option[] = [
@@ -828,9 +771,9 @@ export function guardian(defeat = false) {
       defeat ? 'Retry' : 'Fight',
       () =>
         dialog(
-          'The water game',
-          'Release three gold seals. Move beside one and interact, or interact inside a gathering ripple to send it back. Move clear before the splash.',
-          'wave',
+          styles[run().avatar].name,
+          'Strike blue waves. Dash out of orange rings. Three hits break a seal.',
+          'hero',
           [
             ['Play', fight],
             ['Back', () => guardian(defeat)],

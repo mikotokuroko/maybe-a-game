@@ -1,4 +1,4 @@
-import { map, present, walkable, type XY, type Zone } from '../game/world'
+import { contains, map, present, walkable, type XY, type Zone } from '../game/world'
 import { derive, bloom, graph, verifyRun, type Ending, type Stats, type Submission } from './story'
 export type Journey = Submission & {
   zone: Zone
@@ -9,6 +9,7 @@ export type Journey = Submission & {
   companion: XY
   posted?: boolean
   planted?: boolean
+  mapTravel?: true
 }
 export type Memory = { id: string; title: string; at: Journey }
 export type Book = {
@@ -76,6 +77,7 @@ function check(v: Journey) {
   verifyRun(v)
   const s = derive(v.events, v.stats)
   if (
+    (v.mapTravel !== undefined && (v.mapTravel !== true || !v.replay)) ||
     !Object.hasOwn(map, v.zone) ||
     !present(v.zone, s) ||
     !Array.isArray(v.visited) ||
@@ -88,13 +90,58 @@ function check(v: Journey) {
   )
     throw Error('Invalid snapshot')
 }
+// Checkpoints share the active event prefix. Store its length instead of
+// repeating the same event log at every moonflower.
 export function pack(book: Book) {
-  return JSON.stringify({ version: 1, book })
+  const checkpoints = book.checkpoints.map((m) => {
+    const events = m.at.events
+    if (!book.active || !events.every((e, i) => book.active!.events[i] === e)) return m
+    const { events: _events, ...at } = m.at
+    return { ...m, at: { ...at, eventCount: events.length } }
+  })
+  return JSON.stringify({ version: 2, book: { ...book, checkpoints } })
+}
+// The first save format allowed the orchard route to walk over the middle
+// bridge. Move an old position on that now-closed bridge to the nearest safe
+// surface while retaining its story, checkpoints and records.
+function migratePosition(at: Journey) {
+  if (at.zone !== 'lily' || !Array.isArray(at.pos)) return
+  const s = derive(at.events, at.stats)
+  const [x, y] = at.pos
+  if (s.route !== 'orchard' || walkable('lily', x, y, s) || !contains(x, y, map.lily.walk[1])) return
+  let best: XY | undefined
+  let distance = Infinity
+  for (let dx = -360; dx <= 360; dx += 4)
+    for (let dy = -200; dy <= 200; dy += 4) {
+      const d = Math.hypot(dx, dy)
+      if (d >= distance || !walkable('lily', x + dx, y + dy, s)) continue
+      best = [x + dx, y + dy]
+      distance = d
+    }
+  if (best) at.pos = best
 }
 export function unpack(text: string) {
-  const { version, book } = JSON.parse(text) as { version: number; book: Book }
+  const { version, book } = JSON.parse(text) as {
+    version: number
+    book: Book
+  }
+  if (version === 2 && book && Array.isArray(book.checkpoints)) {
+    for (const m of book.checkpoints) {
+      const at = m.at as Journey & { eventCount?: number }
+      if (at.eventCount === undefined) continue
+      const count = at.eventCount
+      if (!book.active || !Number.isSafeInteger(count) || count < 0 || count > book.active.events.length)
+        throw Error('Invalid checkpoint prefix')
+      delete at.eventCount
+      at.events = book.active.events.slice(0, count)
+    }
+  }
+  if (version === 1 && book) {
+    if (book.active) migratePosition(book.active)
+    for (const m of book.checkpoints) migratePosition(m.at)
+  }
   if (
-    version !== 1 ||
+    (version !== 1 && version !== 2) ||
     !book ||
     !book.gallery.every((e) => graph['end' + e]) ||
     !book.known.every((e) => graph[e]) ||

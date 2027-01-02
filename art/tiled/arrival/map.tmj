@@ -520,42 +520,6 @@
       "objects": [
         {
           "id": 16,
-          "name": "tree",
-          "type": "foliage",
-          "x": 293,
-          "y": 388,
-          "visible": true,
-          "point": true,
-          "properties": [
-            {
-              "name": "image",
-              "type": "file",
-              "value": "../../../public/art/tree.png"
-            },
-            {
-              "name": "size",
-              "type": "int",
-              "value": 307
-            },
-            {
-              "name": "depth",
-              "type": "int",
-              "value": 388
-            },
-            {
-              "name": "flipX",
-              "type": "bool",
-              "value": false
-            },
-            {
-              "name": "scrollFactor",
-              "type": "float",
-              "value": 1
-            }
-          ]
-        },
-        {
-          "id": 17,
           "name": "fernrock",
           "type": "foliage",
           "x": 260,
@@ -591,7 +555,7 @@
           ]
         },
         {
-          "id": 18,
+          "id": 17,
           "name": "clump",
           "type": "foliage",
           "x": 742,
@@ -627,7 +591,7 @@
           ]
         },
         {
-          "id": 19,
+          "id": 18,
           "name": "irisrock",
           "type": "foliage",
           "x": 884,
@@ -663,7 +627,7 @@
           ]
         },
         {
-          "id": 20,
+          "id": 19,
           "name": "branch",
           "type": "foliage",
           "x": 1090,
@@ -711,7 +675,7 @@
       "y": 0,
       "objects": [
         {
-          "id": 21,
+          "id": 20,
           "name": "branch",
           "type": "foliage",
           "x": 90,
@@ -747,7 +711,7 @@
           ]
         },
         {
-          "id": 22,
+          "id": 21,
           "name": "branch",
           "type": "foliage",
           "x": 360,
@@ -783,7 +747,7 @@
           ]
         },
         {
-          "id": 23,
+          "id": 22,
           "name": "branch",
           "type": "foliage",
           "x": 1190,
@@ -819,7 +783,7 @@
           ]
         },
         {
-          "id": 24,
+          "id": 23,
           "name": "branch",
           "type": "foliage",
           "x": 1480,
@@ -858,7 +822,7 @@
     }
   ],
   "nextlayerid": 7,
-  "nextobjectid": 25,
+  "nextobjectid": 24,
   "orientation": "orthogonal",
   "properties": [
     {

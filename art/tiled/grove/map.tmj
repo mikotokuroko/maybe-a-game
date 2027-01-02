@@ -552,78 +552,6 @@
       "objects": [
         {
           "id": 16,
-          "name": "cherry",
-          "type": "foliage",
-          "x": 395,
-          "y": 338,
-          "visible": true,
-          "point": true,
-          "properties": [
-            {
-              "name": "image",
-              "type": "file",
-              "value": "../../../public/art/cherry.png"
-            },
-            {
-              "name": "size",
-              "type": "int",
-              "value": 249
-            },
-            {
-              "name": "depth",
-              "type": "int",
-              "value": 338
-            },
-            {
-              "name": "flipX",
-              "type": "bool",
-              "value": false
-            },
-            {
-              "name": "scrollFactor",
-              "type": "float",
-              "value": 1
-            }
-          ]
-        },
-        {
-          "id": 17,
-          "name": "tree",
-          "type": "foliage",
-          "x": 1134,
-          "y": 756,
-          "visible": true,
-          "point": true,
-          "properties": [
-            {
-              "name": "image",
-              "type": "file",
-              "value": "../../../public/art/tree.png"
-            },
-            {
-              "name": "size",
-              "type": "int",
-              "value": 277
-            },
-            {
-              "name": "depth",
-              "type": "int",
-              "value": 756
-            },
-            {
-              "name": "flipX",
-              "type": "bool",
-              "value": false
-            },
-            {
-              "name": "scrollFactor",
-              "type": "float",
-              "value": 1
-            }
-          ]
-        },
-        {
-          "id": 18,
           "name": "mushrooms",
           "type": "foliage",
           "x": 170,
@@ -659,7 +587,7 @@
           ]
         },
         {
-          "id": 19,
+          "id": 17,
           "name": "clump",
           "type": "foliage",
           "x": 552,
@@ -695,7 +623,7 @@
           ]
         },
         {
-          "id": 20,
+          "id": 18,
           "name": "willow",
           "type": "foliage",
           "x": 1022,
@@ -743,7 +671,7 @@
       "y": 0,
       "objects": [
         {
-          "id": 21,
+          "id": 19,
           "name": "willow",
           "type": "foliage",
           "x": 90,
@@ -779,7 +707,7 @@
           ]
         },
         {
-          "id": 22,
+          "id": 20,
           "name": "willow",
           "type": "foliage",
           "x": 360,
@@ -815,7 +743,7 @@
           ]
         },
         {
-          "id": 23,
+          "id": 21,
           "name": "willow",
           "type": "foliage",
           "x": 1190,
@@ -851,7 +779,7 @@
           ]
         },
         {
-          "id": 24,
+          "id": 22,
           "name": "willow",
           "type": "foliage",
           "x": 1480,
@@ -890,7 +818,7 @@
     }
   ],
   "nextlayerid": 7,
-  "nextobjectid": 25,
+  "nextobjectid": 23,
   "orientation": "orthogonal",
   "properties": [
     {

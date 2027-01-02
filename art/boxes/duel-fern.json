@@ -1,0 +1,63 @@
+{
+  "schema": "forge-crop-boxes/v1",
+  "source": {
+    "path": "../originals/duel-fern.png",
+    "sha256": "e7238c533ff0c608ac3f7b2a8a71e022f3d586c146bebb2239e98ad4886bb5db"
+  },
+  "items": [
+    {
+      "id": "ready",
+      "box": [
+        0,
+        0,
+        469,
+        496
+      ]
+    },
+    {
+      "id": "run",
+      "box": [
+        469,
+        0,
+        972,
+        496
+      ]
+    },
+    {
+      "id": "slide",
+      "box": [
+        972,
+        0,
+        1536,
+        496
+      ]
+    },
+    {
+      "id": "draw",
+      "box": [
+        0,
+        496,
+        474,
+        1024
+      ]
+    },
+    {
+      "id": "strike",
+      "box": [
+        474,
+        496,
+        1003,
+        1024
+      ]
+    },
+    {
+      "id": "recover",
+      "box": [
+        1003,
+        496,
+        1536,
+        1024
+      ]
+    }
+  ]
+}

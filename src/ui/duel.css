@@ -1,0 +1,200 @@
+.hud .toast.saved {
+  top: max(calc(var(--safe) + 55px), calc(env(safe-area-inset-top) + 56px));
+  bottom: auto;
+  left: auto;
+  right: max(var(--safe), env(safe-area-inset-right));
+  transform: none;
+  border-radius: 24px;
+  font-size: 0.81rem;
+  padding: 0.27rem 0.56rem;
+  gap: 0.3rem;
+}
+.saved .art {
+  width: 1.24rem;
+  height: 1.24rem;
+}
+.fight .fightStatus {
+  display: flex;
+  align-items: center;
+  font-size: 0.92rem;
+  background: #0a273de8;
+  border: 1px solid #ffecba91;
+  gap: 0.7rem;
+  border-radius: 24px;
+  padding: 0.57rem 0.84rem;
+  min-height: 43px;
+}
+.fight .fightStatus .duelHearts {
+  gap: 3px;
+  color: #ffacb2;
+}
+.fight .duelSeals {
+  display: flex;
+  align-items: center;
+  gap: 0.28rem;
+  color: #ffdf84;
+}
+.fight .fightStatus .duelTime {
+  color: var(--cream);
+  font-variant-numeric: tabular-nums;
+  min-width: 2em;
+}
+.fight .tools button {
+  background: #0b2940e8;
+  border-color: #ffecbaa1;
+}
+.duelActions,
+.duelDirections {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: clamp(9px, 1.4vw, 18px);
+  bottom: max(4.2vh, env(safe-area-inset-bottom), 18px);
+}
+.duelActions {
+  right: max(env(safe-area-inset-right), 4vw, 18px);
+}
+.duelDirections {
+  left: max(env(safe-area-inset-left), 4vw, 18px);
+}
+.fight .duelDirections button,
+.fight .duelActions button {
+  touch-action: none;
+  position: relative;
+  width: clamp(52px, min(8.2vw, 9.5vh), 72px);
+  height: clamp(52px, min(8.2vw, 9.5vh), 72px);
+  border: 2px solid #f6e4aa;
+  background: linear-gradient(#1b555ee8, #10374cee);
+  box-shadow:
+    inset 0 0 0 3px #113445,
+    0 4px 10px #010d288a;
+  color: #fff8d8;
+}
+.fight .duelActions button:last-child {
+  width: clamp(62px, min(10vw, 11.5vh), 86px);
+  height: clamp(62px, min(10vw, 11.5vh), 86px);
+}
+.fight .duelActions button[data-ready='false'] {
+  opacity: 0.66;
+}
+.fight .duelActions button[data-lit='true'] {
+  background: linear-gradient(#ffffc5, #ffbe5a);
+  color: #153942;
+  box-shadow:
+    inset 0 0 0 3px #df9339,
+    0 0 24px #ffdd7390;
+}
+.fight .duelActions button svg,
+.fight .duelDirections button svg {
+  width: 58%;
+  height: 58%;
+}
+.duelActions kbd {
+  position: absolute;
+  top: -8px;
+  left: -7px;
+  border-radius: 6px;
+  background: #fff0bf;
+  border: 1px solid #583822;
+  padding: 0.12rem 0.3rem;
+  color: #172e34;
+  font: 780 0.76rem/1.1 var(--font);
+}
+.fight.hud .battleCue {
+  position: absolute;
+  top: max(10.5vh, 75px);
+  bottom: auto;
+  padding: 0.5rem 0.92rem;
+  color: #07283a;
+  border: 2px solid #fff4b4;
+  box-shadow: 0 2px 8px #0a1c4b72;
+  font: 830 clamp(0.92rem, 2.6vh, 1.12rem)/1.16 var(--font);
+  background: #ffe59a;
+  width: max-content;
+  max-width: 52vw;
+}
+.fight.hud .battleCue:empty {
+  display: none;
+}
+.fight.hud .battleCue[data-cue='strike'] {
+  background: #acfbff;
+  border-color: #f4ffff;
+}
+.fight.hud .battleCue[data-cue='dash'] {
+  background: #ffb478;
+  border-color: #ffe0aa;
+}
+@media (max-width: 660px) {
+  .fight .fightStatus {
+    flex-wrap: wrap;
+    align-content: center;
+    justify-content: center;
+    width: 106px;
+    font-size: 13px;
+    gap: 4px 10px;
+    padding: 7px 6px;
+    border-radius: 14px;
+  }
+  .fight .fightStatus .duelHearts {
+    justify-content: center;
+    gap: 5px;
+    flex-basis: 100%;
+  }
+  .fight .fightStatus svg {
+    width: 16px;
+    height: 16px;
+  }
+  .fight .tools button {
+    min-width: 0;
+    font-size: 13px;
+  }
+  .fight.hud .battleCue {
+    top: 20%;
+    font-size: 1.05rem;
+  }
+}
+@media (pointer: coarse) {
+  .duelActions kbd {
+    display: none;
+  }
+}
+@media (max-height: 525px) and (orientation: landscape) {
+  .fight.hud .battleCue {
+    top: max(env(safe-area-inset-top), var(--safe));
+    max-width: 30vw;
+    font-size: 14px;
+  }
+  .fight .fightStatus {
+    gap: 7px;
+    font-size: 13px;
+    padding: 8px 12px;
+  }
+  .duelActions,
+  .duelDirections {
+    bottom: max(10px, env(safe-area-inset-bottom));
+  }
+  .fight .duelActions button:last-child {
+    height: 57px;
+    width: 57px;
+  }
+}
+@media (max-height: 525px) and (max-width: 750px) {
+  .fight.hud .battleCue {
+    top: 65px;
+  }
+}
+@media (max-width: 360px) {
+  .fight .tools button {
+    min-width: 0;
+    padding: 0.35rem;
+    font-size: 12px;
+  }
+  .fight .fightStatus {
+    width: 88px;
+    padding: 5px 2px;
+    gap: 3px;
+  }
+  .fight .tools button.round {
+    width: 36px;
+  }
+}

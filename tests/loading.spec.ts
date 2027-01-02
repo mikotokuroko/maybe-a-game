@@ -4,12 +4,12 @@ test('the bank retries in place and opens while later artwork is unavailable', a
   const requested = new Set<string>()
   const images = new Set<string>()
   let connected = false
-  await page.route('**/art/*.png', async (route) => {
+  await page.route(/\/art\/[^/]+\.png(?:\?.*)?$/, async (route) => {
     const name = new URL(route.request().url()).pathname.split('/').pop()!
     images.add(name)
     if (
       (name === 'arrival.png' && !connected) ||
-      ['arena.png', 'rapids.png', 'passage.png', 'orchard.png'].includes(name)
+      ['duel.png', 'rapids.png', 'passage.png', 'orchard.png'].includes(name)
     ) {
       requested.add(name)
       await route.abort('internetdisconnected')
@@ -24,7 +24,7 @@ test('the bank retries in place and opens while later artwork is unavailable', a
   await click('Set out')
   await expect(page.getByRole('button', { name: 'Try again' })).toBeVisible()
   await page.keyboard.press('Tab')
-  await expect(page.locator('.localPaths')).toHaveCount(0)
+  await expect(page.getByRole('dialog')).toHaveCount(0)
   const saved = () =>
     page.evaluate(() => JSON.parse(localStorage.getItem('willow.journey.v1')!).book.active)
   const first = await saved()
@@ -37,7 +37,7 @@ test('the bank retries in place and opens while later artwork is unavailable', a
   expect(active.name).toBe('Marigold')
   expect(active.began).toBeGreaterThan(0)
   expect(requested.has('arrival.png')).toBeTruthy()
-  await expect.poll(() => requested.has('arena.png')).toBe(true)
+  await expect.poll(() => requested.has('duel.png')).toBe(true)
   expect(images.has('hero0.png')).toBe(false)
   expect(images.has('willow.png')).toBe(false)
   await page.keyboard.press('e')
@@ -57,8 +57,9 @@ test('the illustrated title is visible before the menu code arrives', async ({ p
   await page.goto('/', { waitUntil: 'commit' })
   try {
     await expect(page.getByRole('status')).toHaveText('Finding the river…')
-    const title = page.getByAltText('The Boat That Came Back')
-    await title.evaluate((image: HTMLImageElement) => image.decode())
+    const title = page.getByRole('heading', { name: 'The Boat That Came Back' })
+    await expect(page.locator('.forestCover')).toHaveCSS('background-image', /arrival\.png/)
+    await expect(page.locator('.wordmark img, .lightpath, .dust')).toHaveCount(0)
     expect((await title.boundingBox())!.height).toBeGreaterThan(55)
     await expect(page.getByRole('button', { name: 'New Journey' })).toHaveCount(0)
     await expect(page.locator('.forestCover')).toBeVisible()
@@ -71,6 +72,6 @@ test('the illustrated title is visible before the menu code arrives', async ({ p
   }
   await expect(page.getByRole('button', { name: 'New Journey' })).toBeVisible()
   await expect(page.getByRole('status')).toHaveCount(0)
-  await expect(page.getByAltText('The Boat That Came Back')).toHaveCount(1)
+  await expect(page.getByRole('heading', { name: 'The Boat That Came Back' })).toHaveCount(1)
   if (process.env.SHOTS) await page.screenshot({ path: process.env.SHOTS + '/title-menu.png' })
 })

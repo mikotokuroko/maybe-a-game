@@ -68,9 +68,12 @@ test('two browsers share a score and a flower, with opt-in, retry and validation
   await second('Choose gifts').click()
   await second('Set out').click()
   await other.locator('.context').waitFor()
-  await second('Journal').click()
-  await second('Local paths').click()
-  await second(name + '’s flower').click()
+  await second('Forest map').click()
+  await other
+    .locator('.nearbyScene')
+    .getByRole('button', { name: name + '’s flower' })
+    .click()
+  await second('Walk here').click()
   await expect(other.locator('.conversation')).toContainText(FLOWER_MESSAGES[1])
   const response = await other.request.post('/api/score', {
     headers: { Authorization: 'Bearer ' + 'c'.repeat(64) },

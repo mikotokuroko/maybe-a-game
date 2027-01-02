@@ -203,3 +203,28 @@ it('leaves room to walk in every direction at all 22 entrances', () => {
   const at = entrance('rapids', 'meadow', full)
   expect(traversable('rapids', at, [at[0], at[1] - 120], full)).toBe(true)
 })
+
+it('stores checkpoint event prefixes compactly and restores exact branches', () => {
+  const encoded = JSON.parse(pack(complete))
+  expect(encoded.version).toBe(2)
+  expect(encoded.book.checkpoints[0].at.eventCount).toBe(fork.events.length)
+  expect(encoded.book.checkpoints[0].at.events).toBeUndefined()
+  expect(unpack(JSON.stringify(encoded))).toEqual(complete)
+  encoded.book.checkpoints[0].at.eventCount = complete.active!.events.length + 1
+  expect(() => unpack(JSON.stringify(encoded))).toThrow()
+})
+
+it('preserves old saves and safely lands an old orchard bridge position', () => {
+  const old = {
+    ...j,
+    zone: 'lily' as const,
+    events: ['note', 'orchard'],
+    pos: [760, 462] as XY,
+    visited: ['arrival', 'grove', 'lily'] as Zone[],
+  }
+  const legacy = remember(emptyBook(), old)
+  const restored = unpack(JSON.stringify({ version: 1, book: legacy }))
+  expect(restored.active!.events).toEqual(old.events)
+  expect(walkable('lily', ...restored.active!.pos, derive(old.events, old.stats))).toBe(true)
+  expect(() => unpack(pack(legacy))).toThrow()
+})

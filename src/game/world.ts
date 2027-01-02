@@ -1,5 +1,5 @@
 import raw from '../../art/maps/world.json' with { type: 'json' }
-import { matches, ready, type Story } from '../shared/story'
+import { type Story } from '../shared/story'
 
 export type Zone = keyof typeof raw
 export type XY = [number, number]
@@ -23,9 +23,17 @@ export function contains(px: number, py: number, p: number[]) {
       hit = !hit
   return hit
 }
+// The southern stones remain usable before the bridge puzzle is solved.
+// The central bridge is walkable only after the player completes it.
+export const lilySteppingStones = map.lily.walk[3]
 export function walkable(zone: Zone, x: number, y: number, s: Story) {
-  const open = zone !== 'lily' || s.crossing || s.route === 'orchard'
-  return map[zone].walk.some((p, i) => (open || i === 0) && contains(x, y, p))
+  if (zone !== 'lily') return map[zone].walk.some((p) => contains(x, y, p))
+  return (
+    contains(x, y, map.lily.walk[0]) ||
+    contains(x, y, map.lily.walk[2]) ||
+    contains(x, y, lilySteppingStones) ||
+    (!!s.crossing && contains(x, y, map.lily.walk[1]))
+  )
 }
 // Doorways on bends need a little more room than the straight line to the
 // centre provides. Keep them on their own bank and outside the exit prompt.
@@ -56,27 +64,10 @@ export function entrance(zone: Zone, from: Zone, s: Story): XY {
   return pos
 }
 
-export function present(zone: Zone, s: Story) {
-  switch (zone) {
-    case 'arrival':
-      return true
-    case 'grove':
-    case 'hollow':
-      return s.seen.has('note')
-    case 'orchard':
-    case 'lily':
-      return !!s.route
-    case 'village':
-      return s.letter === 'leave'
-    case 'meadow':
-      return matches(s, ready)
-    case 'rapids':
-      return s.seen.has('home')
-    case 'falls':
-      return s.guardian === 'skip'
-    case 'spring':
-      return !!s.guardian
-  }
+// Every clearing can be entered from the beginning. Story prerequisites
+// govern encounters independently of physical access.
+export function present(zone: Zone, _s: Story) {
+  return Object.hasOwn(map, zone)
 }
 export const dist = (a: XY, b: XY) => Math.hypot(a[0] - b[0], a[1] - b[1])
 // Split a segment at every polygon boundary and check the interior of each
@@ -172,46 +163,65 @@ export function path(zone: Zone, from: XY, to: XY, s: Story): XY[] {
   }
   return route
 }
-export function goal(s: Story, zone: Zone) {
-  if (!s.seen.has('note')) return 'Unfold the boat at the landing.'
-  if (!s.route)
-    return zone === 'arrival'
-      ? 'Follow the trail north to the willow.'
-      : 'Meet the spirit at the fork beneath the willow.'
-  if (!matches(s, ready)) {
-    if (s.route === 'follow') {
-      if (zone !== 'lily') return 'Take the right path from the willow to Lily Crossing.'
-      return s.crossing
-        ? 'See who’s calling on the far bank.'
-        : 'Inspect the broken bridge. Look for three loose boards.'
+// A map choice walks through real passages in both directions.
+const trails = new Map<string, Zone[]>()
+export function routeBetween(from: Zone, to: Zone): Zone[] {
+  const key = from + '/' + to
+  const cached = trails.get(key)
+  if (cached) return cached
+  const queue: Zone[][] = [[from]]
+  const visited = new Set<Zone>([from])
+  for (const trail of queue) {
+    const at = trail.at(-1)!
+    if (at === to) {
+      trails.set(key, trail)
+      return trail
     }
-    if (s.letter === 'leave')
-      return zone === 'village'
-        ? 'Help the fairy at the lantern table.'
-        : 'Follow the little tracks to the door in the west tree.'
-    if (zone !== 'orchard') return 'Take the left path from the willow into the orchard.'
-    return !s.seen.has('apple')
-      ? 'Start where the path curls past a fallen apple.'
-      : !s.seen.has('kite')
-        ? 'Look for a red kite by the eastern brook.'
-        : !s.seen.has('bell')
-          ? 'Find the bell beside the old fence.'
-          : 'Find the letter under the northern apple tree.'
+    for (const next of Object.keys(map[at].exits) as Zone[]) {
+      if (visited.has(next)) continue
+      visited.add(next)
+      queue.push([...trail, next])
+    }
   }
+  return []
+}
+export type Course = { zone: Zone; id?: string }
+export function waypoint(zone: Zone, course: Course) {
+  const next = routeBetween(zone, course.zone)[1]
+  return next ? 'to-' + next : course.id
+}
+// Compatibility for callers that only need a short hint.
+export function goal(s: Story, _zone: Zone) {
+  return objectiveFor(s).label
+}
+
+export function objectiveFor(s: Story): { zone: Zone; id: string; label: string } {
+  const target = (zone: Zone, id: string, label: string) => ({ zone, id, label })
+  if (!s.seen.has('note')) return target('arrival', 'note', 'Unfold the paper boat.')
+  if (!s.route) return target('grove', 'fork', 'Meet the spirit.')
+  if (s.route === 'follow') {
+    if (!s.crossing) {
+      const needsBoards = !s.stats.some((n) => n >= 3)
+      const board = [1, 2, 3].find((n) => !s.seen.has('plank' + n))
+      if (needsBoards && board) return target('lily', 'plank' + board, 'Find board ' + board + ' of 3.')
+      return target('lily', 'bridge', 'Repair the crossing.')
+    }
+    if (!s.boat) return target('lily', 'rescue', 'Help the mice.')
+  } else {
+    if (!s.seen.has('apple')) return target('orchard', 'apple', 'Find the fallen apple.')
+    if (!s.seen.has('kite')) return target('orchard', 'kite', 'Untangle the kite.')
+    if (!s.seen.has('bell')) return target('orchard', 'bell', 'Ring the bell.')
+    if (!s.letter) return target('orchard', 'letter', 'Check the letter.')
+    if (s.letter === 'leave' && !s.seen.has('wish'))
+      return target('village', 'wish', 'Meet the lamplighter.')
+  }
+  if (!s.seen.has('moth')) return target('meadow', 'moth', 'Find the glasswing.')
   if (!s.seen.has('home'))
-    return zone !== 'meadow'
-      ? 'Head north from the orchard or crossing to Glasswing Meadow.'
-      : !s.seen.has('moth')
-        ? 'Look for the lost moth near the south path.'
-        : 'Watch the moth’s wings beside the three flowers.'
-  if (!s.guardian)
-    return zone !== 'rapids'
-      ? 'Follow the meadow path north to Silver Rapids.'
-      : 'Meet the guardian beside the waterfall.'
-  if (zone === 'falls') return 'Climb the steps behind the falls.'
-  if (zone !== 'spring')
-    return s.guardian === 'skip'
-      ? 'Take the waterfall steps above the rapids.'
-      : 'Take the upper path to the First Spring.'
-  return 'Look into the pool under the flowering willow.'
+    return target('meadow', 'blue', s.stats[1] === 4 ? 'Find the blue bell.' : 'Match the flower.')
+  if (!s.guardian) return target('rapids', 'guardian', 'Meet the guardian.')
+  return target(
+    'spring',
+    'reflection',
+    s.seen.has('reflection') ? 'Choose an ending.' : 'Look into the spring.',
+  )
 }

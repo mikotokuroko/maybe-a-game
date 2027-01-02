@@ -157,7 +157,48 @@ test('Canvas fallback, larger text, quiet mode and disconnected API', async ({ p
   await expect(page.locator('.place')).toContainText('Arrival Bank')
   await page.screenshot({ path: out + '/canvas.png' })
   await press('Journal')
-  await press('Local paths')
-  await press('Whispering Grove')
+  await expect(page.getByRole('button', { name: 'Local paths' })).toHaveCount(0)
+  await press('Memories')
+  await press('Journey')
+  await press('Close')
+  await press('Forest map')
+  await page.locator('.nearbyScene').getByRole('button', { name: 'Whispering Grove' }).click()
+  await press('Walk here')
   await expect(page.locator('.place')).toHaveText('Whispering Grove', { timeout: 18000 })
+})
+
+test('high-density rendering keeps the same framing and maps taps to the right landmark', async ({
+  browser,
+  baseURL,
+}) => {
+  const page = await browser.newPage({
+    baseURL,
+    viewport: { width: 390, height: 844 },
+    deviceScaleFactor: 3,
+    hasTouch: true,
+    isMobile: true,
+    reducedMotion: 'reduce',
+  })
+  try {
+    await launch(page)
+    const canvas = page.locator('canvas')
+    await expect(canvas).toHaveAttribute('width', '780')
+    await expect(canvas).toHaveCSS('width', '390px')
+    await expect(canvas).toHaveAttribute('height', '1688')
+    await page.screenshot({ path: out + '/retina-arrival.png' })
+    // Starting feet are centred at x=195. At 844/1024 CSS scale the paper
+    // boat lies about 90 px to the right, regardless of backing-store size.
+    await page.touchscreen.tap(285, 407)
+    await expect(page.locator('.conversation')).toContainText('paper boat')
+    await page.setViewportSize({ width: 844, height: 390 })
+    await expect(canvas).toHaveCSS('width', '844px')
+    await expect(canvas).toHaveAttribute('width', '1688')
+    for (let i = 0; i < 4; i++) await page.getByRole('button', { name: 'Continue' }).tap()
+    await page.screenshot({ path: out + '/retina-rotated.png' })
+    await page.getByRole('button', { name: 'Forest map' }).tap()
+    await page.getByRole('button', { name: 'Forest', exact: true }).tap()
+    await expect(page.locator('.mapStop')).toHaveCount(10)
+  } finally {
+    await page.close()
+  }
 })

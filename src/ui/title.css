@@ -1,0 +1,192 @@
+.titleScene {
+  --title: 'Alegreya Variable', Georgia, serif;
+  --title-ink: #172d29;
+  --title-paper: #f0efe5;
+  background: var(--title-ink);
+  color: var(--title-paper);
+  display: grid;
+  grid-template-columns: minmax(300px, 43%) 1fr;
+  align-items: stretch;
+  isolation: isolate;
+  overflow: auto;
+}
+.titleScene .forestCover {
+  position: relative;
+  inset: auto;
+  grid-column: 2;
+  grid-row: 1;
+  height: 100%;
+  min-height: 0;
+  background: #2e6959 url('/art/arrival.png') 62% center / cover no-repeat;
+  image-rendering: pixelated;
+}
+.titleScene .forestCover::after {
+  content: '';
+  position: absolute;
+  inset: auto;
+  left: 76%;
+  top: 66%;
+  width: clamp(42px, 6vw, 65px);
+  aspect-ratio: 1.7;
+  transform: translate(-50%, -50%);
+  background: url('/art/boat.png') center / contain no-repeat;
+  image-rendering: pixelated;
+}
+.titleScene .wordmark {
+  display: flex;
+  grid-column: 1;
+  grid-row: 1;
+  align-self: center;
+  width: auto;
+  margin: 0;
+  padding: clamp(24px, 5vw, 80px);
+  align-items: flex-start;
+  flex-direction: column;
+  animation: none;
+  justify-content: center;
+}
+.titleScene .wordmark h1 {
+  display: block;
+  max-width: none;
+  max-height: none;
+  font: 500 clamp(2.35rem, 4.5vw, 4.35rem)/0.98 var(--title);
+  letter-spacing: -0.02em;
+  color: var(--title-paper);
+  text-wrap: balance;
+}
+.titleScene .titleMenu {
+  display: flex;
+  flex-direction: column;
+  margin-top: clamp(24px, 5vh, 52px);
+  gap: 8px;
+  align-items: flex-start;
+  width: min(100%, 25rem);
+  min-width: 0;
+}
+.titleScene .titleMenu .mainAction {
+  width: 100%;
+  min-height: 48px;
+  border: 1px solid #6b8579;
+  background: transparent;
+  border-radius: 4px;
+  box-shadow: none;
+  color: var(--title-paper);
+  font: 650 1rem/1.2 var(--font);
+  justify-content: space-between;
+  padding: 0.85rem 1rem;
+  text-align: left;
+}
+.titleScene .titleMenu .mainAction.primary {
+  background: #e5ebd1;
+  color: #172d29;
+  border-color: #e5ebd1;
+}
+.titleScene .titleMenu .mainAction svg {
+  width: 18px;
+  height: 18px;
+}
+.titleScene .smallLinks {
+  justify-content: flex-start;
+  gap: 6px 18px;
+  margin: 3px 0 0;
+}
+.titleScene .smallLinks button {
+  padding: 0;
+  color: #c5d4c9;
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-shadow: none;
+}
+.titleScene .smallLinks button:hover {
+  color: #f0efe5;
+}
+.titleScene .titleTools {
+  gap: 4px;
+}
+.titleScene .titleTools button.round {
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 4px;
+  background: #172d29;
+  color: #f0efe5;
+  border: 1px solid #879b8c;
+  box-shadow: none;
+}
+.titleScene .titleTools button svg {
+  width: 19px;
+  height: 19px;
+}
+.titleScene .opening {
+  justify-content: flex-start;
+  min-height: 103px;
+  text-align: left;
+  align-items: flex-start;
+  text-shadow: none;
+  font: 600 0.95rem/1.35 var(--font);
+}
+.titleScene .opening p {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  color: #c5d4c9;
+}
+.titleScene .opening a {
+  animation: offerReload 12s step-end both;
+  text-underline-offset: 3px;
+}
+.titleScene .titleMenu .mainAction:hover {
+  transform: none;
+  filter: none;
+  border-color: #e5ebd1;
+}
+.titleScene .titleMenu .mainAction.primary:hover {
+  background: #f0f3e4;
+  border-color: #f0f3e4;
+}
+@media (max-aspect-ratio: 1/1) {
+  .titleScene {
+    grid-template-columns: 1fr;
+    grid-template-rows: minmax(0, 1fr) auto;
+    align-items: stretch;
+  }
+  .titleScene .forestCover {
+    grid-column: 1;
+    grid-row: 1;
+    background-position: 65% center;
+    min-height: 215px;
+  }
+  .titleScene .wordmark {
+    grid-column: 1;
+    grid-row: 2;
+    padding: 23px max(24px, env(safe-area-inset-right)) max(21px, env(safe-area-inset-bottom))
+      max(24px, env(safe-area-inset-left));
+  }
+  .titleScene .wordmark h1 {
+    font-size: clamp(2rem, 10vw, 3.05rem);
+  }
+  .titleScene .titleMenu {
+    margin-top: 22px;
+    width: 100%;
+  }
+}
+@media (max-height: 540px) and (orientation: landscape) {
+  .titleScene .wordmark {
+    padding: 20px 24px;
+  }
+  .titleScene .wordmark h1 {
+    font-size: clamp(1.8rem, 4.5vw, 2.8rem);
+  }
+  .titleScene .titleMenu {
+    margin-top: 16px;
+    gap: 6px;
+  }
+  .titleScene .titleMenu .mainAction {
+    min-height: 44px;
+    padding: 0.55rem 0.8rem;
+  }
+  .titleScene .smallLinks button {
+    min-height: 44px;
+  }
+}

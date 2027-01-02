@@ -1,0 +1,63 @@
+{
+  "schema": "forge-crop-boxes/v1",
+  "source": {
+    "path": "../originals/duel-clover.png",
+    "sha256": "5afbcb23f616ce447836635694cf2830389087cbc6f290cc17de4aebabfde3a3"
+  },
+  "items": [
+    {
+      "id": "ready",
+      "box": [
+        0,
+        0,
+        466,
+        503
+      ]
+    },
+    {
+      "id": "run",
+      "box": [
+        466,
+        0,
+        1000,
+        503
+      ]
+    },
+    {
+      "id": "slide",
+      "box": [
+        1000,
+        0,
+        1536,
+        503
+      ]
+    },
+    {
+      "id": "draw",
+      "box": [
+        0,
+        503,
+        450,
+        1024
+      ]
+    },
+    {
+      "id": "strike",
+      "box": [
+        450,
+        503,
+        1031,
+        1024
+      ]
+    },
+    {
+      "id": "recover",
+      "box": [
+        1031,
+        503,
+        1536,
+        1024
+      ]
+    }
+  ]
+}
